@@ -15,6 +15,8 @@ def parse_log(path: Path) -> list[Event]:
             for pattern, build in HANDLERS:
                 m = pattern.match(normalized_line)
                 if m:
-                    events.append(build(m, line_number, state))
+                    event = build(m, line_number, state)
+                    if event is not None:  # PLY lines only fill the parser state
+                        events.append(event)
                     break
     return events

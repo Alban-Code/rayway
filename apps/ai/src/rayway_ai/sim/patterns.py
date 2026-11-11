@@ -105,3 +105,11 @@ TARGET_CHANGED = re.compile(rf"^\[(?P<player>[^\]]+)\] (?P<src_name>.+?) \[(?P<s
 CARD_ACTIVATED = re.compile(rf"^\[(?P<player>[^\]]+)\] (?P<src_name>.+?) \[(?P<source_code>{_C})\]: Activates (?P<name>.+?) \[(?P<code>{_C})\]$")
 PREVENT_EFFECT = re.compile(rf"^\[(?P<player>[^\]]+)\] (?P<src_name>.+?) \[(?P<source_code>{_C})\]: (?P<detail>Prevent Effect) To (?P<name>.+?) \[(?P<code>{_C})\]$")
 
+
+# RZ1 lines (see apps/ai/docs/rz1-format.md). Names are already stripped of the zero-width space.
+RZ1_PLAYER = re.compile(r"^RZ1\|PLY\|(?P<number>\d+)\|(?P<player>[^|]+)\|(?P<leader_code>[A-Z0-9-]+)$")
+# 5 trailing flags (meaning unknown) are matched but not captured. `code` is "Don" for DON!! cards.
+RZ1_MOVE = re.compile(
+    r"^RZ1\|(?P<seq>\d+)\|(?P<number>\d+)\|(?P<code>[A-Za-z0-9-]+)"
+    r"\|(?P<from_zone>\d+)\|(?P<from_idx>\d+)\|(?P<to_zone>\d+)\|(?P<to_idx>\d+)(?:\|-?\d+){5}$"
+)

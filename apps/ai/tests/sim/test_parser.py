@@ -1,7 +1,7 @@
 from rayway_ai.sim.events import (
     AttackClash, AttackDeclared, AttackFailed, BlockDeclared, CardDestroyed, Concede,
     CounterDiscarded, Deploy, DonGainEffect, DonMinus, DonPhase, Draw, EndTurn, GameOver,
-    DamageDealt, LeaderDamaged, LeaderIs, TurnOrderChosen,
+    DamageDealt, LeaderDamaged, LeaderIs, TurnOrderChosen, ZoneMove,
 )
 from rayway_ai.sim.parser import parse_log
 
@@ -316,3 +316,33 @@ def test_counter_event_emits_a_combat_buff_then_a_turn_long_debuff(tmp_path):
     ))
     assert isinstance(events[0], ev.CombatPowerBuffed)
     assert events[1].kind is ev.EffectKind.POWER and events[1].duration is None and events[1].amount == -2000
+
+
+# --- RZ1 zone moves --------------------------------------------------------
+
+RZ1_SEATS = "RZ1|PLY|1|Alice#1|OP01-001\nRZ1|PLY|2|Bob#2|OP02-002\n"
+
+def test_zone_move_resolves_the_player_name(tmp_path):
+    events = parse_text(tmp_path, RZ1_SEATS + "RZ1|176|1|OP09-099|1|5|7|0|1|1|0|0|0\n")
+    assert events == [ZoneMove(line=3, turn=0, player="Alice#1", seq=176, card_code="OP09-099",
+                               from_zone=1, from_idx=5, to_zone=7, to_idx=0)]
+
+def test_zone_move_keeps_zone_ids_it_does_not_name(tmp_path):
+    events = parse_text(tmp_path, RZ1_SEATS + "RZ1|5|2|Don|4|9|5|0|1|1|0|0|0\n")
+    assert (events[0].player, events[0].from_zone, events[0].to_zone) == ("Bob#2", 4, 5)
+
+def test_zone_move_accepts_a_negative_flag(tmp_path):
+    events = parse_text(tmp_path, RZ1_SEATS + "RZ1|216|1|OP16-015|1|2|2|2|1|1|0|-2000|0\n")
+    assert len(events) == 1
+
+def test_zone_move_of_an_unknown_player_is_ignored(tmp_path):
+    assert parse_text(tmp_path, "RZ1|PLY|1||OP11-041\nRZ1|7|1|OP11-041|0|3|1|0|1|1|0|0|0\n") == []
+
+def test_rz1_header_player_and_check_lines_produce_no_event(tmp_path):
+    text = "RZ1|HDR|1.44a|2|RZ1\n" + RZ1_SEATS + "RZ1|CHK|176|1|40|5|0|4|8|2|0|1|1|0\n"
+    assert parse_text(tmp_path, text) == []
+
+def test_zone_move_without_ply_uses_the_second_leader_as_player_1(tmp_path):
+    text = ("[Alice#1] Leader is Enel [OP15-058]\n[Bob#2] Leader is Luffy [OP09-061]\n"
+            "RZ1|1|1|OP01-001|0|10|1|0|1|1|0|0|0\n")
+    assert [e.player for e in parse_text(tmp_path, text) if isinstance(e, ZoneMove)] == ["Bob#2"]

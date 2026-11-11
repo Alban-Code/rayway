@@ -31,3 +31,15 @@ _Avoid_: History, trace
 **Divergence**:
 A mismatch between the replayed state and a Snapshot. Recorded rather than raised: each one points at a missing or mis-modelled Event.
 _Avoid_: Error, desync
+
+**Zone**:
+One of the places a card can be: Deck, Hand, Board, Life, Trash, Stage, Leader, DON!! deck, DON!! in play, DON!! attached. The Snapshot only shows Hand, Board, Trash and Life.
+_Avoid_: Area, pile
+
+**Stage**:
+A card Deployed into its own zone, outside the Board. No Snapshot lists it, and the readable log never says a Deployed card is a Stage.
+_Avoid_: Field card
+
+**Zone move**:
+One card going from a position in one Zone to a position in another, as the SIM's `RZ1` lines record it. It says what moved, never why. Several moves of one game replay the Hand, Board, Life and Trash exactly.
+_Avoid_: Transfer, RZ1 event

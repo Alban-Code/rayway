@@ -56,6 +56,7 @@ from rayway_ai.sim.events import (
     TopDeckLooked,
     TriggerActivated,
     TurnOrderChosen,
+    ZoneMove,
     ZoneSnapshot,
 )
 from rayway_ai.sim.patterns import (
@@ -118,6 +119,8 @@ from rayway_ai.sim.patterns import (
     RESTRICTION_PLAYER,
     RETURN_TO_HAND,
     REVEAL_DRAW,
+    RZ1_MOVE,
+    RZ1_PLAYER,
     SENT_TO_DECK_BOTTOM,
     SET_ACTIVE,
     TAKEN_FROM_TRASH,
@@ -159,6 +162,12 @@ def _don_minus(m: re.Match[str], line_number: int, state: ParserState) -> Event:
 
 def _leader_is(m: re.Match[str], line_number: int, state: ParserState) -> Event:
     state.leaders[m["player"]] = m["code"]
+    if len(state.leaders) == 2:
+        # Fallback for the logs without RZ1 PLY lines: RZ1 player 1 is the 2nd "Leader is"
+        # (true in all 60 logs that have PLY, and it matches every Snapshot of the 28 that don't).
+        # A later PLY line overwrites it.
+        first, second = state.leaders
+        state.seats = {"1": second, "2": first}
     return LeaderIs(
         line=line_number,
         turn=state.turn,
@@ -719,6 +728,27 @@ def _card_activated(m: re.Match[str], line_number: int, state: ParserState) -> E
     )
 
 
+def _rz1_player(m: re.Match[str], line_number: int, state: ParserState) -> None:
+    state.seats[m["number"]] = m["player"]
+
+
+def _zone_move(m: re.Match[str], line_number: int, state: ParserState) -> Event | None:
+    player = state.seats.get(m["number"])
+    if player is None:  # e.g. the self-play log, whose PLY lines have no name
+        return None
+    return ZoneMove(
+        line=line_number,
+        turn=state.turn,
+        player=player,
+        seq=int(m["seq"]),
+        card_code=m["code"],
+        from_zone=int(m["from_zone"]),
+        from_idx=int(m["from_idx"]),
+        to_zone=int(m["to_zone"]),
+        to_idx=int(m["to_idx"]),
+    )
+
+
 Handler = Callable[[re.Match[str], int, ParserState], Event | None]
 HANDLERS: list[tuple[re.Pattern[str], Handler]] = [
     (DON_PHASE, _don_phase),
@@ -788,4 +818,6 @@ HANDLERS: list[tuple[re.Pattern[str], Handler]] = [
     (TARGET_CHANGED, _target_changed),
     (CARD_ACTIVATED, _card_activated),
     (PREVENT_EFFECT, _detail_effect(EffectKind.RESTRICTION)),
+    (RZ1_PLAYER, _rz1_player),
+    (RZ1_MOVE, _zone_move),
 ]
