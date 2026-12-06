@@ -17,7 +17,7 @@ React 19 SPA served by Vite. Frontend for the Rayway One Piece TCG companion.
 
 The web app talks to the API at `http://localhost:3000` from `http://localhost:5173`. All API fetches **must** use `credentials: 'include'` so that the `better-auth.session_token` cookie is sent. A small `api/client.ts` wrapper centralizes this.
 
-The API side needs matching CORS + `trustedOrigins` config — see [`../../CLAUDE.md`](../../CLAUDE.md) → "Web" section.
+The API side needs matching CORS + `trustedOrigins` config.
 
 ## Scripts
 

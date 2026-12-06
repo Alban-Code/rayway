@@ -56,6 +56,5 @@ npm run ingest:punk    # ingest cards from buhbbl/punk-records (idempotent, incr
 | `decks/`   | 🚧     | `GET /api/decks`, `GET /:id`, `POST /api/decks` shipped; build rules (leader, color intersection, ≤4/`Card.code`, ≤50, no DON!!/Leader) enforced in service + unit-tested. `PATCH`/`DELETE` pending. |
 | `collection/`, `formats/`, `types/`, `tags/`, `mentor/` | ❌ | Not yet implemented. |
 
-See [`../../CLAUDE.md`](../../CLAUDE.md) for architecture, conventions, and known gotchas (ESM `.js` extensions, Prisma 7 generator, Better Auth wrapper version sync, etc.).
 
 See [`docs/database.md`](docs/database.md) for the full data model reference and [`docs/punk-records.md`](docs/punk-records.md) for the ingestion source format.

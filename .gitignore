@@ -25,9 +25,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-#Design
-maquettes/
-
 # Python
 .venv/
 __pycache__/
@@ -35,6 +32,3 @@ __pycache__/
 *.egg-info/
 # AI service: copyrighted rule PDFs and unknown-content SIM logs
 apps/ai/data/
-
-# graphify output
-graphify-out/
