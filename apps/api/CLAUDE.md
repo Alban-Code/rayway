@@ -1,0 +1,38 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What the project is
+
+REST API for the Rayway One Piece TCG companion. NestJS 11 (ESM, NodeNext), Prisma 7 on PostgreSQL, Better Auth via `@thallesp/nestjs-better-auth`, tests with Vitest 4.
+
+```
+src/{cards,decks,types,users,auth}/   feature modules: controller, service, dto/, internal/
+src/ingestion/punk-records/           card import from the buhbbl/punk-records git repo
+src/generated/prisma/                 Prisma client (gitignored)
+prisma/  docs/  http/                 schema + migrations, reference docs, manual .http scenarios
+```
+
+`decks` is partly done: `GET` and `POST` exist, `PATCH` and `DELETE` are pending. Routes are under `/api/`, Swagger at `/api/docs`.
+
+## Why it works the way it does
+
+- **Multi-language data.** Each entity is a language-neutral core plus `<Entity>Translation` rows, with English as fallback (`pickByLang`). Adding a language is an `INSERT`, not a migration. `CardType` is the join table for in-game types, unrelated to `Card.category` (Leader, Character, Event, Stage, Don).
+- **Deck rules** (`decks/internal/assertDeckRules`): leader, color intersection, at most 4 copies per `Card.code`, at most 50 cards, no DON!! or Leader in the main deck.
+- **Auth guard is global.** Routes are protected unless they opt out with `@AllowAnonymous()`, as the cards routes do.
+- **`internal/`** holds each module's Prisma `include` objects, `mapX` row-to-DTO functions and `buildXWhere` builders.
+
+## How Claude should operate within it
+
+```bash
+npm run build | lint | test
+npx vitest run src/decks/internal/deck-rules.spec.ts   # one file
+npx vitest run -t "nom du test"                        # one test by name
+npx prisma migrate dev && npx prisma generate
+npm run ingest:punk                                    # idempotent, incremental
+```
+
+- After any `schema.prisma` change, run `npx prisma generate` yourself. With the custom output path, `migrate dev` does not always regenerate the client, and the build then fails on stale types.
+- Read `docs/database.md` before touching the schema and `docs/punk-records.md` before touching ingestion.
+- `apps/api/.env` needs `DATABASE_URL`, `BETTER_AUTH_SECRET` (at least 32 chars) and `BETTER_AUTH_URL`.
+- Better Auth returns 403 `MISSING_OR_NULL_ORIGIN` without a trusted `Origin` header. In curl or `.http` files, send `Origin: http://localhost:5173`.

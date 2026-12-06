@@ -1,0 +1,29 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What the project is
+
+React 19 SPA for the Rayway One Piece TCG companion. Vite 8, react-router 7 (SPA mode, no SSR), TanStack Query 5, `better-auth/react`, Tailwind 4 with shadcn/ui, `react-hook-form` + `zod`, Vitest 4.
+
+```
+src/api/         API client and typed calls
+src/components/  auth, cards, layouts, ui
+src/pages/  src/lib/
+```
+
+## Why it works the way it does
+
+- The app runs on `localhost:5173` and the API on `localhost:3000`. Auth is a session cookie, so every API call must send it.
+- The wrapper in `src/api/` sets `credentials: 'include'` in one place so no call forgets it.
+
+## How Claude should operate within it
+
+```bash
+npm run dev      # port 5173
+npm run build    # tsc -b, then vite build
+npm run lint
+npm test
+```
+
+- Call the API through the wrapper in `src/api/`. A raw `fetch` without `credentials: 'include'` loses the session and the API answers as if logged out.
