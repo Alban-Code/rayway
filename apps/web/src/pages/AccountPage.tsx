@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { useState } from "react";
 
 export function AccountPage() {
-    const { data: session, isPending, error } = useSession();
+    const { data: session, isPending } = useSession();
     const navigate = useNavigate()
     const [isSigningOut, setIsSigningOut] = useState(false)
 

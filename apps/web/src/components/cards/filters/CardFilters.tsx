@@ -19,7 +19,7 @@ export function CardFilters() {
             </FilterSection>
 
             <FilterSection title="Colors">
-                <ToggleFilterGroups options={COLORS} isActive={(c) => colors.includes(c)} onToggle={(c, _) => handleColorClick(c)} />
+                <ToggleFilterGroups options={COLORS} isActive={(c) => colors.includes(c)} onToggle={(c) => handleColorClick(c)} />
             </FilterSection>
 
             <FilterSection title="Categories">
@@ -35,11 +35,11 @@ export function CardFilters() {
             </FilterSection>
 
             <FilterSection title="Costs">
-                <ToggleFilterGroups options={COSTS} isActive={(c) => costs.includes(c)} onToggle={(c, _) => setCost(c)} />
+                <ToggleFilterGroups options={COSTS} isActive={(c) => costs.includes(c)} onToggle={(c) => setCost(c)} />
             </FilterSection>
 
             <FilterSection title="counters">
-                <ToggleFilterGroups options={COUNTERS} isActive={(c) => counters.includes(c)} onToggle={(c, _) => setCounter(c)} />
+                <ToggleFilterGroups options={COUNTERS} isActive={(c) => counters.includes(c)} onToggle={(c) => setCounter(c)} />
             </FilterSection>
         </aside >)
 }

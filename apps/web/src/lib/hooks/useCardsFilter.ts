@@ -94,7 +94,7 @@ export function useCardsFilter() {
         setSearchParams((prev) => {
             prev.delete('page')
             prev.delete('types')
-            types.forEach((type: any) => prev.append('types', type))
+            types.forEach((type: string) => prev.append('types', type))
             return prev
         })
 

@@ -1,19 +1,62 @@
+import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "react-router"
 import { fetchCardNames, type CardListParams } from "@/api/cards"
 import { useCards } from "@/lib/hooks/useCards"
 import { useTypes } from "@/lib/hooks/useTypes"
+import { mentionFilters, type MentionFilters } from "@/lib/mentionFilters"
 import { extractBracketLabels, renderEffect } from "@/lib/renderEffects"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 
 const MAX_THUMBS = 12
 
-function MentionCards({ params, lang, seeAll }: { params: CardListParams; lang: string; seeAll: string }) {
-    const { data } = useCards({ ...params, lang, limit: MAX_THUMBS })
-    if (!data) return <p className="text-xs text-muted-foreground">…</p>
+const CATEGORY_FR = { Leader: "Leader", Character: "Personnage", Event: "Événement", Stage: "Lieu" }
+
+function costLabel(costs: number[]) {
+    const [lo, hi] = [costs[0], costs[costs.length - 1]]
+    return lo === hi ? `Coût ${lo}` : lo === 0 ? `Coût ≤ ${hi}` : hi === 10 ? `Coût ≥ ${lo}` : `Coût ${lo}–${hi}`
+}
+
+// Les filtres déduits de la phrase sont des puces : un clic en désactive une si la déduction est fausse.
+function MentionCards({ params, filters, lang }: { params: CardListParams; filters: MentionFilters; lang: string }) {
+    const [off, setOff] = useState<string[]>([])
+    const chips = [
+        filters.category && { key: "category", label: lang === "fr" ? CATEGORY_FR[filters.category] : filters.category },
+        filters.costs && { key: "costs", label: costLabel(filters.costs) },
+        filters.excludeNames && { key: "exclude", label: `≠ ${filters.excludeNames[0]}` },
+    ].filter(Boolean) as { key: string; label: string }[]
+    const on = (k: string) => !off.includes(k)
+
+    const query: CardListParams = {
+        ...params,
+        category: on("category") ? filters.category : undefined,
+        costs: on("costs") ? filters.costs : undefined,
+        excludeNames: on("exclude") ? filters.excludeNames : undefined,
+    }
+    const { data } = useCards({ ...query, lang, limit: MAX_THUMBS })
+
+    const qs = new URLSearchParams({ lang })
+    query.types?.forEach((t) => qs.append("types", t))
+    if (query.names) qs.set("q", query.names[0])
+    if (query.category) qs.set("category", query.category)
+    query.costs?.forEach((c) => qs.append("costs", String(c)))
+    const seeAll = `/cards?${qs}`
 
     return (
         <div className="flex flex-col gap-2">
+            {chips.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                    {chips.map((c) => (
+                        <button key={c.key} type="button" aria-pressed={on(c.key)}
+                            onClick={() => setOff(on(c.key) ? [...off, c.key] : off.filter((k) => k !== c.key))}
+                            className={`text-xs px-1.5 border border-border ${on(c.key) ? "bg-card" : "line-through opacity-50"}`}>
+                            {c.label}
+                        </button>
+                    ))}
+                </div>
+            )}
+            {!data && <p className="text-xs text-muted-foreground">…</p>}
+            {data && (<>
             <div className="grid grid-cols-4 gap-2">
                 {data.items.map((c) => {
                     const img = c.variants.find((v) => v.variantType === "Regular")?.imageUrl ?? c.variants[0]?.imageUrl
@@ -24,9 +67,11 @@ function MentionCards({ params, lang, seeAll }: { params: CardListParams; lang: 
                     )
                 })}
             </div>
+            {data.total === 0 && <p className="text-xs text-muted-foreground">Aucune carte</p>}
             {data.total > MAX_THUMBS && (
                 <Link to={seeAll} className="text-xs underline">+{data.total - MAX_THUMBS} autres</Link>
             )}
+            </>)}
         </div>
     )
 }
@@ -42,14 +87,14 @@ export function EffectText({ text, lang }: { text: string; lang: string }) {
         staleTime: Infinity,
     })
 
-    return renderEffect(text, (kind, label, node) => {
+    return renderEffect(text, (kind, label, node, { before, after }) => {
         let params: CardListParams | undefined
-        let seeAll = ""
+        let filters: MentionFilters = {}
         if (kind === "type") {
             const code = types?.find((t) => t.label === label)?.code
-            if (code) { params = { types: [code] }; seeAll = `/cards?types=${encodeURIComponent(code)}&lang=${lang}` }
+            if (code) { params = { types: [code] }; filters = mentionFilters(before, after) }
         } else if (known?.includes(label)) {
-            params = { names: [label] }; seeAll = `/cards?q=${encodeURIComponent(label)}&lang=${lang}`
+            params = { names: [label] }
         }
         if (!params) return node
 
@@ -57,7 +102,7 @@ export function EffectText({ text, lang }: { text: string; lang: string }) {
             <HoverCard openDelay={200} closeDelay={100}>
                 <HoverCardTrigger asChild><span tabIndex={0} className="cursor-help">{node}</span></HoverCardTrigger>
                 <HoverCardContent side="bottom" align="start" className="w-[340px] p-3">
-                    <MentionCards params={params} lang={lang} seeAll={seeAll} />
+                    <MentionCards params={params} filters={filters} lang={lang} />
                 </HoverCardContent>
             </HoverCard>
         )

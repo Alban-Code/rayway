@@ -45,6 +45,14 @@ export class CardQueryDto {
     names?: string[]
 
     @IsOptional()
+    @IsArray()
+    @ArrayMaxSize(50)
+    @IsString({ each: true })
+    @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
+    @ApiPropertyOptional({ type: String, isArray: true, description: "Exclut les cartes dont le nom exact est dans cette liste" })
+    excludeNames?: string[]
+
+    @IsOptional()
     @IsString()
     @ApiPropertyOptional({ description: "Recherche full-text sur le nom et l'effet" })
     q?: string;
