@@ -61,7 +61,7 @@ export function AuthForm({ mode, onToggleMode }: AuthFormProps) {
                 {isSignIn ? <SignInForm /> : <SignUpForm />}
 
                 <div className="auth-foot">
-                    Protected by ⌘K Auth · <a href="#">status</a> · <a href="#">privacy</a> · <a href="#">terms</a>
+                    <span>Protected by ⌘K Auth</span> <a href="#">status</a> <a href="#">privacy</a> <a href="#">terms</a>
                 </div>
             </div>
         </section >

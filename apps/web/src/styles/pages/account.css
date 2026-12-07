@@ -1,47 +1,48 @@
+/* Hallmark · shape: app screen · theme: Terrazzo · redesign: full · v2.0.0 */
 .account-page {
     max-width: 640px;
     margin: 0 auto;
-    padding: 48px 24px;
+    padding: var(--space-xl) var(--space-lg);
     display: flex;
     flex-direction: column;
-    gap: 24px;
-}
-
-.account-page h1 {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--fg-1);
+    gap: var(--space-lg);
 }
 
 .account-page .panel {
-    padding: 24px;
+    padding: var(--space-lg);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-md);
 }
 
+/* Rows hang from hairlines, like a spec sheet. */
 .account-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 14px;
+    padding-bottom: var(--space-md);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    font-size: var(--text-md);
+}
+
+.account-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
 }
 
 .account-row .k {
-    color: var(--fg-3);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 11px;
-    font-weight: 700;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
 }
 
 .account-row .v {
-    color: var(--fg-1);
-    font-family: var(--font-mono);
+    color: var(--color-ink);
+    font-weight: 500;
 }
 
 .account-actions {
     display: flex;
-    gap: 12px;
+    gap: var(--space-sm);
     justify-content: flex-end;
 }

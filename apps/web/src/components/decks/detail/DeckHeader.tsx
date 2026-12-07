@@ -19,13 +19,12 @@ export function DeckHeader({ deck }: DeckHeaderProps) {
     return (
         <header className="deck-header" style={style}>
             <div className={leader.imageUrl ? "deck-header__art has-image" : "deck-header__art"} />
-            <div className="deck-header__bar" />
             <div className="deck-header__body">
                 <div className="deck-header__title-row">
                     <h1 className="deck-header__name">{deck.name}</h1>
                     {deck.isPublic && <span className="deck-header__badge">Public</span>}
                 </div>
-                <p className="deck-header__leader">Leader · {leader.name}</p>
+                <p className="deck-header__leader">Leader: {leader.name}</p>
                 {deck.description && <p className="deck-header__desc">{deck.description}</p>}
                 <div className="deck-header__meta">
                     <div className="deck-header__pips">

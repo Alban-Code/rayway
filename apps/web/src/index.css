@@ -1,4 +1,9 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Terrazzo (deal 3/3, seed companion-app-one-piece-3b53·788186a7·2026-12-06·r0) · redesign: full
+ * nav: top bar, wordmark left, links centre, session right · signature: the card in a ruled frame with a hard offset · states: loading, empty, error, full · terrazzo: off-white, radius 0, rust signal
+ * axes: light/geometric-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V3 · weakest: V, the card art is the only colour so empty and loading screens read plain on purpose */
 @import "./styles/tokens.css";
+@import "./styles/base.css";
 @import "./styles/primitives.css";
 @import "./styles/chrome.css";
 @import "./styles/pages/auth.css";
@@ -10,49 +15,31 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* shadcn semantic names, bridged to the Terrazzo tokens. Controls are ink, never rust. */
 @layer base {
   :root {
-    /* Surfaces */
-    --background: var(--bg-canvas);
-    --foreground: var(--fg-1);
-    --card: var(--bg-panel);
-    --card-foreground: var(--fg-1);
-    --popover: var(--bg-panel-2);
-    --popover-foreground: var(--fg-1);
+    --background: var(--color-paper);
+    --foreground: var(--color-ink);
+    --card: var(--color-plate);
+    --card-foreground: var(--color-ink);
+    --popover: var(--color-plate);
+    --popover-foreground: var(--color-ink);
+    --primary: var(--color-ink);
+    --primary-foreground: var(--color-paper);
+    --secondary: var(--color-paper-2);
+    --secondary-foreground: var(--color-ink);
+    --muted: var(--color-paper-2);
+    --muted-foreground: var(--color-muted);
+    /* shadcn "accent" is the hover and selected surface */
+    --accent: var(--color-accent-soft);
+    --accent-foreground: var(--color-ink);
+    --destructive: var(--color-error);
+    --border: var(--color-rule);
+    --input: var(--color-ink);
+    --ring: var(--color-focus);
+    --radius: 0px;
 
-    /* Brand */
-    --primary: var(--accent);
-    --primary-foreground: var(--accent-fg);
-
-    /* Secondary / muted / subtle hovers */
-    --secondary: var(--bg-panel-2);
-    --secondary-foreground: var(--fg-1);
-    --muted: var(--bg-panel);
-    --muted-foreground: var(--fg-3);
-    --accent: var(--bg-panel-2);
-    /* shadcn "accent" = hover bg, ≠ accent Rayway */
-    --accent-foreground: var(--fg-1);
-
-    /* Status */
-    --destructive: var(--danger);
-    --destructive-foreground: var(--fg-1);
-
-    /* Hairlines & focus */
-    --border: var(--border);
-    /* collision OK : même sémantique */
-    --input: var(--border);
-    /* shadcn input = couleur de bordure */
-    --ring: var(--accent);
-    /* anneau de focus = brand */
-
-    /* Radius — shadcn s'attend à 4 niveaux dérivés */
-    --radius: var(--r-md);
-
-    /* Chart series — the @theme bridge maps --color-chart-N here.
-       Derived from the brand accent + identity hues, never hardcoded.
-       Single-series charts (e.g. the cost curve) override to the deck
-       identity color via the ChartConfig instead of using --chart-1. */
-    --chart-1: var(--accent);
+    --chart-1: var(--color-accent);
     --chart-2: var(--id-blue);
     --chart-3: var(--id-green);
     --chart-4: var(--id-purple);
@@ -60,25 +47,10 @@
   }
 }
 
-body {
-  font-family: var(--font-body);
-  background: var(--bg-canvas);
-  color: var(--fg-1);
-}
-
-
-
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: 'Inter Variable', sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
+  --font-heading: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-outlier);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -102,13 +74,13 @@ body {
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
 }
 
 @layer base {

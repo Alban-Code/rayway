@@ -18,7 +18,6 @@ export function DeckCard({ deck }: DeckCardProps) {
     return (
         <Link to={`/decks/${deck.id}`} className="deck-tile" style={style}>
             <div className={imageUrl ? "deck-tile__art has-image" : "deck-tile__art"} />
-            <div className="deck-tile__bar" />
             <div className="deck-tile__body">
                 <div className="deck-tile__title-row">
                     <h3 className="deck-tile__name">{deck.name}</h3>

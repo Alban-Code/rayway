@@ -8,6 +8,12 @@ type DeckCategory = (typeof DECK_CATEGORY_ORDER)[number];
 // is not a counter and stays out of the breakdown.
 const COUNTER_VALUES = [0, 1000, 2000] as const;
 
+export const CATEGORY_LABELS: Record<string, string> = {
+    Character: "Personnages",
+    Event: "Events",
+    Stage: "Stages",
+};
+
 function byCostThenName(a: DeckCardDto, b: DeckCardDto) {
     return (a.cost ?? Infinity) - (b.cost ?? Infinity) || a.name.localeCompare(b.name);
 }

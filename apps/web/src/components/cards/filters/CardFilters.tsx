@@ -9,8 +9,8 @@ export function CardFilters() {
     const { colors, category, attribute, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, setCost, setCounter } = useCardsFilter()
 
     return (
-        <aside className="border-r border-border bg-card overflow-y-auto p-4 space-y-6">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+        <aside className="border-r-2 border-foreground bg-card overflow-y-auto p-4 space-y-6">
+            <h2 className="text-sm font-medium text-muted-foreground">
                 Filters
             </h2>
 

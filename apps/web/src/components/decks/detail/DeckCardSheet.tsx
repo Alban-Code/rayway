@@ -35,7 +35,7 @@ export function DeckCardSheet() {
                             <img
                                 src={card.variant.imageUrl}
                                 alt={card.name}
-                                className="w-full max-w-[360px] self-center rounded-xl"
+                                className="w-full max-w-[360px] self-center"
                             />
                         )}
                         <DeckCardDetail card={card} />

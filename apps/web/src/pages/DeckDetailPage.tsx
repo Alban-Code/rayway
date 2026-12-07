@@ -3,6 +3,7 @@ import { DeckHeader } from "@/components/decks/detail/DeckHeader";
 import { DeckStats } from "@/components/decks/detail/DeckStats";
 import { useDeckDetail } from "@/lib/hooks/useDeckDetail";
 import { idColorStyle } from "@/lib/idStyle";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Outlet, useParams } from "react-router"
 
 export function DeckDetailPage() {
@@ -11,9 +12,9 @@ export function DeckDetailPage() {
 
     const { data, isPending, isError } = useDeckDetail(id!);
 
-    if (isPending) return (<div>Loading</div>);
+    if (isPending) return (<div className="deck-detail" aria-busy="true"><Skeleton className="h-60 w-full" /><div className="deck-detail__body"><Skeleton className="h-96" /><Skeleton className="h-96" /></div></div>);
 
-    if (isError) return (<div>Error</div>)
+    if (isError) return (<p role="alert" className="text-destructive text-center p-10">Error</p>)
 
     return (
         <div className="deck-detail" style={idColorStyle(data.leader.colors)}>

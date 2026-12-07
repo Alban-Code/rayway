@@ -13,7 +13,7 @@ function idStyle(color: CardColor): CSSProperties {
     return { ["--id-color" as string]: map[color] } as CSSProperties;
 }
 
-const HERO_TAGLINE = "OP02 META · LIVE"
+const HERO_TAGLINE = "OP02 meta, live"
 
 type HeroCardData = {
     color: CardColor
@@ -27,7 +27,6 @@ type HeroCardData = {
 function HeroCard({ color, tag, cost, name, code, position }: HeroCardData) {
     return (
         <div className={`hc ${position}`} style={idStyle(color)}>
-            <div className="top-bar" />
             <div className="art" />
             <div className="ttag">{tag}</div>
             <div className="cost">{cost}</div>
@@ -52,16 +51,13 @@ export function AuthHero() {
                 <div className="wm">Rayway</div>
             </div>
             <div className="hero-copy">
-                <div className="eyebrow">
-                    <span className="dot" />
-                    {HERO_TAGLINE}
-                </div>
+                <p className="hero-tag">{HERO_TAGLINE}</p>
                 <h1>
                     Build sharper decks{" "}
                     <span className="accent">with a coach in the room</span>
                 </h1>
                 <p>
-                    Rayway is a card library, deckbuilder, and AI sparring partner — wrapped in one keystroke.
+                    Rayway is a card library, deckbuilder, and AI sparring partner, wrapped in one keystroke.
                     Drop a list, ask for a counter, simulate a thousand games before sleeve-up.
                 </p>
             </div>
@@ -72,7 +68,7 @@ export function AuthHero() {
                 </div>
                 <div className="s">
                     <div className="v">
-                        18 <span style={{ fontSize: 16, color: "var(--fg-3)" }}>archetypes</span>
+                        18 <span style={{ fontSize: 16, color: "var(--color-paper-3)" }}>archetypes</span>
                     </div>
                     <div className="l">live meta</div>
                 </div>

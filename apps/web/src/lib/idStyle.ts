@@ -11,7 +11,7 @@ const COLORS_VARS: Record<Color, string> = {
 }
 
 export function idColorStyle(colors: Color[]): CSSProperties {
-    const a = colors[0] ? COLORS_VARS[colors[0]] : "var(--accent)"
+    const a = colors[0] ? COLORS_VARS[colors[0]] : "var(--color-muted)"
     const b = colors[1] ? COLORS_VARS[colors[1]] : a
 
     return { '--id-color-a': a, '--id-color-b': b } as CSSProperties

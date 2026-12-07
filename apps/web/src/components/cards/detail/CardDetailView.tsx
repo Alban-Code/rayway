@@ -17,7 +17,6 @@ export function CardDetailView({ card }: CardDetailViewProps) {
                 className="card-tile card-tile--static mx-auto w-full max-w-[360px]"
                 style={{ ...idColorStyle(card.colors), ...(imageUrl ? { '--art-image': `url(${imageUrl})` } : {}) }}
             >
-                <div className="top-bar" />
                 <div className={imageUrl ? "art has-image" : "art"} />
             </section>
 
@@ -25,7 +24,7 @@ export function CardDetailView({ card }: CardDetailViewProps) {
                 <CardDetailHeader card={card} />
                 <CardDetailStats card={card} />
                 <CardDetailChips card={card} />
-                <CardDetailEffects card={card} />
+                <CardDetailEffects card={card} lang={card.language} />
                 <CardDetailVariants card={card} />
             </section>
         </div>

@@ -1,26 +1,28 @@
+/* Card tile: the card itself, flat in a ruled frame. The hover swaps the offset from paper to ink. */
+
 .card-tile {
-    --id-color: var(--id-color-a, var(--accent));
-    aspect-ratio: 0.715 / 1;
-    border-radius: var(--r-card);
+    --id-color: var(--id-color-a, var(--color-muted));
     position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), opacity 120ms;
-    background: var(--bg-panel-2);
-    border: 1px solid var(--border-2);
-    isolation: isolate;
-    box-shadow: var(--shadow-card-rest);
     display: block;
+    aspect-ratio: 0.715 / 1;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
     text-decoration: none;
     color: inherit;
+    background: var(--color-plate);
+    transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
 }
 
+.card-tile:hover {
+    transform: translateY(-3px);
+}
+
+/* No artwork (a language gap): a flat tint of the card's first colour. */
 .card-tile .art {
     position: absolute;
     inset: 0;
-    background:
-        radial-gradient(ellipse at 30% 25%, color-mix(in oklch, var(--id-color-a, var(--accent)) 70%, transparent), transparent 60%),
-        linear-gradient(160deg, color-mix(in oklch, var(--id-color-a, var(--accent)) 36%, oklch(0.22 0.04 280)), color-mix(in oklch, var(--id-color-b, var(--accent)) 36%, oklch(0.14 0.02 280)));
+    background: color-mix(in oklch, var(--id-color-a, var(--color-muted)) 22%, var(--color-plate));
 }
 
 .card-tile .art.has-image {
@@ -29,63 +31,30 @@
     background-position: center;
 }
 
-.card-tile .art::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        repeating-linear-gradient(135deg, transparent 0 12px, rgba(255, 255, 255, .025) 12px 13px),
-        linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, .55));
-    mix-blend-mode: overlay;
-}
-
-.card-tile .top-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--id-color-a, var(--accent)), var(--id-color-b, var(--accent)));
-    box-shadow: 0 0 10px var(--id-color-a, var(--accent));
-    z-index: 2;
-}
-
-.card-tile:not(.card-tile--static):hover {
-    transform: translateY(-4px) scale(1.02);
-    z-index: 5;
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--id-color-a, var(--accent)) 50%, transparent),
-        0 0 0 1px color-mix(in oklch, var(--id-color-b, var(--accent)) 50%, transparent),
-        -16px 0 calc(38px * var(--glow-mult, 1)) color-mix(in oklch, var(--id-color-a, var(--accent)) calc(30% * var(--glow-mult, 1)), transparent),
-        16px 0 calc(38px * var(--glow-mult, 1)) color-mix(in oklch, var(--id-color-b, var(--accent)) calc(30% * var(--glow-mult, 1)), transparent),
-        var(--shadow-card-hover);
-}
-
 .card-tile.card-tile--static {
     cursor: default;
-    border-color: color-mix(in oklch, var(--id-color-a, var(--accent)) 40%, transparent);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--id-color-a, var(--accent)) 55%, transparent),
-        0 0 40px color-mix(in oklch, var(--id-color-a, var(--accent)) 15%, transparent),
-        var(--shadow-card-rest);
+}
+
+.card-tile.card-tile--static:hover {
+    transform: none;
+    box-shadow: none;
 }
 
 .card-tile .compare-check {
     position: absolute;
-    top: 8px;
-    left: 8px;
-    width: 18px;
-    height: 18px;
-    border-radius: 6px;
-    background: var(--accent);
-    color: var(--accent-fg);
+    top: var(--space-xs);
+    left: var(--space-xs);
+    width: 20px;
+    height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 12px color-mix(in oklch, var(--accent-glow) 25%, transparent);
-    z-index: 3;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    z-index: var(--z-raised);
 }
 
 .card-tile.in-compare {
-    box-shadow: 0 0 0 2px var(--accent), 0 0 24px color-mix(in oklch, var(--accent-glow) 20%, transparent), var(--shadow-card-rest);
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
 }

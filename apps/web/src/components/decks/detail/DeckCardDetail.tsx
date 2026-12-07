@@ -19,7 +19,7 @@ export function DeckCardDetail({ card }: DeckCardDetailProps) {
             </header>
             <CardDetailStats card={card} />
             <CardDetailChips card={card} />
-            <CardDetailEffects card={card} />
+            <CardDetailEffects card={card} lang={card.languageCode} />
         </div>
     )
 }

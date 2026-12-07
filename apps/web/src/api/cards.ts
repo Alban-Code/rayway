@@ -112,6 +112,7 @@ export type CardListParams = {
     colors?: Color[]
     category?: Category,
     q?: string,
+    names?: string[],
     attribute?: Attribute,
     types?: string[],
     costs?: number[],
@@ -133,6 +134,8 @@ export async function fetchCards(params: CardListParams = {}): Promise<Paginated
     if (params.attribute !== undefined) queryString.set('attribute', params.attribute)
 
     if (params.q) queryString.set('q', params.q)
+
+    params.names?.forEach((n) => queryString.append('names', n))
 
     if (params.types !== undefined && params.types.length > 0) {
         params.types.forEach((type) => queryString.append('types', type))
@@ -158,3 +161,11 @@ export async function fetchCard(code: string, lang?: string): Promise<CardListIt
     return api<CardListItemDto>(path)
 }
 
+
+
+export async function fetchCardNames(names: string[], lang: string): Promise<string[]> {
+    const qs = new URLSearchParams({ lang })
+    names.forEach((n) => qs.append('names', n))
+
+    return api<string[]>(`/cards/names?${qs}`)
+}

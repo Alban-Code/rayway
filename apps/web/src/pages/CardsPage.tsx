@@ -55,9 +55,9 @@ export function CardsPage() {
                 )}
             >
                 <header className="flex items-end justify-between px-7 pt-5 pb-3 border-b border-border">
-                    <h1 className="text-3xl font-bold tracking-tight">
+                    <h1 className="text-3xl">
                         Cards
-                        {data && (<span className="text-sm font-mono text-muted-foreground ml-2 font-normal"> · {data.total} results</span>)}
+                        {data && (<span className="font-body text-sm text-muted-foreground ml-3 font-medium tracking-normal"><span className="code">{data.total}</span> results</span>)}
                     </h1>
                     <Select value={filters.lang} onValueChange={(v) => { if (isLang(v)) filters.setLang(v) }}>
                         <SelectTrigger>

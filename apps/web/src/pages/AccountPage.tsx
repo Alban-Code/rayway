@@ -16,7 +16,7 @@ export function AccountPage() {
     }
 
     if (isPending) {
-        return <div>Loading...</div>
+        return <div className="account-page" aria-busy="true"><div className="muted">Loading…</div></div>
     }
 
     const user = session!.user

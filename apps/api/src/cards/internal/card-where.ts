@@ -2,7 +2,7 @@ import { Prisma } from "../../generated/prisma/client.js";
 import { CardQueryDto } from "../dto/card-query.dto.js";
 
 export function buildCardWhere(query: CardQueryDto): Prisma.CardWhereInput {
-    const { category, attribute, colors, q, tags, types, lang, costs, counters } = query;
+    const { category, attribute, colors, q, names, tags, types, lang, costs, counters } = query;
     return {
         ...(category && { category }),
         ...(attribute && { attributes: { has: attribute } }),
@@ -20,6 +20,8 @@ export function buildCardWhere(query: CardQueryDto): Prisma.CardWhereInput {
                 }
             }
         }),
+        // AND car `q` occupe déjà la clé `translations`
+        ...(names?.length && { AND: [{ translations: { some: { languageCode: lang, name: { in: names } } } }] }),
         ...(lang && { variants: { some: { images: { some: { languageCode: lang } } } } }),
         ...(costs?.length && { cost: { in: costs } }),
         ...(counters?.length && {

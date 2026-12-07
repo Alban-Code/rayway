@@ -2,9 +2,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function DecksSkeleton() {
     return (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3">
-            {Array.from({ length: 18 }).map((_, i) => (
-                <Skeleton key={i} className="aspect-[0.715/1] rounded-xl" />
+        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {Array.from({ length: 8 }).map((_, i) => (
+                <Skeleton key={i} className="aspect-[16/10]" />
             ))}
         </div>
     )

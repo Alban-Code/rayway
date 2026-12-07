@@ -15,15 +15,16 @@ export function ActiveFilterChips() {
 
     return (
         <div className="flex flex-wrap items-center gap-1.5 px-7 py-3 border-b border-border bg-muted/40">
-            <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground mr-1">
+            <span className="text-sm font-medium text-muted-foreground mr-1">
                 Filters
             </span>
             {colors.map((c) => (
                 <Badge key={c} variant="secondary" className="gap-1.5 pr-1" style={{ '--chip-color': COLOR_VARS[c] } as CSSProperties}>
-                    <span className="size-2 rounded-full" style={{ background: 'var(--chip-color)' }} />
+                    <span className="size-2" style={{ background: 'var(--chip-color)' }} />
                     {c}
                     <button
                         type="button"
+                        aria-label={`Remove ${c}`}
                         onClick={() => handleColorClick(c)}
                         className="ml-1 hover:text-destructive"
                     >
@@ -57,11 +58,11 @@ export function ActiveFilterChips() {
             )}
 
             {!typeOptions
-                ? types.map((type) => <Skeleton key={type} className="h-5 w-20 rounded-full" />)
+                ? types.map((type) => <Skeleton key={type} className="h-6 w-20" />)
                 : types.map((type) => (
                     <Badge key={type} variant="secondary" className="gap-1.5 pr-1">
                         {labelByCode.get(type) ?? type}
-                        <button type="button" onClick={() => setTypes(types.filter((t) => t !== type))} className="ml-1 hover:text-destructive">×</button>
+                        <button type="button" aria-label={`Remove ${labelByCode.get(type) ?? type}`} onClick={() => setTypes(types.filter((t) => t !== type))} className="ml-1 hover:text-destructive">×</button>
                     </Badge>
                 ))
             }
@@ -95,7 +96,7 @@ export function ActiveFilterChips() {
             }
 
             <div className="flex-1" />
-            <button type="button" onClick={clearAll} className="text-xs text-primary font-semibold hover:underline">Clear all</button>
+            <button type="button" onClick={clearAll} className="text-sm text-foreground font-medium underline underline-offset-4 hover:text-[var(--color-accent)]">Clear all</button>
         </div>
     )
 }

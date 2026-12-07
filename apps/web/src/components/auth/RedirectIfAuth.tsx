@@ -5,7 +5,7 @@ export function RedirectIfAuth() {
     const { data: session, isPending } = useSession()
 
     if (isPending) {
-        return <div>Loading...</div>
+        return <div>Loading…</div>
     }
 
     if (session) {

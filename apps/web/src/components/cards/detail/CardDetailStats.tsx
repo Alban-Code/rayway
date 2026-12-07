@@ -9,8 +9,8 @@ type CardDetailStatsProps = {
 function Stat({ label, value }: { label: string; value: number }) {
     return (
         <div className="flex flex-col gap-0.5">
-            <span className="text-[9px] uppercase tracking-[0.08em] text-muted-foreground font-bold">{label}</span>
-            <span className="text-xl font-display font-bold tabular-nums leading-none">{value}</span>
+            <span className="text-sm text-muted-foreground font-medium">{label}</span>
+            <span className="code text-xl leading-none">{value}</span>
         </div>
     );
 }
@@ -26,7 +26,7 @@ export function CardDetailStats({ card }: CardDetailStatsProps) {
     if (stats.length === 0) return null
 
     return (
-        <div className="flex gap-6 px-3.5 py-3 bg-card border border-border rounded-xl">
+        <div className="flex gap-6 px-3.5 py-3 bg-card border border-border">
             {stats}
         </div>
     )

@@ -18,7 +18,7 @@ export function DeckCardTile({ card }: DeckCardTileProps) {
     const pileLayers = Math.min(card.quantity - 1, MAX_PILE_LAYERS)
 
     const style = {
-        '--tile-color': card.colors[0] ? COLOR_VARS[card.colors[0]] : 'var(--accent)',
+        '--tile-color': card.colors[0] ? COLOR_VARS[card.colors[0]] : 'var(--color-muted)',
         ...(imageUrl ? { '--tile-image': `url(${imageUrl})` } : {}),
     } as CSSProperties
 

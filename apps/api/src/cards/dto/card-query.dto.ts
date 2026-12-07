@@ -1,4 +1,4 @@
-import { IsOptional, IsEnum, IsInt, Min, Max, IsArray, IsString, Length } from "class-validator";
+import { IsOptional, IsEnum, IsInt, Min, Max, IsArray, IsString, Length, ArrayMaxSize } from "class-validator";
 import { Transform, Type } from "class-transformer";
 import { ApiPropertyOptional } from "@nestjs/swagger";
 import { Attribute, Category, Color } from "../../generated/prisma/enums.js";
@@ -35,6 +35,14 @@ export class CardQueryDto {
     @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
     @ApiPropertyOptional({ type: String, isArray: true, example: ["straw-hat-crew", "animal"] })
     types?: string[]
+
+    @IsOptional()
+    @IsArray()
+    @ArrayMaxSize(50)
+    @IsString({ each: true })
+    @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
+    @ApiPropertyOptional({ type: String, isArray: true, description: "Noms de carte exacts (dans la langue demandée)" })
+    names?: string[]
 
     @IsOptional()
     @IsString()

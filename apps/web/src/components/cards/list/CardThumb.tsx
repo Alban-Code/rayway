@@ -26,7 +26,6 @@ export function CardThumb({ card }: CardThumbProps) {
         <HoverCard openDelay={300} closeDelay={100}>
             <HoverCardTrigger asChild>
                 <Link to={{ pathname: `/cards/${card.code}`, search: location.search }} className="card-tile" style={style}>
-                    <div className="top-bar" />
                     <div className={imageUrl ? "art has-image" : "art"} />
                 </Link>
             </HoverCardTrigger>
@@ -42,7 +41,7 @@ export function CardThumb({ card }: CardThumbProps) {
                         <CardDetailHeader card={card} />
                         <CardDetailStats card={card} />
                         <CardDetailChips card={card} />
-                        <CardDetailEffects card={card} />
+                        <CardDetailEffects card={card} lang={card.language} />
                     </div>
                 </div>
             </HoverCardContent>

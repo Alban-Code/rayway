@@ -36,5 +36,13 @@ export class CardsService {
 
     }
 
-
+    async existingNames(names: string[], lang: string): Promise<string[]> {
+        if (!names.length) return [];
+        const rows = await this.prisma.cardTranslation.findMany({
+            where: { languageCode: lang, name: { in: names } },
+            select: { name: true },
+            distinct: ['name'],
+        });
+        return rows.map((r) => r.name);
+    }
 }

@@ -19,6 +19,13 @@ export class CardsController {
         return this.cardsService.findAll(query);
     }
 
+    @Get('names')
+    @ApiOperation({ summary: "Parmi les noms fournis, ceux qui sont des noms de carte exacts" })
+    @ApiOkResponse({ type: String, isArray: true })
+    existingNames(@Query() query: CardQueryDto): Promise<string[]> {
+        return this.cardsService.existingNames(query.names ?? [], query.lang);
+    }
+
     @Get(':code')
     @ApiOperation({ summary: "Détail d'une carte par son code" })
     @ApiOkResponse({ type: CardListItemDto })
