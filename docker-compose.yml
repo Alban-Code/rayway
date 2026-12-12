@@ -1,0 +1,14 @@
+# Postgres seul : docker compose up -d
+# DATABASE_URL="postgresql://rayway:rayway@localhost:5432/onepiecetcg-db?schema=public"
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: rayway
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rayway}
+      POSTGRES_DB: onepiecetcg-db
+    ports: ["${DB_PORT:-5432}:5432"] # DB_PORT=5433 si le 5432 est déjà pris
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+volumes:
+  pgdata:
