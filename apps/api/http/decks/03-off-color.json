@@ -1,5 +1,6 @@
 {
   "name": "Carte hors-couleur (Red dans un deck Green/Purple)",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [
     { "variantCode": "EB01-013", "languageCode": "en", "quantity": 4 },

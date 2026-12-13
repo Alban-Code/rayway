@@ -13,8 +13,8 @@ export function useSavedDeck(deckId: string) {
 
     const cards = useQueries({
         queries: (data ? cardCodesOf(data) : []).map((code) => ({
-            queryKey: ['card', code, data!.leader.languageCode],
-            queryFn: () => fetchCard(code, data!.leader.languageCode),
+            queryKey: ['card', code, data!.languageCode],
+            queryFn: () => fetchCard(code, data!.languageCode),
         })),
     })
 

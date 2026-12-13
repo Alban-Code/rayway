@@ -42,8 +42,8 @@ export function DeckHeader({ deck }: DeckHeaderProps) {
                     </div>
                     <span className="deck-header__count">{cardCount}/50</span>
                     <Button asChild variant="outline" size="sm" className="ml-auto">
-                        {/* Le catalogue de l'éditeur s'ouvre dans la langue du Leader. */}
-                        <Link to={{ pathname: `/decks/${deck.id}/edit`, search: leader.languageCode === "en" ? "" : `?lang=${leader.languageCode}` }}>Modifier</Link>
+                        {/* L'éditeur s'ouvre dans la langue du deck. */}
+                        <Link to={{ pathname: `/decks/${deck.id}/edit`, search: deck.languageCode === "en" ? "" : `?lang=${deck.languageCode}` }}>Modifier</Link>
                     </Button>
                     <DeleteDeckButton
                         deckId={deck.id}

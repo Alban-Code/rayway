@@ -1,3 +1,4 @@
+import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
 import { IllustrationPicker } from "@/components/decks/editor/IllustrationPicker"
 import { CardDetailPreview } from "@/components/cards/detail/CardDetailPreview"
 import { CardPile } from "@/components/decks/CardPile"
@@ -20,7 +21,7 @@ export function DeckLineList({ lines, requestedLang, onRemove, onChangeIllustrat
     return (
         <ul className="deck-pile-grid">
             {sortedLines(lines).map((line) => {
-                const { card, variantCode, quantity } = line
+                const { card, variantCode, languageCode, quantity } = line
                 const { className, style } = pileTile(card.colors, lineImageUrl(line))
 
                 return (
@@ -43,6 +44,7 @@ export function DeckLineList({ lines, requestedLang, onRemove, onChangeIllustrat
                             </HoverCardContent>
                         </HoverCard>
                         <div className="deck-pile__controls">
+                            <LangFallbackBadge requested={requestedLang} served={[card.language, languageCode]} />
                             <IllustrationPicker lines={lines} line={line} onChange={onChangeIllustration} />
                             <Button type="button" variant="outline" size="icon-sm" aria-label={`Retirer un exemplaire de ${card.name}`} onClick={() => onRemove(variantCode)}>−</Button>
                         </div>

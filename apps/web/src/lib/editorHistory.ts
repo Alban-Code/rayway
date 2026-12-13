@@ -7,6 +7,7 @@ import type { DeckLine } from "@/lib/deckEditing";
 export type SavedDeck = {
     deckId: string
     fields: DeckFields
+    languageCode: string
     leader: DeckLeaderInputDto
     // Le Leader a pu être changé dans l'éditeur : il n'est alors plus celui de l'adresse.
     leaderCard?: CardListItemDto

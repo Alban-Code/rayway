@@ -41,6 +41,7 @@ Content-Type: application/json
 {
   "name": "Green/Purple Luffy — lifecycle",
   "isPublic": false,
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [
     { "variantCode": "EB01-012_p3", "languageCode": "en", "quantity": 4 },
@@ -60,6 +61,7 @@ Content-Type: application/json
 {
   "name": "RENAMED — replaced content",
   "isPublic": true,
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [
     { "variantCode": "EB01-016", "languageCode": "en", "quantity": 4 },
@@ -73,6 +75,7 @@ Content-Type: application/json
 
 {
   "name": "off-color update",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [ { "variantCode": "EB01-003_p2", "languageCode": "en", "quantity": 1 } ]
 }
@@ -86,6 +89,7 @@ Content-Type: application/json
 
 {
   "name": "ghost",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [ { "variantCode": "EB01-016", "languageCode": "en", "quantity": 1 } ]
 }
@@ -126,6 +130,7 @@ Content-Type: application/json
 
 {
   "name": "intruder deck",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [ { "variantCode": "EB01-016", "languageCode": "en", "quantity": 1 } ]
 }
@@ -138,6 +143,7 @@ Content-Type: application/json
 
 {
   "name": "hijack",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [ { "variantCode": "EB01-016", "languageCode": "en", "quantity": 1 } ]
 }

@@ -50,6 +50,20 @@ export function leaderChange(currentCode: string, lines: DeckLine[], card: CardL
     return { leader, lines: emptied, needsConfirmation: lines.length > 0 }
 }
 
+// `card` est la carte telle qu'elle est servie dans la nouvelle langue : l'illustration prend celle de son image, l'anglais en repli.
+export function convertIllustration<T extends { variantCode: string, languageCode: string }>(illustration: T, card: CardListItemDto | undefined): T {
+    const variant = card?.variants.find((v) => v.variantCode === illustration.variantCode)
+    return variant ? { ...illustration, languageCode: variant.language } : illustration
+}
+
+// Les cartes du deck dans la nouvelle langue ; `cards` les donne par code.
+export function convertLines(lines: DeckLine[], cards: ReadonlyMap<string, CardListItemDto>): DeckLine[] {
+    return lines.map((line) => {
+        const card = cards.get(line.card.code)
+        return card ? { ...convertIllustration(line, card), card } : line
+    })
+}
+
 export function removeCard(lines: DeckLine[], variantCode: string): DeckLine[] {
     return lines.flatMap((line) => {
         if (line.variantCode !== variantCode) return [line]

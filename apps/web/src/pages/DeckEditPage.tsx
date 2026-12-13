@@ -5,7 +5,8 @@ import type { SavedDeck } from "@/lib/editorHistory";
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter";
 import { useLeaderCard } from "@/lib/hooks/useLeaderCard";
 import { useSavedDeck } from "@/lib/hooks/useSavedDeck";
-import { Link, useParams } from "react-router";
+import { useState } from "react";
+import { Link, Navigate, useLocation, useParams } from "react-router";
 
 const loading = <Skeleton className="m-6 h-96" aria-busy="true" />
 
@@ -14,9 +15,16 @@ function loadError(message: string) {
 }
 
 function SavedDeckEditor({ saved, leaderCode }: { saved: SavedDeck, leaderCode: string }) {
+    const { state } = useLocation()
     const { lang } = useCardsFilter()
+    // La langue du deck est celle de l'adresse : à l'ouverture, on l'y met, même sur une adresse tapée à la main.
+    const [opened, setOpened] = useState(false)
     const { leader, isPending } = useLeaderCard(leaderCode, lang)
 
+    if (!opened) {
+        if (lang !== saved.languageCode) return <Navigate to={{ search: saved.languageCode === "en" ? "" : `?lang=${saved.languageCode}` }} state={state} replace />
+        setOpened(true)
+    }
     if (!leader) return isPending ? loading : loadError("Impossible de charger ce Leader.")
 
     return <DeckEditor key={leader.code} leader={leader} existing={saved} />

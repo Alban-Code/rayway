@@ -15,18 +15,19 @@ export function defaultDeckName(leaderName: string) {
 }
 
 // Le deck entier tel que l'API l'attend.
-export function buildDeckPayload(leader: DeckLeaderInputDto, fields: DeckFields, lines: DeckLine[]): CreateDeckDto {
+export function buildDeckPayload(leader: DeckLeaderInputDto, fields: DeckFields, lines: DeckLine[], languageCode: string): CreateDeckDto {
     return {
         name: fields.name.trim(),
         description: fields.description.trim(),
+        languageCode,
         leader,
         cards: lines.map(({ variantCode, languageCode, quantity }) => ({ variantCode, languageCode, quantity })),
     }
 }
 
 export function isSameDeck(a: CreateDeckDto, b: CreateDeckDto) {
-    const comparable = ({ name, description, leader, cards }: CreateDeckDto) => JSON.stringify([
-        name, description, leader.variantCode, leader.languageCode,
+    const comparable = ({ name, description, languageCode, leader, cards }: CreateDeckDto) => JSON.stringify([
+        name, description, languageCode, leader.variantCode, leader.languageCode,
         cards.map((c) => `${c.variantCode} ${c.languageCode} ${c.quantity}`).sort(),
     ])
     return comparable(a) === comparable(b)

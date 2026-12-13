@@ -1,18 +1,20 @@
 import type { CardListItemDto, Category } from "@/api/cards"
 import { CardCatalog } from "@/components/cards/CardCatalog"
+import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
 import type { ThumbState } from "@/components/cards/list/CardThumb"
 import { DeckStats } from "@/components/decks/detail/DeckStats"
 import { ChangeLeaderDialog } from "@/components/decks/editor/ChangeLeaderDialog"
+import { DeckLanguageSelect } from "@/components/decks/editor/DeckLanguageSelect"
 import { DeckLineList } from "@/components/decks/editor/DeckLineList"
 import { UnsavedChangesDialog } from "@/components/decks/editor/UnsavedChangesDialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, saveErrorMessage, type DeckFields } from "@/lib/deckDraft"
-import { addCard, canAddCard, changeIllustration, copiesOf, DECK_SIZE, deckSize, isDeckComplete, leaderChange, mainIllustration, removeCard, toStatsCards, type DeckLine } from "@/lib/deckEditing"
+import { addCard, canAddCard, changeIllustration, convertIllustration, convertLines, copiesOf, DECK_SIZE, deckSize, isDeckComplete, leaderChange, mainIllustration, removeCard, toStatsCards, type DeckLine } from "@/lib/deckEditing"
 import { languageOnly, leaderPickerSearch, type EditorHistoryState, type SavedDeck } from "@/lib/editorHistory"
-import { useCardDetail } from "@/lib/hooks/useCardDetail"
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
+import { useDeckCards } from "@/lib/hooks/useDeckCards"
 import { useSaveDeck } from "@/lib/hooks/useSaveDeck"
 import { idColorStyle } from "@/lib/idStyle"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -36,48 +38,53 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
     const location = useLocation()
     const navigate = useNavigate()
     const historyState = location.state as EditorHistoryState | null
-    const { lang } = useCardsFilter()
+    // La langue du deck est celle de l'adresse : le catalogue la suit.
+    const { lang, setLang } = useCardsFilter()
 
     const [leaderCard, setLeaderCard] = useState(() => (existing ? undefined : historyState?.saved?.leaderCard) ?? openedWith)
-    // Suit la langue demandée ; la carte choisie dépanne tant que la réponse n'est pas là.
-    const { data: fetchedLeader } = useCardDetail(leaderCard.code, lang)
-    const leader = fetchedLeader?.code === leaderCard.code ? fetchedLeader : leaderCard
 
     const [initial] = useState(() => {
         // Un deck existant vient du serveur : l'historique du navigateur peut en garder un état périmé.
         const saved = existing ?? historyState?.saved
         return {
             deckId: saved?.deckId,
-            fields: saved?.fields ?? { name: defaultDeckName(leader.name), description: "" },
-            leader: saved?.leader ?? mainIllustration(leader),
+            fields: saved?.fields ?? { name: defaultDeckName(leaderCard.name), description: "" },
+            languageCode: saved?.languageCode ?? lang,
+            leader: saved?.leader ?? mainIllustration(leaderCard),
             lines: saved?.lines ?? [],
         }
     })
-    const [lines, setLines] = useState<DeckLine[]>(initial.lines)
-    const [deckLeader, setDeckLeader] = useState(initial.leader)
+    // Lignes telles qu'ajoutées ; `lines` les donne dans la langue actuelle du deck.
+    const [addedLines, setLines] = useState<DeckLine[]>(initial.lines)
+    const [addedLeader, setDeckLeader] = useState(initial.leader)
+    const translated = useDeckCards([leaderCard.code, ...addedLines.map((line) => line.card.code)], lang)
+    const lines = convertLines(addedLines, translated.cards)
+    // La carte choisie dépanne tant que la réponse n'est pas là.
+    const leader = translated.cards.get(leaderCard.code) ?? leaderCard
+    const deckLeader = addedLeader && convertIllustration(addedLeader, translated.cards.get(leaderCard.code))
     // Non nul tant que la grille des Leaders remplace le catalogue : les filtres à retrouver si on renonce.
     const [catalogSearch, setCatalogSearch] = useState<string | null>(null)
     const [pendingLeader, setPendingLeader] = useState<CardListItemDto | null>(null)
     const pickingLeader = catalogSearch !== null
     const [panel, setPanel] = useState<(typeof PANELS)[number][0]>("cards")
     // Référence pour savoir s'il reste des changements à enregistrer.
-    const [savedDeck, setSavedDeck] = useState(() => initial.leader && buildDeckPayload(initial.leader, initial.fields, initial.lines))
+    const [savedDeck, setSavedDeck] = useState(() => initial.leader && buildDeckPayload(initial.leader, initial.fields, initial.lines, initial.languageCode))
 
     const { register, handleSubmit, control, formState: { errors } } = useForm<DeckFields>({ resolver: zodResolver(deckFieldsSchema), defaultValues: initial.fields })
     const { name, description } = useWatch({ control, defaultValue: initial.fields })
     const { mutate, deckId, isPending, isSuccess, isError, error } = useSaveDeck(initial.deckId)
 
-    const deck = deckLeader && buildDeckPayload(deckLeader, { name: name ?? "", description: description ?? "" }, lines)
+    const deck = deckLeader && buildDeckPayload(deckLeader, { name: name ?? "", description: description ?? "" }, lines, lang)
     const hasUnsavedChanges = !!deck && (!savedDeck || !isSameDeck(savedDeck, deck))
 
     function save(fields: DeckFields) {
         const savedLeader = deckLeader
         if (!savedLeader) return
-        const sent = buildDeckPayload(savedLeader, fields, lines)
+        const sent = buildDeckPayload(savedLeader, fields, lines, lang)
         mutate(sent, {
             onSuccess: ({ id }) => {
                 setSavedDeck(sent)
-                const saved: SavedDeck = { deckId: id, fields, leader: savedLeader, leaderCard: leader, lines }
+                const saved: SavedDeck = { deckId: id, fields, languageCode: lang, leader: savedLeader, leaderCard: leader, lines }
                 // Les filtres ont pu changer pendant l'envoi : on reprend ceux de la barre d'adresse.
                 navigate({ pathname: location.pathname, search: window.location.search }, { replace: true, state: { ...historyState, saved } })
             },
@@ -143,6 +150,7 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
                 {pickingLeader
                     ? <CardCatalog
                         key="leaders"
+                        hideLanguage
                         title="Choisissez un Leader"
                         imposed={{ categories: LEADER_CATEGORIES }}
                         onCardClick={chooseLeader}
@@ -152,6 +160,7 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
                     : <CardCatalog
                         key={leader.code}
                         title="Catalogue"
+                        hideLanguage
                         imposed={{ colors: leader.colors, categories: DECK_CATEGORIES }}
                         onCardClick={(card) => setLines((current) => addCard(current, card))}
                         thumbState={thumbState}
@@ -165,7 +174,10 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
                         {leaderImage && <img src={leaderImage} alt="" className="w-24 shrink-0" />}
                         <div className="flex-1 min-w-0 flex flex-col gap-2">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                                <p className="font-medium">Leader : {leader.name}</p>
+                                <p className="flex items-center gap-2 font-medium">
+                                    Leader : {leader.name}
+                                    <LangFallbackBadge requested={lang} served={[leader.language, deckLeader?.languageCode]} />
+                                </p>
                                 <Button type="button" variant="outline" size="sm" onClick={pickingLeader ? closeLeaderPicker : openLeaderPicker}>
                                     {pickingLeader ? "Garder ce Leader" : "Changer de Leader"}
                                 </Button>
@@ -179,6 +191,7 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
                                 <label htmlFor="deck-description" className="text-sm font-medium">Description <span className="text-muted-foreground">(facultative)</span></label>
                                 <Textarea id="deck-description" className="min-h-9 max-h-20" {...register("description")} />
                             </div>
+                            <DeckLanguageSelect value={lang} onChange={setLang} />
                         </div>
                     </div>
 
@@ -208,10 +221,16 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
                     </div>
 
                     <div className="flex flex-col gap-2 p-4 border-t border-border">
+                        {translated.isError && (
+                            <p role="alert" className="text-sm text-destructive">
+                                Certaines cartes n'ont pas pu être chargées dans la langue du deck.{" "}
+                                <Button type="button" variant="link" className="h-auto p-0" onClick={translated.retry}>Réessayer</Button>
+                            </p>
+                        )}
                         {!deckLeader && <p role="alert" className="text-sm text-destructive">Ce Leader n'a aucune illustration : le deck ne peut pas être enregistré.</p>}
                         {isError && <p role="alert" className="text-sm text-destructive">Le deck n'a pas été enregistré. {saveErrorMessage(error)}</p>}
                         <div className="flex items-center gap-3">
-                            <Button type="submit" disabled={!deckLeader || isPending}>
+                            <Button type="submit" disabled={!deckLeader || isPending || translated.isPending || translated.isError}>
                                 {isPending ? "Enregistrement…" : "Enregistrer"}
                             </Button>
                             {deckId && <Button asChild variant="link"><Link to={`/decks/${deckId}`}>Voir le deck</Link></Button>}

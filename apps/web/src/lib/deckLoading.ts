@@ -23,6 +23,7 @@ export function savedDeckFrom(deck: DeckDetailDto, cards: CardListItemDto[]): Sa
     return {
         deckId: deck.id,
         fields: { name: deck.name, description: deck.description ?? "" },
+        languageCode: deck.languageCode,
         leader: { variantCode: deck.leader.variantCode, languageCode: deck.leader.languageCode },
         lines: [...lines.values()],
     }

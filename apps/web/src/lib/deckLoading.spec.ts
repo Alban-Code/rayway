@@ -15,6 +15,7 @@ function deck(overrides: Partial<DeckDetailDto> = {}): DeckDetailDto {
         id: "deck-1",
         name: "Zoro agressif",
         description: "Attaque tôt",
+        languageCode: "fr",
         leader: { code: "OP01-001", variantCode: "OP01-001_p1", languageCode: "fr" },
         cards: [],
         ...overrides,
@@ -26,6 +27,7 @@ describe("savedDeckFrom", () => {
         const saved = savedDeckFrom(deck(), []);
 
         expect(saved.deckId).toBe("deck-1");
+        expect(saved.languageCode).toBe("fr");
         expect(saved.fields).toEqual({ name: "Zoro agressif", description: "Attaque tôt" });
         expect(saved.leader).toEqual({ variantCode: "OP01-001_p1", languageCode: "fr" });
     });
