@@ -97,7 +97,8 @@ model Language {
   variantImages      CardVariantImage[]
   collectionItems    CollectionItem[]
   deckCards          DeckCard[]
-  decks              Deck[]
+  decks              Deck[]              @relation("DeckLanguage")
+  leaderDecks        Deck[]              @relation("DeckLeaderLanguage")
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -399,6 +400,7 @@ model Deck {
   formatId           String?
   leaderVariantId    String
   leaderLanguageCode String
+  languageCode       String // langue choisie pour le deck, distincte de celle de chaque carte
   name               String
   description        String?
   isPublic           Boolean  @default(false)
@@ -408,7 +410,8 @@ model Deck {
   user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   format         Format?     @relation(fields: [formatId], references: [id])
   leaderVariant  CardVariant @relation("DeckLeader", fields: [leaderVariantId], references: [id])
-  leaderLanguage Language    @relation(fields: [leaderLanguageCode], references: [code])
+  leaderLanguage Language    @relation("DeckLeaderLanguage", fields: [leaderLanguageCode], references: [code])
+  language       Language    @relation("DeckLanguage", fields: [languageCode], references: [code])
   cards          DeckCard[]
 
   @@index([userId])

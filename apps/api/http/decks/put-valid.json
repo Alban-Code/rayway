@@ -2,6 +2,7 @@
   "name": "RENAMED — replaced content",
   "description": "PUT full-replace : rename + isPublic + remplace les lignes (2 lignes / 6 cartes). Id du deck inchange, anciennes lignes supprimees.",
   "isPublic": true,
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [
     { "variantCode": "EB01-016", "languageCode": "en", "quantity": 4 },

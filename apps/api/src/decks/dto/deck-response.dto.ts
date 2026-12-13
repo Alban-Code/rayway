@@ -90,6 +90,9 @@ export class DeckListItemDto {
     @ApiProperty({ type: String, nullable: true })
     description!: string | null;
 
+    @ApiProperty({ type: String, description: "Language chosen for the deck; a card missing from it is stored in English", example: "fr" })
+    languageCode!: string;
+
     @ApiProperty({ type: DeckLeaderDto })
     leader!: DeckLeaderDto;
 

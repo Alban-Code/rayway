@@ -55,6 +55,7 @@ export class DecksService {
                     name: dto.name,
                     description: dto.description,
                     isPublic: dto.isPublic,
+                    languageCode: dto.languageCode,
                     leaderVariantId: leaderVariant.id,
                     leaderLanguageCode: dto.leader.languageCode,
                     cards: {
@@ -93,6 +94,7 @@ export class DecksService {
                     name: dto.name,
                     description: dto.description,
                     isPublic: dto.isPublic,
+                    languageCode: dto.languageCode,
                     leaderVariantId: leaderVariant.id,
                     leaderLanguageCode: dto.leader.languageCode,
                     cards: {

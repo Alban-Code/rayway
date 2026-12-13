@@ -48,6 +48,11 @@ export class CreateDeckDto {
     @ApiPropertyOptional({ default: false })
     isPublic?: boolean;
 
+    @IsString()
+    @IsNotEmpty()
+    @ApiProperty({ example: "en", description: "Langue du deck" })
+    languageCode!: string;
+
     @ValidateNested()
     @Type(() => DeckLeaderInputDto)
     @ApiProperty({ type: DeckLeaderInputDto })

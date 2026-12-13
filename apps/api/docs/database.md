@@ -545,6 +545,8 @@ A deck owned by a user, optionally bound to a format.
 | `userId` | `String` FK | yes | cascade |
 | `formatId` | `String?` FK | optional | Null = casual / no format declared |
 | `leaderVariantId` | `String` FK | yes | → `CardVariant.id` (pick a specific art for the leader) |
+| `leaderLanguageCode` | `String` FK | yes | → `Language.code`, language of the leader's line |
+| `languageCode` | `String` FK | yes | → `Language.code`, language chosen by the user for the deck. A card missing from it is stored with `en` on its line. |
 | `name` | `String` | yes | |
 | `description` | `String?` | optional | |
 | `isPublic` | `Boolean` | default `false` | |

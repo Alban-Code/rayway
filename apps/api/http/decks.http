@@ -26,6 +26,7 @@ Content-Type: application/json
 {
   "name": "Green/Purple Luffy — happy path",
   "isPublic": false,
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [
     { "variantCode": "EB01-012_p3", "languageCode": "en", "quantity": 4 },
@@ -44,6 +45,7 @@ Content-Type: application/json
 
 {
   "name": "Leader invalide",
+  "languageCode": "en",
   "leader": { "variantCode": "EB01-014_p1", "languageCode": "en" },
   "cards": [ { "variantCode": "EB01-013", "languageCode": "en", "quantity": 4 } ]
 }
@@ -54,6 +56,7 @@ Content-Type: application/json
 
 {
   "name": "Carte Red hors deck Green/Purple",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [
     { "variantCode": "EB01-013", "languageCode": "en", "quantity": 4 },
@@ -67,6 +70,7 @@ Content-Type: application/json
 
 {
   "name": ">4 exemplaires",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [
     { "variantCode": "OP05-119", "languageCode": "en", "quantity": 4 },
@@ -80,6 +84,7 @@ Content-Type: application/json
 
 {
   "name": "Deck de 52 cartes",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [
     { "variantCode": "EB01-012_p3", "languageCode": "en", "quantity": 4 },
@@ -104,6 +109,7 @@ Content-Type: application/json
 
 {
   "name": "Ligne dupliquee",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [
     { "variantCode": "EB01-013", "languageCode": "en", "quantity": 2 },
@@ -117,6 +123,7 @@ Content-Type: application/json
 
 {
   "name": "Langue zz",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [ { "variantCode": "EB01-013", "languageCode": "zz", "quantity": 4 } ]
 }
@@ -127,6 +134,7 @@ Content-Type: application/json
 
 {
   "name": "Variant inconnu",
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [ { "variantCode": "ZZ99-999", "languageCode": "en", "quantity": 4 } ]
 }
