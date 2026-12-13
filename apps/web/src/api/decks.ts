@@ -105,3 +105,8 @@ export async function fetchDeck(deckId: string): Promise<DeckDetailDto> {
     const path = `/decks/${deckId}`;
     return api<DeckDetailDto>(path);
 }
+
+export async function deleteDeck(deckId: string): Promise<void> {
+    const path = `/decks/${deckId}`;
+    return api<void>(path, { method: "DELETE" });
+}

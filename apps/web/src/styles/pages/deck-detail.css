@@ -35,6 +35,8 @@
 .deck-header {
     --id-color: var(--id-color-a, var(--color-muted));
     position: relative;
+    /* the page scrolls: never squash the header to fit the window */
+    flex-shrink: 0;
     display: grid;
     grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
     overflow: hidden;
