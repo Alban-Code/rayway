@@ -1,4 +1,3 @@
-import type { CardListItemDto } from "@/api/cards";
 import { ApiError } from "@/api/client";
 import type { CreateDeckDto, DeckLeaderInputDto } from "@/api/decks";
 import type { DeckLine } from "@/lib/deckEditing";
@@ -13,13 +12,6 @@ export type DeckFields = z.infer<typeof deckFieldsSchema>
 
 export function defaultDeckName(leaderName: string) {
     return `Deck ${leaderName}`
-}
-
-// Le Leader tel qu'enregistré ; null s'il n'a aucune illustration.
-export function leaderInput(leader: CardListItemDto): DeckLeaderInputDto | null {
-    // La première illustration est la normale ; sa langue vaut « en » quand elle est en repli.
-    const variant = leader.variants[0]
-    return variant ? { variantCode: variant.variantCode, languageCode: variant.language } : null
 }
 
 // Le deck entier tel que l'API l'attend.

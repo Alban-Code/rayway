@@ -1,5 +1,5 @@
 import type { CardListItemDto } from "@/api/cards";
-import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, removeCard, sortedLines, type DeckLine } from "./deckEditing";
+import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, mainIllustration, removeCard, sortedLines, type DeckLine } from "./deckEditing";
 
 // Seuls les champs lus pour construire un deck.
 function card(code: string, overrides: Partial<CardListItemDto> = {}): CardListItemDto {
@@ -11,6 +11,18 @@ function card(code: string, overrides: Partial<CardListItemDto> = {}): CardListI
         ...overrides,
     } as CardListItemDto;
 }
+
+describe("mainIllustration", () => {
+    it("retient l'illustration normale, dans la langue où elle est servie", () => {
+        const luffy = card("OP01-001", { language: "fr", variants: [{ variantCode: "OP01-001", language: "en" }, { variantCode: "OP01-001_p1", language: "fr" }] as CardListItemDto["variants"] });
+
+        expect(mainIllustration(luffy)).toEqual({ variantCode: "OP01-001", languageCode: "en" });
+    });
+
+    it("ne retient rien d'une carte sans illustration", () => {
+        expect(mainIllustration(card("OP01-001", { variants: [] }))).toBeNull();
+    });
+});
 
 describe("addCard", () => {
     it("ajoute un exemplaire de l'illustration principale, dans la langue où elle est servie", () => {

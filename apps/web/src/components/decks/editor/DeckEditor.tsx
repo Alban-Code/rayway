@@ -6,8 +6,8 @@ import { UnsavedChangesDialog } from "@/components/decks/editor/UnsavedChangesDi
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, leaderInput, saveErrorMessage, type DeckFields } from "@/lib/deckDraft"
-import { addCard, canAddCard, copiesOf, DECK_SIZE, deckSize, isDeckComplete, removeCard, type DeckLine } from "@/lib/deckEditing"
+import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, saveErrorMessage, type DeckFields } from "@/lib/deckDraft"
+import { addCard, canAddCard, copiesOf, DECK_SIZE, deckSize, isDeckComplete, mainIllustration, removeCard, type DeckLine } from "@/lib/deckEditing"
 import type { EditorHistoryState, SavedDeck } from "@/lib/editorHistory"
 import { useSaveDeck } from "@/lib/hooks/useSaveDeck"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -20,13 +20,13 @@ const DECK_CATEGORIES: readonly Category[] = ["Character", "Event", "Stage"]
 export function DeckEditor({ leader }: { leader: CardListItemDto }) {
     const location = useLocation()
     const navigate = useNavigate()
-    const history = location.state as EditorHistoryState | null
+    const historyState = location.state as EditorHistoryState | null
 
     const [initial] = useState(() => ({
-        deckId: history?.saved?.deckId,
-        fields: history?.saved?.fields ?? { name: defaultDeckName(leader.name), description: "" },
-        leader: history?.saved?.leader ?? leaderInput(leader),
-        lines: history?.saved?.lines ?? [],
+        deckId: historyState?.saved?.deckId,
+        fields: historyState?.saved?.fields ?? { name: defaultDeckName(leader.name), description: "" },
+        leader: historyState?.saved?.leader ?? mainIllustration(leader),
+        lines: historyState?.saved?.lines ?? [],
     }))
     const [lines, setLines] = useState<DeckLine[]>(initial.lines)
     // Référence pour savoir s'il reste des changements à enregistrer.
@@ -40,15 +40,15 @@ export function DeckEditor({ leader }: { leader: CardListItemDto }) {
     const hasUnsavedChanges = !!deck && !!savedDeck && !isSameDeck(savedDeck, deck)
 
     function save(fields: DeckFields) {
-        const leaderLine = initial.leader
-        if (!leaderLine) return
-        const sent = buildDeckPayload(leaderLine, fields, lines)
+        const savedLeader = initial.leader
+        if (!savedLeader) return
+        const sent = buildDeckPayload(savedLeader, fields, lines)
         mutate(sent, {
             onSuccess: ({ id }) => {
                 setSavedDeck(sent)
-                const saved: SavedDeck = { deckId: id, fields, leader: leaderLine, lines }
+                const saved: SavedDeck = { deckId: id, fields, leader: savedLeader, lines }
                 // Les filtres ont pu changer pendant l'envoi : on reprend ceux de la barre d'adresse.
-                navigate({ pathname: location.pathname, search: window.location.search }, { replace: true, state: { ...history, saved } })
+                navigate({ pathname: location.pathname, search: window.location.search }, { replace: true, state: { ...historyState, saved } })
             },
         })
     }

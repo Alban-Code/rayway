@@ -22,3 +22,11 @@ export function languageOnly(search: string) {
     const lang = new URLSearchParams(search).get("lang")
     return lang ? `?${new URLSearchParams({ lang })}` : ""
 }
+
+export function leaderPickerSearch(pickerSearch: string | undefined, editorSearch: string) {
+    const params = new URLSearchParams(pickerSearch)
+    const lang = new URLSearchParams(editorSearch).get("lang")
+    if (lang) params.set("lang", lang)
+    else params.delete("lang")
+    return params.size ? `?${params}` : ""
+}

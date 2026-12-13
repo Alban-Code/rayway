@@ -24,13 +24,18 @@ export function canAddCard(lines: DeckLine[], card: CardListItemDto) {
     return card.variants.length > 0 && copiesOf(lines, card.code) < MAX_COPIES && deckSize(lines) < DECK_SIZE
 }
 
-export function addCard(lines: DeckLine[], card: CardListItemDto): DeckLine[] {
-    // La première illustration est la normale ; sa langue vaut « en » quand elle est en repli.
+// La première illustration est la normale ; sa langue vaut « en » quand elle est en repli.
+export function mainIllustration(card: CardListItemDto) {
     const variant = card.variants[0]
-    if (!canAddCard(lines, card)) return lines
+    return variant ? { variantCode: variant.variantCode, languageCode: variant.language } : null
+}
+
+export function addCard(lines: DeckLine[], card: CardListItemDto): DeckLine[] {
+    const variant = mainIllustration(card)
+    if (!variant || !canAddCard(lines, card)) return lines
 
     if (!lines.some((line) => line.variantCode === variant.variantCode)) {
-        return [...lines, { card, variantCode: variant.variantCode, languageCode: variant.language, quantity: 1 }]
+        return [...lines, { card, ...variant, quantity: 1 }]
     }
     return lines.map((line) => line.variantCode === variant.variantCode ? { ...line, quantity: line.quantity + 1 } : line)
 }

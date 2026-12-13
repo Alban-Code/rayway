@@ -1,39 +1,11 @@
 import type { CardListItemDto } from "@/api/cards";
 import { ApiError } from "@/api/client";
-import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, leaderInput, saveErrorMessage } from "./deckDraft";
+import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, saveErrorMessage } from "./deckDraft";
 import type { DeckLine } from "./deckEditing";
-
-// Seuls les champs lus pour fabriquer un deck.
-function leader(overrides: Partial<CardListItemDto> = {}): CardListItemDto {
-    return {
-        name: "Monkey D. Luffy",
-        language: "en",
-        variants: [{ variantCode: "OP01-001", language: "en" }],
-        ...overrides,
-    } as CardListItemDto;
-}
 
 describe("defaultDeckName", () => {
     it("nomme le deck d'après son Leader", () => {
         expect(defaultDeckName("Roronoa Zoro")).toBe("Deck Roronoa Zoro");
-    });
-});
-
-describe("leaderInput", () => {
-    it("retient l'illustration principale du Leader, dans la langue où elle est servie", () => {
-        const card = leader({
-            language: "fr",
-            variants: [
-                { variantCode: "OP01-001", language: "en" },
-                { variantCode: "OP01-001_p1", language: "fr" },
-            ] as CardListItemDto["variants"],
-        });
-
-        expect(leaderInput(card)).toEqual({ variantCode: "OP01-001", languageCode: "en" });
-    });
-
-    it("ne retient rien d'un Leader sans illustration", () => {
-        expect(leaderInput(leader({ variants: [] }))).toBeNull();
     });
 });
 
