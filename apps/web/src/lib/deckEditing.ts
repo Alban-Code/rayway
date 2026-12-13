@@ -81,6 +81,11 @@ export function sortedLines(lines: DeckLine[]) {
     return [...lines].sort((a, b) => (a.card.cost ?? Infinity) - (b.card.cost ?? Infinity) || a.card.name.localeCompare(b.card.name))
 }
 
+// L'image de l'illustration choisie sur la ligne, quand elle en a une.
+export function lineImageUrl({ card, variantCode }: DeckLine) {
+    return card.variants.find((variant) => variant.variantCode === variantCode)?.imageUrl ?? null
+}
+
 export function isDeckComplete(lines: DeckLine[]) {
     return deckSize(lines) === DECK_SIZE
 }

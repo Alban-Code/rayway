@@ -1,29 +1,51 @@
 import { IllustrationPicker } from "@/components/decks/editor/IllustrationPicker"
+import { CardDetailPreview } from "@/components/cards/detail/CardDetailPreview"
+import { CardPile } from "@/components/decks/CardPile"
 import { Button } from "@/components/ui/button"
-import { sortedLines, type DeckLine } from "@/lib/deckEditing"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
+import { lineImageUrl, sortedLines, type DeckLine } from "@/lib/deckEditing"
+import { idColorStyle } from "@/lib/idStyle"
+import { pileTile } from "@/lib/pileTile"
 
 type DeckLineListProps = {
     lines: DeckLine[]
+    requestedLang: string
     onRemove: (variantCode: string) => void
     onChangeIllustration: (fromVariantCode: string, toVariantCode: string, count: number) => void
 }
 
-export function DeckLineList({ lines, onRemove, onChangeIllustration }: DeckLineListProps) {
+export function DeckLineList({ lines, requestedLang, onRemove, onChangeIllustration }: DeckLineListProps) {
     if (lines.length === 0) return <p className="p-4 text-sm text-muted-foreground">Cliquez sur une carte du catalogue pour l'ajouter.</p>
 
     return (
-        <ul>
+        <ul className="deck-pile-grid">
             {sortedLines(lines).map((line) => {
                 const { card, variantCode, quantity } = line
+                const { className, style } = pileTile(card.colors, lineImageUrl(line))
+
                 return (
-                    <li key={variantCode} className="flex items-center gap-3 px-4 py-1.5 border-b border-border">
-                        <span className="code text-sm font-semibold w-6">×{quantity}</span>
-                        <span className="flex-1 min-w-0">
-                            <span className="block truncate text-sm">{card.name}</span>
-                            <span className="code text-xs text-muted-foreground">{variantCode}{card.cost !== null && ` · coût ${card.cost}`}</span>
-                        </span>
-                        <IllustrationPicker lines={lines} line={line} onChange={onChangeIllustration} />
-                        <Button type="button" variant="outline" size="icon-sm" aria-label={`Retirer un exemplaire de ${card.name}`} onClick={() => onRemove(variantCode)}>−</Button>
+                    <li key={variantCode} className="deck-pile">
+                        <HoverCard openDelay={300} closeDelay={100}>
+                            <HoverCardTrigger asChild>
+                                {/* Focusable pour que le détail s'ouvre aussi au clavier. */}
+                                <div tabIndex={0} role="img" aria-label={`${card.name}, ×${quantity}`} className={className} style={style}>
+                                    <CardPile quantity={quantity} />
+                                </div>
+                            </HoverCardTrigger>
+                            <HoverCardContent
+                                side="left"
+                                align="start"
+                                sideOffset={8}
+                                className="w-[460px] p-3 max-h-[80vh] overflow-y-auto"
+                                style={idColorStyle(card.colors)}
+                            >
+                                <CardDetailPreview card={card} requestedLang={requestedLang} />
+                            </HoverCardContent>
+                        </HoverCard>
+                        <div className="deck-pile__controls">
+                            <IllustrationPicker lines={lines} line={line} onChange={onChangeIllustration} />
+                            <Button type="button" variant="outline" size="icon-sm" aria-label={`Retirer un exemplaire de ${card.name}`} onClick={() => onRemove(variantCode)}>−</Button>
+                        </div>
                     </li>
                 )
             })}

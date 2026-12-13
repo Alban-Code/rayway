@@ -1,5 +1,5 @@
 import type { CardListItemDto } from "@/api/cards";
-import { addCard, canAddCard, changeIllustration, copiesOf, deckSize, isDeckComplete, leaderChange, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
+import { addCard, canAddCard, changeIllustration, copiesOf, deckSize, isDeckComplete, leaderChange, lineImageUrl, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
 import { categoryCounts, costHistogram, counterHistogram } from "./deckGrouping";
 
 // Seuls les champs lus pour construire un deck.
@@ -178,5 +178,13 @@ describe("leaderChange", () => {
 
     it("refuse un Leader sans illustration", () => {
         expect(leaderChange("OP01-001", [], card("ST01-001", { variants: [] }))).toBeNull();
+    });
+});
+
+describe("lineImageUrl", () => {
+    it("montre l'image de l'illustration de la ligne, pas celle de l'illustration normale", () => {
+        const luffy = card("OP01-001", { variants: [{ variantCode: "OP01-001", language: "en", imageUrl: "normale.png" }, { variantCode: "OP01-001_p1", language: "en", imageUrl: "parallele.png" }] as CardListItemDto["variants"] });
+
+        expect(lineImageUrl({ card: luffy, variantCode: "OP01-001_p1", languageCode: "en", quantity: 1 })).toBe("parallele.png");
     });
 });

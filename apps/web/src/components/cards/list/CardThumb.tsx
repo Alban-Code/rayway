@@ -4,10 +4,7 @@ import { idColorStyle } from "@/lib/idStyle"
 import type { ReactNode } from "react"
 import { Link, useLocation } from "react-router"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
-import { CardDetailHeader } from "@/components/cards/detail/CardDetailHeader"
-import { CardDetailStats } from "@/components/cards/detail/CardDetailStats"
-import { CardDetailChips } from "@/components/cards/detail/CardDetailChips"
-import { CardDetailEffects } from "@/components/cards/detail/CardDetailEffects"
+import { CardDetailPreview } from "@/components/cards/detail/CardDetailPreview"
 import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
 
 // Ce qu'une page ajoute à une vignette cliquable.
@@ -63,15 +60,7 @@ export function CardThumb({ card, requestedLang, onClick, label, badge, disabled
                 className="w-[460px] p-3 max-h-[80vh] overflow-y-auto"
                 style={idColorStyle(card.colors)}
             >
-                <div className="flex gap-3">
-
-                    <div className="flex-1 min-w-0 flex flex-col gap-3">
-                        <CardDetailHeader card={card} requestedLang={requestedLang} />
-                        <CardDetailStats card={card} />
-                        <CardDetailChips card={card} />
-                        <CardDetailEffects card={card} lang={card.language} requestedLang={requestedLang} />
-                    </div>
-                </div>
+                <CardDetailPreview card={card} requestedLang={requestedLang} />
             </HoverCardContent>
         </HoverCard>
 
