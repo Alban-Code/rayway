@@ -41,6 +41,15 @@ export function addCard(lines: DeckLine[], card: CardListItemDto): DeckLine[] {
     return lines.map((line) => line.variantCode === variant.variantCode ? { ...line, quantity: line.quantity + 1 } : line)
 }
 
+// Ce que donne le choix de `card` comme Leader, ou null s'il n'y a rien à changer.
+// Le deck repart de zéro : les couleurs autorisées ne sont plus les mêmes.
+export function leaderChange(currentCode: string, lines: DeckLine[], card: CardListItemDto) {
+    const leader = mainIllustration(card)
+    if (!leader || card.code === currentCode) return null
+    const emptied: DeckLine[] = []
+    return { leader, lines: emptied, needsConfirmation: lines.length > 0 }
+}
+
 export function removeCard(lines: DeckLine[], variantCode: string): DeckLine[] {
     return lines.flatMap((line) => {
         if (line.variantCode !== variantCode) return [line]

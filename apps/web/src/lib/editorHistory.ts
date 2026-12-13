@@ -1,3 +1,4 @@
+import type { CardListItemDto } from "@/api/cards";
 import type { DeckLeaderInputDto } from "@/api/decks";
 import type { DeckFields } from "@/lib/deckDraft";
 import type { DeckLine } from "@/lib/deckEditing";
@@ -7,6 +8,8 @@ export type SavedDeck = {
     deckId: string
     fields: DeckFields
     leader: DeckLeaderInputDto
+    // Le Leader a pu être changé dans l'éditeur : il n'est alors plus celui de l'adresse.
+    leaderCard?: CardListItemDto
     lines: DeckLine[]
 }
 
