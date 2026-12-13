@@ -1,21 +1,24 @@
 import type { CardListItemDto, Category } from "@/api/cards"
 import { CardCatalog } from "@/components/cards/CardCatalog"
 import type { ThumbState } from "@/components/cards/list/CardThumb"
+import { DeckStats } from "@/components/decks/detail/DeckStats"
 import { DeckLineList } from "@/components/decks/editor/DeckLineList"
 import { UnsavedChangesDialog } from "@/components/decks/editor/UnsavedChangesDialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, saveErrorMessage, type DeckFields } from "@/lib/deckDraft"
-import { addCard, canAddCard, copiesOf, DECK_SIZE, deckSize, isDeckComplete, mainIllustration, removeCard, type DeckLine } from "@/lib/deckEditing"
+import { addCard, canAddCard, copiesOf, DECK_SIZE, deckSize, isDeckComplete, mainIllustration, removeCard, statsCards, type DeckLine } from "@/lib/deckEditing"
 import type { EditorHistoryState, SavedDeck } from "@/lib/editorHistory"
 import { useSaveDeck } from "@/lib/hooks/useSaveDeck"
+import { idColorStyle } from "@/lib/idStyle"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { Link, useLocation, useNavigate } from "react-router"
 
 const DECK_CATEGORIES: readonly Category[] = ["Character", "Event", "Stage"]
+const PANELS = [["cards", "Cartes"], ["stats", "Statistiques"]] as const
 
 export function DeckEditor({ leader }: { leader: CardListItemDto }) {
     const location = useLocation()
@@ -29,6 +32,7 @@ export function DeckEditor({ leader }: { leader: CardListItemDto }) {
         lines: historyState?.saved?.lines ?? [],
     }))
     const [lines, setLines] = useState<DeckLine[]>(initial.lines)
+    const [panel, setPanel] = useState<(typeof PANELS)[number][0]>("cards")
     // Référence pour savoir s'il reste des changements à enregistrer.
     const [savedDeck, setSavedDeck] = useState(() => initial.leader && buildDeckPayload(initial.leader, initial.fields, initial.lines))
 
@@ -73,7 +77,7 @@ export function DeckEditor({ leader }: { leader: CardListItemDto }) {
                 />
             </div>
 
-            <aside className="w-80 shrink-0 border-l-2 border-foreground bg-card">
+            <aside className="w-80 shrink-0 border-l-2 border-foreground bg-card" style={idColorStyle(leader.colors)}>
                 <form className="flex flex-col h-full" onSubmit={handleSubmit(save)} noValidate>
                     <div className="flex flex-col gap-3 p-4 border-b border-border">
                         <div className="flex items-center gap-3">
@@ -96,8 +100,18 @@ export function DeckEditor({ leader }: { leader: CardListItemDto }) {
                         <span>{isDeckComplete(lines) ? "Deck complet" : "Deck en construction"}</span>
                     </p>
 
+                    <div className="flex gap-2 px-4 py-2 border-b border-border">
+                        {PANELS.map(([value, label]) => (
+                            <Button key={value} type="button" size="sm" variant={panel === value ? "default" : "outline"} aria-pressed={panel === value} onClick={() => setPanel(value)}>
+                                {label}
+                            </Button>
+                        ))}
+                    </div>
+
                     <div className="flex-1 min-h-0 overflow-auto">
-                        <DeckLineList lines={lines} onRemove={(variantCode) => setLines((current) => removeCard(current, variantCode))} />
+                        {panel === "cards"
+                            ? <DeckLineList lines={lines} onRemove={(variantCode) => setLines((current) => removeCard(current, variantCode))} />
+                            : <div className="p-3"><DeckStats cards={statsCards(lines)} /></div>}
                     </div>
 
                     <div className="flex flex-col gap-2 p-4 border-t border-border">

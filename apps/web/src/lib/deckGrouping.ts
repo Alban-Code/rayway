@@ -4,8 +4,11 @@ import type { DeckCardDto } from "@/api/decks";
 const DECK_CATEGORY_ORDER = ["Character", "Event", "Stage"] as const satisfies readonly Category[];
 type DeckCategory = (typeof DECK_CATEGORY_ORDER)[number];
 
-// Counter values printed on One Piece cards. Anything else (null, off-value)
-// is not a counter and stays out of the breakdown.
+// Ce que les statistiques lisent d'une carte, qu'elle vienne d'un deck enregistré ou de l'éditeur.
+export type StatsCard = Pick<DeckCardDto, "category" | "cost" | "counterAmount" | "quantity">;
+
+// Counter values printed on One Piece cards. A card without counter (null)
+// counts as 0, as in the catalogue filter. Off-values stay out of the breakdown.
 const COUNTER_VALUES = [0, 1000, 2000] as const;
 
 export const CATEGORY_LABELS: Record<string, string> = {
@@ -33,7 +36,7 @@ export function groupByCategory(cards: DeckCardDto[]): Array<{ category: Categor
     });
 }
 
-export function costHistogram(cards: DeckCardDto[]) {
+export function costHistogram(cards: StatsCard[]) {
     const buckets = []
     for (let i = 0; i < 11; i++) {
         buckets.push({ label: i, count: 0 });
@@ -49,7 +52,7 @@ export function costHistogram(cards: DeckCardDto[]) {
     return buckets;
 }
 
-export function categoryCounts(cards: DeckCardDto[]): Record<DeckCategory, number> {
+export function categoryCounts(cards: StatsCard[]): Record<DeckCategory, number> {
     const counts: Record<DeckCategory, number> = { Character: 0, Event: 0, Stage: 0 };
 
     for (const card of cards) {
@@ -61,11 +64,11 @@ export function categoryCounts(cards: DeckCardDto[]): Record<DeckCategory, numbe
     return counts;
 }
 
-export function counterHistogram(cards: DeckCardDto[]) {
+export function counterHistogram(cards: StatsCard[]) {
     const buckets = COUNTER_VALUES.map((value) => ({ value, count: 0 }));
 
     for (const card of cards) {
-        const index = COUNTER_VALUES.indexOf(card.counterAmount as (typeof COUNTER_VALUES)[number]);
+        const index = COUNTER_VALUES.indexOf((card.counterAmount ?? 0) as (typeof COUNTER_VALUES)[number]);
         if (index !== -1) {
             buckets[index].count += card.quantity;
         }

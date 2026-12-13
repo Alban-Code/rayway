@@ -1,11 +1,10 @@
-import type { DeckCardDto } from "@/api/decks"
+import { costHistogram, type StatsCard } from "@/lib/deckGrouping"
 import {
     ChartContainer,
     ChartTooltip,
     ChartTooltipContent,
     type ChartConfig,
 } from "@/components/ui/chart"
-import { costHistogram } from "@/lib/deckGrouping"
 import { Bar, BarChart, XAxis } from "recharts"
 
 // The bar color resolves to the deck identity (--id-color-a, set on
@@ -15,7 +14,7 @@ const chartConfig = {
 } satisfies ChartConfig
 
 type CostCurveProps = {
-    cards: DeckCardDto[]
+    cards: StatsCard[]
 }
 
 export function CostCurve({ cards }: CostCurveProps) {

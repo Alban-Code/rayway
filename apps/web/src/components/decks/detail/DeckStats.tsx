@@ -1,12 +1,11 @@
 import type { CSSProperties } from "react"
-import type { DeckCardDto } from "@/api/decks"
-import { CATEGORY_LABELS, categoryCounts, counterHistogram } from "@/lib/deckGrouping"
+import { CATEGORY_LABELS, categoryCounts, counterHistogram, type StatsCard } from "@/lib/deckGrouping"
 import { CostCurve } from "./CostCurve"
 
 const CATEGORIES = ["Character", "Event", "Stage"] as const
 
 type DeckStatsProps = {
-    cards: DeckCardDto[]
+    cards: StatsCard[]
 }
 
 export function DeckStats({ cards }: DeckStatsProps) {
