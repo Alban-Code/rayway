@@ -1,11 +1,14 @@
 import { DEFAULT_PAGE_SIZE, isAttribute, isCategory, isColor, isCost, isCounter, isLang, isPageSize, type Attribute, type Category, type Color, type Cost, type Counter, type LangCode, type PageSize } from "@/api/cards";
+import { applyImposedFilters, type ImposedFilters } from "@/lib/catalogFilters";
 import { useSearchParams } from "react-router";
 
-export function useCardsFilter() {
+export function useCardsFilter(imposed?: ImposedFilters) {
     const [searchParams, setSearchParams] = useSearchParams()
-    const colors = searchParams.getAll('colors').filter(isColor)
     const categoryRaw = searchParams.get('category')
-    const category = categoryRaw && isCategory(categoryRaw) ? categoryRaw : undefined
+    const { selected: { colors, category }, searched } = applyImposedFilters({
+        colors: searchParams.getAll('colors').filter(isColor),
+        category: categoryRaw && isCategory(categoryRaw) ? categoryRaw : undefined,
+    }, imposed)
     const attributeRaw = searchParams.get('attribute')
     const attribute = attributeRaw && isAttribute(attributeRaw) ? attributeRaw : undefined
     const pageRaw = searchParams.get('page')
@@ -131,5 +134,5 @@ export function useCardsFilter() {
         })
     }
 
-    return { colors, category, attribute, activeCount, page, q, lang, types, counters, costs, size, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setPage, setSearch, setLang, setTypes, setCost, setCounter, setPageSize }
+    return { searched, colors, category, attribute, activeCount, page, q, lang, types, counters, costs, size, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setPage, setSearch, setLang, setTypes, setCost, setCounter, setPageSize }
 }

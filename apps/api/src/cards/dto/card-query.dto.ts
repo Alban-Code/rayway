@@ -13,9 +13,11 @@ export class CardQueryDto {
     colors?: Color[];
 
     @IsOptional()
-    @IsEnum(Category)
-    @ApiPropertyOptional({ enum: Category, example: "Leader" })
-    category?: Category;
+    @IsArray()
+    @IsEnum(Category, { each: true })
+    @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
+    @ApiPropertyOptional({ enum: Category, isArray: true, example: ["Character", "Event"] })
+    category?: Category[];
 
     @IsOptional()
     @IsEnum(Attribute)

@@ -111,7 +111,7 @@ export type CardListParams = {
     limit?: number
     lang?: string
     colors?: Color[]
-    category?: Category,
+    category?: Category[],
     q?: string,
     names?: string[],
     excludeNames?: string[],
@@ -131,7 +131,7 @@ export async function fetchCards(params: CardListParams = {}): Promise<Paginated
         params.colors.forEach(c => queryString.append('colors', c))
     }
 
-    if (params.category !== undefined) queryString.set('category', params.category)
+    params.category?.forEach((c) => queryString.append('category', c))
 
     if (params.attribute !== undefined) queryString.set('attribute', params.attribute)
 

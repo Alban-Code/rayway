@@ -21,9 +21,10 @@ function matches(value: any, filter: any): boolean {
     });
 }
 
-function card(code: string, opts: { names: Record<string, string>; images: string[]; colors?: string[]; counter?: number | null }) {
+function card(code: string, opts: { names: Record<string, string>; images: string[]; colors?: string[]; counter?: number | null; category?: string }) {
     return {
         code,
+        category: opts.category ?? "Character",
         colors: opts.colors ?? ["Red"],
         counterAmount: opts.counter ?? null,
         translations: Object.entries(opts.names).map(([languageCode, name]) => ({ languageCode, name, effect: null })),
@@ -75,6 +76,17 @@ describe("buildCardWhere", () => {
         expect(find({ q: "i", colors: ["Blue"] })).toEqual(["NO_FR_IMAGE"]);
         expect(find({ counters: [0, 2000] })).toEqual(["EN_ONLY", "NO_FR_IMAGE"]);
         expect(find({ q: "pistol", counters: [2000] })).toEqual([]);
+    });
+
+    it("retient les cartes de l'une des catégories demandées", () => {
+        const deck = [
+            card("LEADER", { names: { en: "Luffy" }, images: ["en"], category: "Leader" }),
+            card("CHARACTER", { names: { en: "Zoro" }, images: ["en"], category: "Character" }),
+            card("EVENT", { names: { en: "Gum Pistol" }, images: ["en"], category: "Event" }),
+        ];
+        const where = buildCardWhere({ lang: "en", category: ["Character", "Event"] });
+
+        expect(deck.filter((c) => matches(c, where)).map((c) => c.code)).toEqual(["CHARACTER", "EVENT"]);
     });
 
     it("ne reconnaît que les noms servis parmi les lignes de traduction", () => {

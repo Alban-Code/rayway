@@ -4,9 +4,10 @@ import type { CSSProperties } from "react"
 import { useTypes } from "@/lib/hooks/useTypes"
 import { Skeleton } from "@/components/ui/skeleton"
 import { COLOR_VARS } from "@/lib/cardColors"
+import type { ImposedFilters } from "@/lib/catalogFilters"
 
-export function ActiveFilterChips() {
-    const { colors, category, attribute, types, lang, activeCount, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setTypes, setCost, setCounter } = useCardsFilter()
+export function ActiveFilterChips({ imposed }: { imposed?: ImposedFilters }) {
+    const { colors, category, attribute, types, lang, activeCount, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setTypes, setCost, setCounter } = useCardsFilter(imposed)
     const { data: typeOptions } = useTypes({ lang })
 
     if (activeCount === 0) return null
