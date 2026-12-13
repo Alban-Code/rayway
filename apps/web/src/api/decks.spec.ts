@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { deleteDeck } from "./decks"
+import { createDeck, deleteDeck, updateDeck, type CreateDeckDto } from "./decks"
 
 function stubResponse(response: Response) {
     const fetchStub = vi.fn().mockResolvedValue(response)
@@ -25,5 +25,32 @@ describe("deleteDeck", () => {
         stubResponse(new Response(JSON.stringify({ message: "deck abc not found" }), { status: 404 }))
 
         await expect(deleteDeck("abc")).rejects.toMatchObject({ status: 404, message: "deck abc not found" })
+    })
+})
+
+
+const deck: CreateDeckDto = { name: "Deck Zoro", leader: { variantCode: "OP01-001", languageCode: "en" }, cards: [] }
+
+describe("enregistrement d'un deck", () => {
+    it("envoie le deck entier à la création", async () => {
+        const fetchStub = stubResponse(new Response(JSON.stringify({ id: "abc" }), { status: 201 }))
+
+        await expect(createDeck(deck)).resolves.toEqual({ id: "abc" })
+
+        expect(fetchStub).toHaveBeenCalledWith(
+            expect.stringMatching(/\/api\/decks$/),
+            expect.objectContaining({ method: "POST", body: JSON.stringify(deck), credentials: "include" }),
+        )
+    })
+
+    it("remplace un deck existant à la mise à jour", async () => {
+        const fetchStub = stubResponse(new Response(JSON.stringify({ id: "abc" }), { status: 200 }))
+
+        await updateDeck("abc", deck)
+
+        expect(fetchStub).toHaveBeenCalledWith(
+            expect.stringMatching(/\/api\/decks\/abc$/),
+            expect.objectContaining({ method: "PUT", body: JSON.stringify(deck), credentials: "include" }),
+        )
     })
 })
