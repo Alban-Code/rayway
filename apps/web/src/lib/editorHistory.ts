@@ -6,6 +6,7 @@ import type { DeckLine } from "@/lib/deckEditing";
 export type SavedDeck = {
     deckId: string
     fields: DeckFields
+    languageCode: string
     leader: DeckLeaderInputDto
     lines: DeckLine[]
 }
