@@ -1,4 +1,5 @@
 import type { CardListItemDto } from "@/api/cards";
+import type { StatsCard } from "@/lib/deckGrouping";
 
 // Une ligne du deck : une illustration d'une carte et son nombre d'exemplaires.
 export type DeckLine = {
@@ -53,4 +54,8 @@ export function sortedLines(lines: DeckLine[]) {
 
 export function isDeckComplete(lines: DeckLine[]) {
     return deckSize(lines) === DECK_SIZE
+}
+
+export function toStatsCards(lines: DeckLine[]): StatsCard[] {
+    return lines.map(({ card: { category, cost, counterAmount }, quantity }) => ({ category, cost, counterAmount, quantity }))
 }

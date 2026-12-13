@@ -119,8 +119,13 @@ describe("counterHistogram", () => {
         expect(result[2]).toEqual({ value: 2000, count: 3 });
     });
 
-    it("skips cards with no counter value (null or off-value)", () => {
-        const cards = [card({ counterAmount: null, quantity: 4 }), card({ counterAmount: 1500, quantity: 2 })];
+    it("counts a card without counter as 0, like the catalogue filter", () => {
+        const cards = [card({ counterAmount: null, quantity: 4 }), card({ counterAmount: 0, quantity: 1 })];
+        expect(counterHistogram(cards)[0]).toEqual({ value: 0, count: 5 });
+    });
+
+    it("skips off-value counters", () => {
+        const cards = [card({ counterAmount: 1500, quantity: 2 })];
         expect(counterHistogram(cards).every((b) => b.count === 0)).toBe(true);
     });
 });

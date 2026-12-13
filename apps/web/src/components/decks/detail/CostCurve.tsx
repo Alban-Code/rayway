@@ -1,21 +1,20 @@
-import type { DeckCardDto } from "@/api/decks"
+import { costHistogram, type StatsCard } from "@/lib/deckGrouping"
 import {
     ChartContainer,
     ChartTooltip,
     ChartTooltipContent,
     type ChartConfig,
 } from "@/components/ui/chart"
-import { costHistogram } from "@/lib/deckGrouping"
 import { Bar, BarChart, XAxis } from "recharts"
 
-// The bar color resolves to the deck identity (--id-color-a, set on
-// .deck-detail) and falls back to the theme's first chart hue.
+// The bar color resolves to the deck identity (--id-color-a, set on the deck
+// page and on the editor panel) and falls back to the theme's first chart hue.
 const chartConfig = {
     count: { label: "Cartes", color: "var(--id-color-a, var(--chart-1))" },
 } satisfies ChartConfig
 
 type CostCurveProps = {
-    cards: DeckCardDto[]
+    cards: StatsCard[]
 }
 
 export function CostCurve({ cards }: CostCurveProps) {

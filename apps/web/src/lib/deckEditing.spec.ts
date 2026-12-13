@@ -1,5 +1,6 @@
 import type { CardListItemDto } from "@/api/cards";
-import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, mainIllustration, removeCard, sortedLines, type DeckLine } from "./deckEditing";
+import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
+import { categoryCounts, costHistogram, counterHistogram } from "./deckGrouping";
 
 // Seuls les champs lus pour construire un deck.
 function card(code: string, overrides: Partial<CardListItemDto> = {}): CardListItemDto {
@@ -105,5 +106,19 @@ describe("isDeckComplete", () => {
     it("distingue le deck en construction du deck complet", () => {
         expect(isDeckComplete(deckOf(49))).toBe(false);
         expect(isDeckComplete(deckOf(50))).toBe(true);
+    });
+});
+
+describe("toStatsCards", () => {
+    it("alimente les statistiques avec les cartes du deck, à chaque ajout et retrait", () => {
+        const zoro = card("OP01-001", { category: "Character", cost: 3, counterAmount: null });
+        const guard = card("OP01-029", { category: "Event", cost: 1, counterAmount: 2000 });
+        const lines = add(add([], zoro, 2), guard, 1);
+
+        expect(categoryCounts(toStatsCards(lines))).toEqual({ Character: 2, Event: 1, Stage: 0 });
+        expect(costHistogram(toStatsCards(lines))[3].count).toBe(2);
+        expect(counterHistogram(toStatsCards(lines)).map((bucket) => bucket.count)).toEqual([2, 0, 1]);
+
+        expect(categoryCounts(toStatsCards(removeCard(lines, "OP01-029")))).toEqual({ Character: 2, Event: 0, Stage: 0 });
     });
 });
