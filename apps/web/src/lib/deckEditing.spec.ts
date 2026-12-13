@@ -1,5 +1,5 @@
 import type { CardListItemDto } from "@/api/cards";
-import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
+import { addCard, canAddCard, changeIllustration, copiesOf, deckSize, isDeckComplete, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
 import { categoryCounts, costHistogram, counterHistogram } from "./deckGrouping";
 
 // Seuls les champs lus pour construire un deck.
@@ -79,6 +79,41 @@ describe("limite de 50 cartes", () => {
 
     it("ne peut pas ajouter une carte sans illustration", () => {
         expect(canAddCard([], card("OP01-016", { variants: [] }))).toBe(false);
+    });
+});
+
+describe("changeIllustration", () => {
+    const nami = card("OP01-016", { variants: [{ variantCode: "OP01-016", language: "fr" }, { variantCode: "OP01-016_p1", language: "en" }] as CardListItemDto["variants"] });
+
+    it("passe un exemplaire sur une autre illustration, dans la langue où elle est servie", () => {
+        const mixed = changeIllustration(add([], nami, 3), "OP01-016", "OP01-016_p1");
+
+        expect(mixed).toEqual([
+            { card: nami, variantCode: "OP01-016", languageCode: "fr", quantity: 2 },
+            { card: nami, variantCode: "OP01-016_p1", languageCode: "en", quantity: 1 },
+        ]);
+    });
+
+    it("déplace tous les exemplaires demandés et les réunit avec ceux de l'illustration choisie", () => {
+        const mixed = changeIllustration(add([], nami, 3), "OP01-016", "OP01-016_p1");
+
+        const all = changeIllustration(mixed, "OP01-016", "OP01-016_p1", 2);
+
+        expect(all).toEqual([{ card: nami, variantCode: "OP01-016_p1", languageCode: "en", quantity: 3 }]);
+    });
+
+    it("garde la limite de 4 toutes illustrations confondues", () => {
+        const mixed = changeIllustration(add([], nami, 4), "OP01-016", "OP01-016_p1", 2);
+
+        expect(copiesOf(mixed, "OP01-016")).toBe(4);
+        expect(canAddCard(mixed, nami)).toBe(false);
+    });
+
+    it("ne change rien vers une illustration que la carte n'a pas", () => {
+        const lines = add([], nami, 2);
+
+        expect(changeIllustration(lines, "OP01-016", "OP01-025")).toEqual(lines);
+        expect(changeIllustration(lines, "OP01-016", "OP01-016")).toEqual(lines);
     });
 });
 
