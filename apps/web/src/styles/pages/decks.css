@@ -13,11 +13,28 @@
     background: var(--color-plate);
     border: var(--rule-bar) solid var(--color-ink);
     box-shadow: var(--shadow-tile);
+}
+
+/* The tile and its delete button lift together. */
+.deck-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     transition: transform var(--dur-micro) var(--ease-out);
 }
 
-.deck-tile:hover {
+.deck-slot:hover {
     transform: translateY(-3px);
+}
+
+.deck-slot .deck-tile {
+    flex: 1;
+}
+
+.deck-slot__delete {
+    position: absolute;
+    top: var(--space-xs);
+    right: var(--space-xs);
 }
 
 .deck-tile__art {

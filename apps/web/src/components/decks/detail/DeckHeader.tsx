@@ -1,7 +1,9 @@
 import type { DeckDetailDto } from "@/api/decks"
+import { DeleteDeckButton } from "@/components/decks/DeleteDeckButton"
 import { COLOR_VARS } from "@/lib/cardColors"
 import { idColorStyle } from "@/lib/idStyle"
 import type { CSSProperties } from "react"
+import { useNavigate } from "react-router"
 
 type DeckHeaderProps = {
     deck: DeckDetailDto
@@ -9,6 +11,7 @@ type DeckHeaderProps = {
 
 export function DeckHeader({ deck }: DeckHeaderProps) {
     const { leader } = deck
+    const navigate = useNavigate()
     const cardCount = deck.cards.reduce((total, card) => total + card.quantity, 0)
 
     const style = {
@@ -37,6 +40,12 @@ export function DeckHeader({ deck }: DeckHeaderProps) {
                         ))}
                     </div>
                     <span className="deck-header__count">{cardCount}/50</span>
+                    <DeleteDeckButton
+                        deckId={deck.id}
+                        deckName={deck.name}
+                        className="ml-auto"
+                        onDeleted={() => navigate('/decks', { replace: true })}
+                    />
                 </div>
             </div>
         </header>
