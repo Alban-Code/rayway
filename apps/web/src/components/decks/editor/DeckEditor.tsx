@@ -2,14 +2,17 @@ import type { CardListItemDto, Category } from "@/api/cards"
 import { CardCatalog } from "@/components/cards/CardCatalog"
 import type { ThumbState } from "@/components/cards/list/CardThumb"
 import { DeckStats } from "@/components/decks/detail/DeckStats"
+import { ChangeLeaderDialog } from "@/components/decks/editor/ChangeLeaderDialog"
 import { DeckLineList } from "@/components/decks/editor/DeckLineList"
 import { UnsavedChangesDialog } from "@/components/decks/editor/UnsavedChangesDialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, saveErrorMessage, type DeckFields } from "@/lib/deckDraft"
-import { addCard, canAddCard, copiesOf, DECK_SIZE, deckSize, isDeckComplete, mainIllustration, removeCard, toStatsCards, type DeckLine } from "@/lib/deckEditing"
-import type { EditorHistoryState, SavedDeck } from "@/lib/editorHistory"
+import { addCard, canAddCard, copiesOf, DECK_SIZE, deckSize, isDeckComplete, leaderChange, mainIllustration, removeCard, toStatsCards, type DeckLine } from "@/lib/deckEditing"
+import { languageOnly, leaderPickerSearch, type EditorHistoryState, type SavedDeck } from "@/lib/editorHistory"
+import { useCardDetail } from "@/lib/hooks/useCardDetail"
+import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
 import { useSaveDeck } from "@/lib/hooks/useSaveDeck"
 import { idColorStyle } from "@/lib/idStyle"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -18,6 +21,7 @@ import { useForm, useWatch } from "react-hook-form"
 import { Link, useLocation, useNavigate } from "react-router"
 
 const DECK_CATEGORIES: readonly Category[] = ["Character", "Event", "Stage"]
+const LEADER_CATEGORIES: readonly Category[] = ["Leader"]
 const PANELS = [["cards", "Cartes"], ["stats", "Statistiques"]] as const
 
 type DeckEditorProps = {
@@ -26,10 +30,16 @@ type DeckEditorProps = {
     existing?: SavedDeck
 }
 
-export function DeckEditor({ leader, existing }: DeckEditorProps) {
+export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
     const location = useLocation()
     const navigate = useNavigate()
     const historyState = location.state as EditorHistoryState | null
+    const { lang } = useCardsFilter()
+
+    const [leaderCard, setLeaderCard] = useState(() => (existing ? undefined : historyState?.saved?.leaderCard) ?? openedWith)
+    // Suit la langue demandée ; la carte choisie dépanne tant que la réponse n'est pas là.
+    const { data: fetchedLeader } = useCardDetail(leaderCard.code, lang)
+    const leader = fetchedLeader?.code === leaderCard.code ? fetchedLeader : leaderCard
 
     const [initial] = useState(() => {
         // Un deck existant vient du serveur : l'historique du navigateur peut en garder un état périmé.
@@ -42,6 +52,11 @@ export function DeckEditor({ leader, existing }: DeckEditorProps) {
         }
     })
     const [lines, setLines] = useState<DeckLine[]>(initial.lines)
+    const [deckLeader, setDeckLeader] = useState(initial.leader)
+    // Non nul tant que la grille des Leaders remplace le catalogue : les filtres à retrouver si on renonce.
+    const [catalogSearch, setCatalogSearch] = useState<string | null>(null)
+    const [pendingLeader, setPendingLeader] = useState<CardListItemDto | null>(null)
+    const pickingLeader = catalogSearch !== null
     const [panel, setPanel] = useState<(typeof PANELS)[number][0]>("cards")
     // Référence pour savoir s'il reste des changements à enregistrer.
     const [savedDeck, setSavedDeck] = useState(() => initial.leader && buildDeckPayload(initial.leader, initial.fields, initial.lines))
@@ -50,24 +65,65 @@ export function DeckEditor({ leader, existing }: DeckEditorProps) {
     const { name, description } = useWatch({ control, defaultValue: initial.fields })
     const { mutate, deckId, isPending, isSuccess, isError, error } = useSaveDeck(initial.deckId)
 
-    const deck = initial.leader && buildDeckPayload(initial.leader, { name: name ?? "", description: description ?? "" }, lines)
-    const hasUnsavedChanges = !!deck && !!savedDeck && !isSameDeck(savedDeck, deck)
+    const deck = deckLeader && buildDeckPayload(deckLeader, { name: name ?? "", description: description ?? "" }, lines)
+    const hasUnsavedChanges = !!deck && (!savedDeck || !isSameDeck(savedDeck, deck))
 
     function save(fields: DeckFields) {
-        const savedLeader = initial.leader
+        const savedLeader = deckLeader
         if (!savedLeader) return
         const sent = buildDeckPayload(savedLeader, fields, lines)
         mutate(sent, {
             onSuccess: ({ id }) => {
                 setSavedDeck(sent)
-                const saved: SavedDeck = { deckId: id, fields, leader: savedLeader, lines }
+                const saved: SavedDeck = { deckId: id, fields, leader: savedLeader, leaderCard: leader, lines }
                 // Les filtres ont pu changer pendant l'envoi : on reprend ceux de la barre d'adresse.
                 navigate({ pathname: location.pathname, search: window.location.search }, { replace: true, state: { ...historyState, saved } })
             },
         })
     }
 
-    const leaderImage = (leader.variants.find((v) => v.variantCode === initial.leader?.variantCode) ?? leader.variants[0])?.imageUrl
+    const leaderImage = (leader.variants.find((v) => v.variantCode === deckLeader?.variantCode) ?? leader.variants[0])?.imageUrl
+
+    function replaceSearch(search: string) {
+        navigate({ pathname: location.pathname, search }, { replace: true, state: location.state })
+    }
+
+    // La grille des Leaders ne reprend pas les filtres du catalogue, qui la videraient.
+    function openLeaderPicker() {
+        setCatalogSearch(location.search)
+        replaceSearch(languageOnly(location.search))
+    }
+
+    function closeLeaderPicker() {
+        replaceSearch(leaderPickerSearch(catalogSearch ?? "", location.search))
+        setCatalogSearch(null)
+    }
+
+    function applyLeader(card: CardListItemDto) {
+        const change = leaderChange(leader.code, lines, card)
+        if (!change) return
+        setLeaderCard(card)
+        setDeckLeader(change.leader)
+        setLines(change.lines)
+        setPendingLeader(null)
+        setCatalogSearch(null)
+        // Les filtres et la page valaient pour les couleurs de l'ancien Leader.
+        replaceSearch(languageOnly(location.search))
+    }
+
+    function chooseLeader(card: CardListItemDto) {
+        if (card.code === leader.code) return closeLeaderPicker()
+        const change = leaderChange(leader.code, lines, card)
+        if (change?.needsConfirmation) setPendingLeader(card)
+        else applyLeader(card)
+    }
+
+    function leaderThumbState(card: CardListItemDto): ThumbState {
+        return {
+            disabled: !mainIllustration(card),
+            label: card.code === leader.code ? `${card.name}, Leader actuel` : card.name,
+        }
+    }
 
     function thumbState(card: CardListItemDto): ThumbState {
         const copies = copiesOf(lines, card.code)
@@ -81,12 +137,22 @@ export function DeckEditor({ leader, existing }: DeckEditorProps) {
     return (
         <div className="flex h-full min-h-0">
             <div className="flex-1 min-w-0">
-                <CardCatalog
-                    title="Catalogue"
-                    imposed={{ colors: leader.colors, categories: DECK_CATEGORIES }}
-                    onCardClick={(card) => setLines((current) => addCard(current, card))}
-                    thumbState={thumbState}
-                />
+                {/* Une grille par Leader : les cartes d'une recherche précédente ne restent pas cliquables. */}
+                {pickingLeader
+                    ? <CardCatalog
+                        key="leaders"
+                        title="Choisissez un Leader"
+                        imposed={{ categories: LEADER_CATEGORIES }}
+                        onCardClick={chooseLeader}
+                        thumbState={leaderThumbState}
+                    />
+                    : <CardCatalog
+                        key={leader.code}
+                        title="Catalogue"
+                        imposed={{ colors: leader.colors, categories: DECK_CATEGORIES }}
+                        onCardClick={(card) => setLines((current) => addCard(current, card))}
+                        thumbState={thumbState}
+                    />}
             </div>
 
             <aside className="w-80 shrink-0 border-l-2 border-foreground bg-card" style={idColorStyle(leader.colors)}>
@@ -94,7 +160,12 @@ export function DeckEditor({ leader, existing }: DeckEditorProps) {
                     <div className="flex flex-col gap-3 p-4 border-b border-border">
                         <div className="flex items-center gap-3">
                             {leaderImage && <img src={leaderImage} alt="" className="w-16" />}
-                            <p className="font-medium">Leader : {leader.name}</p>
+                            <div className="flex flex-col items-start gap-1">
+                                <p className="font-medium">Leader : {leader.name}</p>
+                                <Button type="button" variant="outline" size="sm" onClick={pickingLeader ? closeLeaderPicker : openLeaderPicker}>
+                                    {pickingLeader ? "Garder ce Leader" : "Changer de Leader"}
+                                </Button>
+                            </div>
                         </div>
                         <div className="flex flex-col gap-1">
                             <label htmlFor="deck-name" className="text-sm font-medium">Nom</label>
@@ -127,10 +198,10 @@ export function DeckEditor({ leader, existing }: DeckEditorProps) {
                     </div>
 
                     <div className="flex flex-col gap-2 p-4 border-t border-border">
-                        {!initial.leader && <p role="alert" className="text-sm text-destructive">Ce Leader n'a aucune illustration : le deck ne peut pas être enregistré.</p>}
+                        {!deckLeader && <p role="alert" className="text-sm text-destructive">Ce Leader n'a aucune illustration : le deck ne peut pas être enregistré.</p>}
                         {isError && <p role="alert" className="text-sm text-destructive">Le deck n'a pas été enregistré. {saveErrorMessage(error)}</p>}
                         <div className="flex items-center gap-3">
-                            <Button type="submit" disabled={!initial.leader || isPending}>
+                            <Button type="submit" disabled={!deckLeader || isPending}>
                                 {isPending ? "Enregistrement…" : "Enregistrer"}
                             </Button>
                             {deckId && <Button asChild variant="link"><Link to={`/decks/${deckId}`}>Voir le deck</Link></Button>}
@@ -140,6 +211,12 @@ export function DeckEditor({ leader, existing }: DeckEditorProps) {
                 </form>
             </aside>
 
+            {pendingLeader && <ChangeLeaderDialog
+                leaderName={pendingLeader.name}
+                cardCount={deckSize(lines)}
+                onConfirm={() => applyLeader(pendingLeader)}
+                onCancel={() => setPendingLeader(null)}
+            />}
             <UnsavedChangesDialog when={hasUnsavedChanges} />
         </div>
     )

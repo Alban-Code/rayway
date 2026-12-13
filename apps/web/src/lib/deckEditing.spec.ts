@@ -1,5 +1,5 @@
 import type { CardListItemDto } from "@/api/cards";
-import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
+import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, leaderChange, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
 import { categoryCounts, costHistogram, counterHistogram } from "./deckGrouping";
 
 // Seuls les champs lus pour construire un deck.
@@ -120,5 +120,28 @@ describe("toStatsCards", () => {
         expect(counterHistogram(toStatsCards(lines)).map((bucket) => bucket.count)).toEqual([2, 0, 1]);
 
         expect(categoryCounts(toStatsCards(removeCard(lines, "OP01-029")))).toEqual({ Character: 2, Event: 0, Stage: 0 });
+    });
+});
+
+describe("leaderChange", () => {
+    const luffy = card("ST01-001", { variants: [{ variantCode: "ST01-001", language: "fr" }] as CardListItemDto["variants"] });
+
+    it("repart d'un deck vide, mené par le nouveau Leader", () => {
+        const change = leaderChange("OP01-001", add([], card("OP01-016"), 2), luffy);
+
+        expect(change).toMatchObject({ leader: { variantCode: "ST01-001", languageCode: "fr" }, lines: [] });
+    });
+
+    it("demande une confirmation seulement si le deck contient des cartes", () => {
+        expect(leaderChange("OP01-001", add([], card("OP01-016"), 1), luffy)?.needsConfirmation).toBe(true);
+        expect(leaderChange("OP01-001", [], luffy)?.needsConfirmation).toBe(false);
+    });
+
+    it("ne change rien quand on choisit le Leader déjà en place", () => {
+        expect(leaderChange("ST01-001", add([], card("OP01-016"), 1), luffy)).toBeNull();
+    });
+
+    it("refuse un Leader sans illustration", () => {
+        expect(leaderChange("OP01-001", [], card("ST01-001", { variants: [] }))).toBeNull();
     });
 });
