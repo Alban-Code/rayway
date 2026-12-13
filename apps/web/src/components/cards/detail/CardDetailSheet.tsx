@@ -29,7 +29,7 @@ export function CardDetailSheet() {
                 {error && <div className="p-6 text-destructive">Erreur lors du chargement de la carte.</div>}
                 {data && (
                     <div key={data.code} className="animate-in fade-in-50 duration-200">
-                        <CardDetailView card={data} />
+                        <CardDetailView card={data} requestedLang={lang} />
                     </div>
                 )}
             </SheetContent>

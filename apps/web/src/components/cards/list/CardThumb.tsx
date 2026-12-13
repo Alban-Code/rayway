@@ -1,4 +1,5 @@
 import type { CardListItemDto } from "@/api/cards"
+import { shownLanguages } from "@/lib/shownLanguages"
 import { idColorStyle } from "@/lib/idStyle"
 import { Link, useLocation } from "react-router"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
@@ -6,12 +7,14 @@ import { CardDetailHeader } from "@/components/cards/detail/CardDetailHeader"
 import { CardDetailStats } from "@/components/cards/detail/CardDetailStats"
 import { CardDetailChips } from "@/components/cards/detail/CardDetailChips"
 import { CardDetailEffects } from "@/components/cards/detail/CardDetailEffects"
+import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
 
 type CardThumbProps = {
     card: CardListItemDto
+    requestedLang: string
 }
 
-export function CardThumb({ card }: CardThumbProps) {
+export function CardThumb({ card, requestedLang }: CardThumbProps) {
 
     const imageUrl = card.variants[0]?.imageUrl
     const style = {
@@ -27,6 +30,7 @@ export function CardThumb({ card }: CardThumbProps) {
             <HoverCardTrigger asChild>
                 <Link to={{ pathname: `/cards/${card.code}`, search: location.search }} className="card-tile" style={style}>
                     <div className={imageUrl ? "art has-image" : "art"} />
+                    <LangFallbackBadge requested={requestedLang} served={shownLanguages(card)} className="absolute top-1 left-1" />
                 </Link>
             </HoverCardTrigger>
             <HoverCardContent side="right"
@@ -38,10 +42,10 @@ export function CardThumb({ card }: CardThumbProps) {
                 <div className="flex gap-3">
 
                     <div className="flex-1 min-w-0 flex flex-col gap-3">
-                        <CardDetailHeader card={card} />
+                        <CardDetailHeader card={card} requestedLang={requestedLang} />
                         <CardDetailStats card={card} />
                         <CardDetailChips card={card} />
-                        <CardDetailEffects card={card} lang={card.language} />
+                        <CardDetailEffects card={card} lang={card.language} requestedLang={requestedLang} />
                     </div>
                 </div>
             </HoverCardContent>

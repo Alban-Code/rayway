@@ -6,9 +6,11 @@ import { EffectText } from "./EffectText"
 type CardDetailEffectsProps = {
     card: Pick<CardListItemDto, "effect" | "triggerEffect">
     lang?: string
+    // Langue demandée par le visiteur, si elle diffère de celle du texte (repli sur l'anglais).
+    requestedLang?: string
 }
 
-export function CardDetailEffects({ card, lang = "en" }: CardDetailEffectsProps) {
+export function CardDetailEffects({ card, lang = "en", requestedLang = lang }: CardDetailEffectsProps) {
     if (!card.effect && !card.triggerEffect) return null
 
     return (
@@ -16,13 +18,13 @@ export function CardDetailEffects({ card, lang = "en" }: CardDetailEffectsProps)
             {card.effect && (
                 <section className="px-3.5 py-3 bg-card border border-border">
                     <h3 className="text-sm text-muted-foreground font-medium mb-1.5">Effect</h3>
-                    <p className="text-[12.5px] leading-[1.55] whitespace-pre-line"><EffectText text={card.effect} lang={lang} /></p>
+                    <p className="text-[12.5px] leading-[1.55] whitespace-pre-line"><EffectText text={card.effect} lang={lang} requestedLang={requestedLang} /></p>
                 </section>
             )}
             {card.triggerEffect && (
                 <section className="px-3.5 py-3 bg-card border border-border">
                     <h3 className="text-sm text-muted-foreground font-medium mb-1.5">Trigger</h3>
-                    <p className="text-[12.5px] leading-[1.55] whitespace-pre-line"><EffectText text={card.triggerEffect} lang={lang} /></p>
+                    <p className="text-[12.5px] leading-[1.55] whitespace-pre-line"><EffectText text={card.triggerEffect} lang={lang} requestedLang={requestedLang} /></p>
                 </section>
             )}
         </div>

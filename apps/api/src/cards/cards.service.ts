@@ -4,7 +4,7 @@ import { CardQueryDto } from './dto/card-query.dto.js';
 import { CardListItemDto, PaginatedCardsDto } from './dto/card-response.dto.js';
 import { DEFAULT_LANG } from '../common/constants.js';
 import { cardInclude } from './internal/card-include.js';
-import { buildCardWhere } from './internal/card-where.js';
+import { buildCardWhere, servedTranslationWhere } from './internal/card-where.js';
 import { mapCard } from './internal/card-mapper.js';
 
 @Injectable()
@@ -39,7 +39,7 @@ export class CardsService {
     async existingNames(names: string[], lang: string): Promise<string[]> {
         if (!names.length) return [];
         const rows = await this.prisma.cardTranslation.findMany({
-            where: { languageCode: lang, name: { in: names } },
+            where: { ...servedTranslationWhere(lang), name: { in: names } },
             select: { name: true },
             distinct: ['name'],
         });

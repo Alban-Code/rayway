@@ -21,7 +21,7 @@ export const cardInclude = (lang: string) => ({
     variants: {
         include: {
             images: {
-                where: { languageCode: lang }
+                where: { languageCode: { in: [lang, DEFAULT_LANG] } }
             }
         },
         orderBy: [{ variantType: 'asc' }, { variantCode: 'asc' }]

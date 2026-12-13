@@ -76,6 +76,7 @@ export type CardVariantDto = {
     isPromo: boolean;
     isStarter: boolean;
     imageUrl: string | null;
+    language: string;
 }
 
 export type CardListItemDto = {

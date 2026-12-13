@@ -88,7 +88,7 @@ export function CardsPage() {
                     ) : isError ? (
                         <p className="text-destructive text-center p-10">Could not load cards</p>
                     ) : (
-                        <CardGrid cards={data} />
+                        <CardGrid cards={data} requestedLang={filters.lang} />
                     )}
                 </div>
                 {totalPages > 1 && (

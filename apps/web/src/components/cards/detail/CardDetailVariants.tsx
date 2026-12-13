@@ -1,10 +1,12 @@
 import type { CardListItemDto } from "@/api/cards"
+import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
 
 type CardDetailVariantsProps = {
     card: CardListItemDto
+    requestedLang: string
 }
 
-export function CardDetailVariants({ card }: CardDetailVariantsProps) {
+export function CardDetailVariants({ card, requestedLang }: CardDetailVariantsProps) {
     if (card.variants.length === 0) return null
 
     return (
@@ -29,6 +31,7 @@ export function CardDetailVariants({ card }: CardDetailVariantsProps) {
                         ) : (
                             <div className="absolute inset-0 bg-muted" />
                         )}
+                        <LangFallbackBadge requested={requestedLang} served={[v.language]} className="absolute top-1 left-1" />
                         <div className="absolute inset-x-0 bottom-0 px-1 py-0.5 bg-foreground text-background text-xs font-medium text-center">
                             {v.variantType}
                         </div>

@@ -1,10 +1,13 @@
 import type { CardListItemDto } from "@/api/cards"
+import { shownLanguages } from "@/lib/shownLanguages"
+import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
 
 type CardDetailHeaderProps = {
     card: CardListItemDto
+    requestedLang: string
 }
 
-export function CardDetailHeader({ card }: CardDetailHeaderProps) {
+export function CardDetailHeader({ card, requestedLang }: CardDetailHeaderProps) {
     return (
         <header className="flex flex-col gap-1">
             <h1 className="text-2xl font-display leading-tight">{card.name}</h1>
@@ -12,6 +15,7 @@ export function CardDetailHeader({ card }: CardDetailHeaderProps) {
                 <span className="code text-[var(--color-accent)]">{card.code}</span>
                 <span>{card.setCode}</span>
                 <span>{card.rarity}</span>
+                <LangFallbackBadge requested={requestedLang} served={shownLanguages(card)} />
             </p>
         </header>
     )
