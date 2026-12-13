@@ -27,3 +27,17 @@ npm run dev:web     # port 5173
 
 - Set up `apps/api/.env` as described in `README.md` before starting the API.
 - Put app-specific rules in that app's `CLAUDE.md`, not here.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in GitHub Issues (`Alban-Code/rayway`) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
