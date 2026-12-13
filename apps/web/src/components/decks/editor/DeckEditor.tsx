@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, saveErrorMessage, type DeckFields } from "@/lib/deckDraft"
-import { addCard, canAddCard, copiesOf, DECK_SIZE, deckSize, isDeckComplete, mainIllustration, removeCard, statsCards, type DeckLine } from "@/lib/deckEditing"
+import { addCard, canAddCard, copiesOf, DECK_SIZE, deckSize, isDeckComplete, mainIllustration, removeCard, toStatsCards, type DeckLine } from "@/lib/deckEditing"
 import type { EditorHistoryState, SavedDeck } from "@/lib/editorHistory"
 import { useSaveDeck } from "@/lib/hooks/useSaveDeck"
 import { idColorStyle } from "@/lib/idStyle"
@@ -111,7 +111,7 @@ export function DeckEditor({ leader }: { leader: CardListItemDto }) {
                     <div className="flex-1 min-h-0 overflow-auto">
                         {panel === "cards"
                             ? <DeckLineList lines={lines} onRemove={(variantCode) => setLines((current) => removeCard(current, variantCode))} />
-                            : <div className="p-3"><DeckStats cards={statsCards(lines)} /></div>}
+                            : <div className="p-3"><DeckStats cards={toStatsCards(lines)} /></div>}
                     </div>
 
                     <div className="flex flex-col gap-2 p-4 border-t border-border">

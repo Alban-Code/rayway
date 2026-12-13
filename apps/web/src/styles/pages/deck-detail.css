@@ -1,5 +1,6 @@
 /* Deck detail: the header card, the card grid, the stats rail.
-   --id-color-a/-b (idColorStyle) is set on the root so the header and the cost curve share the leader's colours. */
+   --id-color-a/-b (idColorStyle) is set on the root so the header and the cost curve share the leader's colours.
+   The stats blocks are reused by the deck editor, which sets the same variables on its side panel. */
 
 .deck-detail {
     height: 100%;

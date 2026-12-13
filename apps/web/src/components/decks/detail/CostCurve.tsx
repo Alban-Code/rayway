@@ -7,8 +7,8 @@ import {
 } from "@/components/ui/chart"
 import { Bar, BarChart, XAxis } from "recharts"
 
-// The bar color resolves to the deck identity (--id-color-a, set on
-// .deck-detail) and falls back to the theme's first chart hue.
+// The bar color resolves to the deck identity (--id-color-a, set on the deck
+// page and on the editor panel) and falls back to the theme's first chart hue.
 const chartConfig = {
     count: { label: "Cartes", color: "var(--id-color-a, var(--chart-1))" },
 } satisfies ChartConfig

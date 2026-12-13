@@ -56,6 +56,6 @@ export function isDeckComplete(lines: DeckLine[]) {
     return deckSize(lines) === DECK_SIZE
 }
 
-export function statsCards(lines: DeckLine[]): StatsCard[] {
+export function toStatsCards(lines: DeckLine[]): StatsCard[] {
     return lines.map(({ card: { category, cost, counterAmount }, quantity }) => ({ category, cost, counterAmount, quantity }))
 }
