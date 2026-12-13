@@ -12,13 +12,13 @@ export function DeckEditorPage() {
     const { lang } = useCardsFilter()
     const { data: leader, isPending } = useCardDetail(leaderCode!, lang)
 
-    const leaders = { pathname: "/decks/new", search }
+    const leaderPickerLocation = { pathname: "/decks/new", search }
 
     function renderContent() {
         if (isPending) return <Skeleton className="h-96 w-full max-w-3xl" aria-busy="true" />
         // L'erreur ne compte que sans Leader : un rechargement raté ne doit pas effacer la saisie.
         if (!leader) return <p role="alert" className="text-destructive">Impossible de charger ce Leader.</p>
-        if (leader.category !== "Leader") return <Navigate to={leaders} replace />
+        if (leader.category !== "Leader") return <Navigate to={leaderPickerLocation} replace />
 
         const imageUrl = leader.variants[0]?.imageUrl
         return (
@@ -36,7 +36,7 @@ export function DeckEditorPage() {
         <div className="flex flex-col h-full">
             <header className="shrink-0 flex items-center justify-between px-7 pt-5 pb-3 border-b border-border">
                 <h1 className="text-3xl">Nouveau deck</h1>
-                <Button asChild variant="link"><Link to={leaders}>Retour aux Leaders</Link></Button>
+                <Button asChild variant="link"><Link to={leaderPickerLocation}>Retour aux Leaders</Link></Button>
             </header>
             <div className="flex-1 overflow-auto p-6">
                 {renderContent()}

@@ -65,6 +65,10 @@ describe("saveErrorMessage", () => {
         expect(saveErrorMessage(new ApiError(401, "Unauthorized"))).toBe("Votre session a expiré. Reconnectez-vous dans un autre onglet, puis réessayez.");
     });
 
+    it("ne montre pas le message brut d'une panne du serveur", () => {
+        expect(saveErrorMessage(new ApiError(500, "Internal server error"))).toBe("Le serveur a rencontré une erreur. Réessayez dans un instant.");
+    });
+
     it("signale un serveur injoignable", () => {
         expect(saveErrorMessage(new TypeError("Failed to fetch"))).toBe("Impossible de joindre le serveur. Vérifiez votre connexion, puis réessayez.");
     });

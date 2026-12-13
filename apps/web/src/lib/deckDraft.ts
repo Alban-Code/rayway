@@ -32,5 +32,6 @@ export function saveErrorMessage(error: unknown) {
     // fetch ne lève qu'en cas de panne réseau : toute réponse de l'API arrive en ApiError.
     if (!(error instanceof ApiError)) return "Impossible de joindre le serveur. Vérifiez votre connexion, puis réessayez."
     if (error.status === 401) return "Votre session a expiré. Reconnectez-vous dans un autre onglet, puis réessayez."
+    if (error.status >= 500) return "Le serveur a rencontré une erreur. Réessayez dans un instant."
     return error.message
 }

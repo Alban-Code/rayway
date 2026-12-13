@@ -6,12 +6,18 @@ import { buildDeckPayload, deckFieldsSchema, defaultDeckName, saveErrorMessage, 
 import { useSaveDeck } from "@/lib/hooks/useSaveDeck"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm, useWatch } from "react-hook-form"
-import { Link } from "react-router"
+import { Link, useLocation, useNavigate } from "react-router"
+
+// Gardé dans l'historique : revenir sur l'éditeur reprend ce deck au lieu d'en créer un second.
+type SavedDeck = { deckId: string, fields: DeckFields }
 
 export function DeckForm({ leader }: { leader: CardListItemDto }) {
-    const defaultValues = { name: defaultDeckName(leader.name), description: "" }
+    const location = useLocation()
+    const navigate = useNavigate()
+    const previous = location.state as SavedDeck | null
+    const defaultValues = previous?.fields ?? { name: defaultDeckName(leader.name), description: "" }
     const { register, handleSubmit, control, formState: { errors } } = useForm<DeckFields>({ resolver: zodResolver(deckFieldsSchema), defaultValues })
-    const { mutate, deckId, variables, isPending, isSuccess, isError, error } = useSaveDeck()
+    const { mutate, deckId, variables, isPending, isSuccess, isError, error } = useSaveDeck(previous?.deckId)
     const { name, description } = useWatch({ control, defaultValue: defaultValues })
 
     // La confirmation ne vaut que tant que la saisie correspond à ce qui a été envoyé.
@@ -20,7 +26,13 @@ export function DeckForm({ leader }: { leader: CardListItemDto }) {
 
     function save(fields: DeckFields) {
         const deck = buildDeckPayload(leader, fields)
-        if (deck) mutate(deck)
+        if (!deck) return
+        mutate(deck, {
+            onSuccess: (saved) => {
+                const state: SavedDeck = { deckId: saved.id, fields }
+                navigate(location, { replace: true, state })
+            },
+        })
     }
 
     return (
