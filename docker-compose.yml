@@ -2,13 +2,13 @@
 # DATABASE_URL="postgresql://rayway:rayway@localhost:5432/onepiecetcg-db?schema=public"
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:18
     environment:
       POSTGRES_USER: rayway
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rayway}
       POSTGRES_DB: onepiecetcg-db
     ports: ["${DB_PORT:-5432}:5432"] # DB_PORT=5433 si le 5432 est déjà pris
-    volumes: [pgdata:/var/lib/postgresql/data]
+    volumes: [pgdata18:/var/lib/postgresql] # depuis la 18, on monte le dossier parent
 
 volumes:
-  pgdata:
+  pgdata18: # un volume par version majeure : la 18 ne lit pas les données d'une version antérieure
