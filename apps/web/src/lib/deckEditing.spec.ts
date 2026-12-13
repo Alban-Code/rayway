@@ -1,5 +1,5 @@
 import type { CardListItemDto } from "@/api/cards";
-import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
+import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, lineImageUrl, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
 import { categoryCounts, costHistogram, counterHistogram } from "./deckGrouping";
 
 // Seuls les champs lus pour construire un deck.
@@ -120,5 +120,13 @@ describe("toStatsCards", () => {
         expect(counterHistogram(toStatsCards(lines)).map((bucket) => bucket.count)).toEqual([2, 0, 1]);
 
         expect(categoryCounts(toStatsCards(removeCard(lines, "OP01-029")))).toEqual({ Character: 2, Event: 0, Stage: 0 });
+    });
+});
+
+describe("lineImageUrl", () => {
+    it("montre l'image de l'illustration de la ligne, pas celle de l'illustration normale", () => {
+        const luffy = card("OP01-001", { variants: [{ variantCode: "OP01-001", language: "en", imageUrl: "normale.png" }, { variantCode: "OP01-001_p1", language: "en", imageUrl: "parallele.png" }] as CardListItemDto["variants"] });
+
+        expect(lineImageUrl({ card: luffy, variantCode: "OP01-001_p1", languageCode: "en", quantity: 1 })).toBe("parallele.png");
     });
 });
