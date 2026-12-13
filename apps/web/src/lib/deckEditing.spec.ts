@@ -1,0 +1,109 @@
+import type { CardListItemDto } from "@/api/cards";
+import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, mainIllustration, removeCard, sortedLines, type DeckLine } from "./deckEditing";
+
+// Seuls les champs lus pour construire un deck.
+function card(code: string, overrides: Partial<CardListItemDto> = {}): CardListItemDto {
+    return {
+        code,
+        name: code,
+        cost: 1,
+        variants: [{ variantCode: code, language: "en" }],
+        ...overrides,
+    } as CardListItemDto;
+}
+
+describe("mainIllustration", () => {
+    it("retient l'illustration normale, dans la langue où elle est servie", () => {
+        const luffy = card("OP01-001", { language: "fr", variants: [{ variantCode: "OP01-001", language: "en" }, { variantCode: "OP01-001_p1", language: "fr" }] as CardListItemDto["variants"] });
+
+        expect(mainIllustration(luffy)).toEqual({ variantCode: "OP01-001", languageCode: "en" });
+    });
+
+    it("ne retient rien d'une carte sans illustration", () => {
+        expect(mainIllustration(card("OP01-001", { variants: [] }))).toBeNull();
+    });
+});
+
+describe("addCard", () => {
+    it("ajoute un exemplaire de l'illustration principale, dans la langue où elle est servie", () => {
+        const nami = card("OP01-016", { variants: [{ variantCode: "OP01-016", language: "fr" }, { variantCode: "OP01-016_p1", language: "fr" }] as CardListItemDto["variants"] });
+
+        const once = addCard([], nami);
+        const twice = addCard(once, nami);
+
+        expect(once).toEqual([{ card: nami, variantCode: "OP01-016", languageCode: "fr", quantity: 1 }]);
+        expect(twice).toEqual([{ card: nami, variantCode: "OP01-016", languageCode: "fr", quantity: 2 }]);
+    });
+});
+
+// Ajoute `times` fois la même carte.
+function add(lines: DeckLine[], added: CardListItemDto, times: number) {
+    for (let i = 0; i < times; i++) lines = addCard(lines, added);
+    return lines;
+}
+
+// Un deck de `size` cartes, toutes différentes les unes des autres par paquets de 4.
+function deckOf(size: number) {
+    let lines: DeckLine[] = [];
+    for (let i = 0; i * 4 < size; i++) lines = add(lines, card(`FILL-${i}`), Math.min(4, size - i * 4));
+    return lines;
+}
+
+describe("limite de 4 exemplaires", () => {
+    it("refuse un 5e exemplaire", () => {
+        const four = add([], card("OP01-016"), 4);
+
+        expect(canAddCard(four, card("OP01-016"))).toBe(false);
+        expect(addCard(four, card("OP01-016"))).toEqual(four);
+    });
+
+    it("compte ensemble toutes les illustrations d'une carte", () => {
+        const parallel = card("OP01-016", { variants: [{ variantCode: "OP01-016_p1", language: "en" }] as CardListItemDto["variants"] });
+        const mixed = add(add([], card("OP01-016"), 2), parallel, 2);
+
+        expect(copiesOf(mixed, "OP01-016")).toBe(4);
+        expect(canAddCard(mixed, card("OP01-016"))).toBe(false);
+    });
+});
+
+describe("limite de 50 cartes", () => {
+    it("accepte la 50e carte et refuse la 51e", () => {
+        const almost = deckOf(49);
+        expect(canAddCard(almost, card("OP01-016"))).toBe(true);
+
+        const full = addCard(almost, card("OP01-016"));
+        expect(deckSize(full)).toBe(50);
+        expect(addCard(full, card("OP01-025"))).toEqual(full);
+    });
+
+    it("ne peut pas ajouter une carte sans illustration", () => {
+        expect(canAddCard([], card("OP01-016", { variants: [] }))).toBe(false);
+    });
+});
+
+describe("removeCard", () => {
+    it("retire un exemplaire, puis la ligne avec le dernier", () => {
+        const two = add(add([], card("OP01-016"), 2), card("OP01-025"), 1);
+
+        const one = removeCard(two, "OP01-016");
+        expect(copiesOf(one, "OP01-016")).toBe(1);
+
+        expect(removeCard(one, "OP01-016").map((line) => line.variantCode)).toEqual(["OP01-025"]);
+    });
+});
+
+describe("sortedLines", () => {
+    it("range les cartes par coût puis par nom", () => {
+        const lines = [card("C", { cost: 5, name: "Zoro" }), card("B", { cost: 2, name: "Usopp" }), card("A", { cost: 2, name: "Nami" })]
+            .reduce(addCard, [] as DeckLine[]);
+
+        expect(sortedLines(lines).map((line) => line.card.name)).toEqual(["Nami", "Usopp", "Zoro"]);
+    });
+});
+
+describe("isDeckComplete", () => {
+    it("distingue le deck en construction du deck complet", () => {
+        expect(isDeckComplete(deckOf(49))).toBe(false);
+        expect(isDeckComplete(deckOf(50))).toBe(true);
+    });
+});

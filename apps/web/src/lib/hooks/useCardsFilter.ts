@@ -1,9 +1,15 @@
 import { DEFAULT_PAGE_SIZE, isAttribute, isCategory, isColor, isCost, isCounter, isLang, isPageSize, type Attribute, type Category, type Color, type Cost, type Counter, type LangCode, type PageSize } from "@/api/cards";
 import { applyImposedFilters, type ImposedFilters } from "@/lib/catalogFilters";
-import { useSearchParams } from "react-router";
+import { useLocation, useSearchParams, type NavigateOptions } from "react-router";
 
 export function useCardsFilter(imposed?: ImposedFilters) {
-    const [searchParams, setSearchParams] = useSearchParams()
+    const [searchParams, setRawSearchParams] = useSearchParams()
+    const { state } = useLocation()
+    // Changer un filtre ne doit pas effacer ce que la page garde dans l'historique. Une telle page
+    // n'y occupe qu'une entrée : en revenant à une plus ancienne, on reprendrait un deck périmé.
+    function setSearchParams(update: (prev: URLSearchParams) => URLSearchParams, options?: NavigateOptions) {
+        setRawSearchParams(update, { ...options, state, replace: options?.replace || state !== null })
+    }
     const categoryRaw = searchParams.get('category')
     const { selected: { colors, category }, searched } = applyImposedFilters({
         colors: searchParams.getAll('colors').filter(isColor),
