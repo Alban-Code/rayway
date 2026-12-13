@@ -5,8 +5,10 @@ import { CardListItemDto } from "../dto/card-response.dto.js";
 import { CardWithRelations } from "./card-include.js";
 
 export function mapCard(card: CardWithRelations, lang: string): CardListItemDto {
-    const translation = pickByLang(card.translations, lang);
-    const resolvedLang = translation?.languageCode ?? DEFAULT_LANG;
+    // Une carte sans image ou sans texte dans la langue demandée est servie entièrement en anglais.
+    const hasImage = card.variants.some((v) => v.images.some((i) => i.languageCode === lang));
+    const resolvedLang = hasImage && card.translations.some((t) => t.languageCode === lang) ? lang : DEFAULT_LANG;
+    const translation = pickByLang(card.translations, resolvedLang);
 
     return {
         code: card.code,
@@ -21,17 +23,22 @@ export function mapCard(card: CardWithRelations, lang: string): CardListItemDto 
         rarity: card.rarity,
         types: card.types.map((ct) => ({
             code: ct.type.code,
-            label: pickByLang(ct.type.translations, lang)?.label ?? '',
+            label: pickByLang(ct.type.translations, resolvedLang)?.label ?? '',
         })),
         effect: translation?.effect ?? null,
         triggerEffect: translation?.triggerEffect ?? null,
-        variants: card.variants.filter(v => v.images.length > 0).map((v) => ({
-            variantCode: v.variantCode,
-            variantType: v.variantType,
-            isPromo: v.isPromo,
-            isStarter: v.isStarter,
-            imageUrl: buildImageUrl(v.images[0]?.storageKey),
-        })),
+        variants: card.variants.flatMap((v) => {
+            const image = pickByLang(v.images, lang);
+            if (!image) return [];
+            return [{
+                variantCode: v.variantCode,
+                variantType: v.variantType,
+                isPromo: v.isPromo,
+                isStarter: v.isStarter,
+                imageUrl: buildImageUrl(image.storageKey),
+                language: image.languageCode,
+            }];
+        }),
         setCode: card.set.code,
         language: resolvedLang,
     };

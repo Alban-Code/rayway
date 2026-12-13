@@ -50,6 +50,7 @@ function mapDeckCard(line: DeckDetailWithRelations["cards"][number]): DeckCardDt
             isStarter: line.variant.isStarter,
             imageUrl: buildImageUrl(line.variant.images
                 .find(i => i.languageCode === line.languageCode)?.storageKey),
+            language: line.languageCode,
         },
         attributes: line.variant.card.attributes,
         rarity: line.variant.card.rarity,

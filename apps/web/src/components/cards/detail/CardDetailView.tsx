@@ -8,8 +8,9 @@ import { CardDetailVariants } from "./CardDetailVariants";
 
 type CardDetailViewProps = {
     card: CardListItemDto
+    requestedLang: string
 }
-export function CardDetailView({ card }: CardDetailViewProps) {
+export function CardDetailView({ card, requestedLang }: CardDetailViewProps) {
     const imageUrl = card.variants[0]?.imageUrl ?? null
     return (
         <div className="flex flex-col gap-6 p-6">
@@ -21,11 +22,11 @@ export function CardDetailView({ card }: CardDetailViewProps) {
             </section>
 
             <section className="flex flex-col gap-3.5">
-                <CardDetailHeader card={card} />
+                <CardDetailHeader card={card} requestedLang={requestedLang} />
                 <CardDetailStats card={card} />
                 <CardDetailChips card={card} />
                 <CardDetailEffects card={card} lang={card.language} />
-                <CardDetailVariants card={card} />
+                <CardDetailVariants card={card} requestedLang={requestedLang} />
             </section>
         </div>
     )

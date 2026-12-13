@@ -22,8 +22,11 @@ export class CardVariantDto {
     @ApiProperty({ type: Boolean })
     isStarter!: boolean;
 
-    @ApiProperty({ description: "URL of the image of the card in the selected language", type: String, nullable: true })
+    @ApiProperty({ description: "URL of the image, in the served language", type: String, nullable: true })
     imageUrl!: string | null;
+
+    @ApiProperty({ description: "Langue de l'image servie : la langue demandée, sinon l'anglais", type: String, example: "en" })
+    language!: string;
 }
 
 export class CardListItemDto {
@@ -72,7 +75,7 @@ export class CardListItemDto {
     @ApiProperty({ type: String, example: "OP01" })
     setCode!: string;
 
-    @ApiProperty({ type: String, example: "fr" })
+    @ApiProperty({ description: "Langue des textes servis : la langue demandée, sinon l'anglais", type: String, example: "fr" })
     language!: string;
 }
 
