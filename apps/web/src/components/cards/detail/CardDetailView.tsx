@@ -25,7 +25,7 @@ export function CardDetailView({ card, requestedLang }: CardDetailViewProps) {
                 <CardDetailHeader card={card} requestedLang={requestedLang} />
                 <CardDetailStats card={card} />
                 <CardDetailChips card={card} />
-                <CardDetailEffects card={card} lang={card.language} />
+                <CardDetailEffects card={card} lang={card.language} requestedLang={requestedLang} />
                 <CardDetailVariants card={card} requestedLang={requestedLang} />
             </section>
         </div>

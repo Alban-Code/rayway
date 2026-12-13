@@ -65,6 +65,12 @@ describe("buildCardWhere", () => {
         expect(find({ excludeNames: ["Gum Pistol"] })).toEqual(["BOTH", "NO_FR_IMAGE"]);
     });
 
+    // Un effet resté en anglais sur une page en français cite des noms anglais.
+    it("reconnaît aussi le nom anglais d'une carte dans les noms exacts et les exclusions", () => {
+        expect(find({ names: ["Straw Sword"] })).toEqual(["BOTH"]);
+        expect(find({ excludeNames: ["Straw Sword"] })).toEqual(["EN_ONLY", "NO_FR_IMAGE"]);
+    });
+
     it("combine la recherche avec les filtres de couleur et de counter", () => {
         expect(find({ q: "i", colors: ["Blue"] })).toEqual(["NO_FR_IMAGE"]);
         expect(find({ counters: [0, 2000] })).toEqual(["EN_ONLY", "NO_FR_IMAGE"]);

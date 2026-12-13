@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
-import { Link } from "react-router"
+import { Link, useLocation } from "react-router"
 import { fetchCardNames, type CardListParams } from "@/api/cards"
 import { useCards } from "@/lib/hooks/useCards"
 import { useTypes } from "@/lib/hooks/useTypes"
@@ -35,9 +35,15 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
     }
     const { data } = useCards({ ...query, lang, limit: MAX_THUMBS })
 
+    // Ouvrir une vignette garde les filtres de la page et la langue du visiteur.
+    const thumbSearch = new URLSearchParams(useLocation().search)
+    if (lang === "en") thumbSearch.delete("lang")
+    else thumbSearch.set("lang", lang)
+
     const qs = new URLSearchParams({ lang })
     query.types?.forEach((t) => qs.append("types", t))
-    if (query.names) qs.set("q", query.names[0])
+    // La recherche porte sur les noms affichés : on reprend celui d'une carte trouvée dans la langue demandée.
+    if (query.names) qs.set("q", data?.items.find((c) => c.language === lang)?.name ?? query.names[0])
     if (query.category) qs.set("category", query.category)
     query.costs?.forEach((c) => qs.append("costs", String(c)))
     const seeAll = `/cards?${qs}`
@@ -61,7 +67,7 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
                 {data.items.map((c) => {
                     const img = c.variants.find((v) => v.variantType === "Regular")?.imageUrl ?? c.variants[0]?.imageUrl
                     return (
-                        <Link key={c.code} to={`/cards/${c.code}`} title={c.name}>
+                        <Link key={c.code} to={{ pathname: `/cards/${c.code}`, search: thumbSearch.toString() }} title={c.name}>
                             {img ? <img src={img} alt={c.name} loading="lazy" className="w-full" /> : <span className="text-xs">{c.name}</span>}
                         </Link>
                     )
@@ -76,7 +82,8 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
     )
 }
 
-export function EffectText({ text, lang }: { text: string; lang: string }) {
+// `lang` est la langue du texte (libellés des types et des noms cités) ; les cartes proposées suivent `requestedLang`.
+export function EffectText({ text, lang, requestedLang }: { text: string; lang: string; requestedLang: string }) {
     const labels = extractBracketLabels(text)
     const { data: types } = useTypes({ lang })
     // Un seul appel pour tous les [..] de l'effet ; ceux qui ne sont pas des noms de carte restent des mots-clés inertes.
@@ -102,7 +109,7 @@ export function EffectText({ text, lang }: { text: string; lang: string }) {
             <HoverCard openDelay={200} closeDelay={100}>
                 <HoverCardTrigger asChild><span tabIndex={0} className="cursor-help">{node}</span></HoverCardTrigger>
                 <HoverCardContent side="bottom" align="start" className="w-[340px] p-3">
-                    <MentionCards params={params} filters={filters} lang={lang} />
+                    <MentionCards params={params} filters={filters} lang={requestedLang} />
                 </HoverCardContent>
             </HoverCard>
         )

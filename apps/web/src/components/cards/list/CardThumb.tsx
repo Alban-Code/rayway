@@ -45,7 +45,7 @@ export function CardThumb({ card, requestedLang }: CardThumbProps) {
                         <CardDetailHeader card={card} requestedLang={requestedLang} />
                         <CardDetailStats card={card} />
                         <CardDetailChips card={card} />
-                        <CardDetailEffects card={card} lang={card.language} />
+                        <CardDetailEffects card={card} lang={card.language} requestedLang={requestedLang} />
                     </div>
                 </div>
             </HoverCardContent>

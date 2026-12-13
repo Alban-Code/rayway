@@ -49,8 +49,15 @@ export function buildCardWhere(query: CardQueryDto): Prisma.CardWhereInput {
             ]
         }));
     }
-    if (names?.length) and.push(whereServedTranslation(lang, { name: { in: names } }));
-    if (excludeNames?.length) and.push({ NOT: whereServedTranslation(lang, { name: { in: excludeNames } }) });
+    // Les noms cités par un effet resté en anglais sont anglais, quelle que soit la langue demandée.
+    const named = (list: string[]): Prisma.CardWhereInput => ({
+        OR: [
+            whereServedTranslation(lang, { name: { in: list } }),
+            { translations: { some: { languageCode: DEFAULT_LANG, name: { in: list } } } },
+        ]
+    });
+    if (names?.length) and.push(named(names));
+    if (excludeNames?.length) and.push({ NOT: named(excludeNames) });
     if (counters?.length) {
         and.push({
             OR: [
