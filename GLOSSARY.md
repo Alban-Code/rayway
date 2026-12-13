@@ -5,3 +5,17 @@
 **Mot-clé** : Terme de règle entre crochets dans un effet (par exemple [Jouée]). Il ne désigne aucune carte.
 
 **Nom cité** : Nom d'une carte mentionné dans le texte d'un effet, entre crochets comme un mot-clé. Il désigne les cartes portant exactement ce nom.
+
+**Deck** : Un Leader accompagné d'au plus 50 cartes partageant au moins une de ses couleurs, avec au plus 4 exemplaires d'une même carte.
+
+**Leader** : Carte qui mène un deck et en fixe les couleurs autorisées. Elle ne compte pas dans les 50 cartes.
+
+**Deck en construction** : Deck de moins de 50 cartes. Il peut être conservé mais n'est pas jouable.
+
+**Deck complet** : Deck d'exactement 50 cartes, hors Leader.
+
+**Illustration** : Version visuelle d'une carte (normale, parallèle ou réimpression). Toutes les illustrations d'une carte comptent ensemble dans la limite de 4 exemplaires.
+
+**Langue d'un deck** : Langue choisie par l'utilisateur, deck par deck, pour ses cartes. Une carte qui n'existe pas dans cette langue y figure en anglais.
+
+**Repli sur l'anglais** : Affichage en anglais de ce qui n'existe pas dans la langue demandée. Les textes d'une carte sont repliés ensemble, quand la carte n'y a pas à la fois une image et une traduction ; l'image est repliée illustration par illustration.
