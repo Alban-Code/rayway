@@ -4,6 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { leaderPickerSearch, type EditorHistoryState } from "@/lib/editorHistory";
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter";
 import { useLeaderCard } from "@/lib/hooks/useLeaderCard";
+import { useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router";
 
 export function DeckEditorPage() {
@@ -11,6 +12,9 @@ export function DeckEditorPage() {
     const { search, state } = useLocation()
     const { lang } = useCardsFilter()
     const { leader, isPending } = useLeaderCard(leaderCode!, lang)
+
+    // Lu à l'arrivée seulement : enregistrer ne doit pas quitter l'éditeur.
+    const [savedDeckId] = useState(() => (state as EditorHistoryState | null)?.savedDeckId)
 
     const pickerSearch = (state as EditorHistoryState | null)?.pickerSearch
     const leaderPickerLocation = { pathname: "/decks/new", search: leaderPickerSearch(pickerSearch, search) }
@@ -23,6 +27,8 @@ export function DeckEditorPage() {
 
         return <DeckEditor key={leader.code} leader={leader} />
     }
+
+    if (savedDeckId) return <Navigate to={`/decks/${savedDeckId}/edit`} replace />
 
     return (
         <div className="flex flex-col h-full">

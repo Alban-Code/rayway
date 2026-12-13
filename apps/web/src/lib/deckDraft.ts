@@ -27,8 +27,8 @@ export function buildDeckPayload(leader: DeckLeaderInputDto, fields: DeckFields,
 
 export function isSameDeck(a: CreateDeckDto, b: CreateDeckDto) {
     const comparable = ({ name, description, languageCode, leader, cards }: CreateDeckDto) => JSON.stringify([
-        name, description, languageCode, leader.variantCode, leader.languageCode,
-        cards.map((c) => `${c.variantCode} ${c.languageCode} ${c.quantity}`).sort(),
+        name, description, languageCode, leader.variantCode,
+        cards.map((c) => `${c.variantCode} ${c.quantity}`).sort(),
     ])
     return comparable(a) === comparable(b)
 }

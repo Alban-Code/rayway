@@ -42,6 +42,13 @@ describe("isSameDeck", () => {
         expect(isSameDeck(saved, current)).toBe(true);
     });
 
+    // La langue d'une ligne découle de celle du deck et des images disponibles : personne ne la choisit.
+    it("ignore la langue des lignes et du Leader", () => {
+        const current = buildDeckPayload({ ...luffy, languageCode: "fr" }, fields, [{ ...line("OP01-016", 2), languageCode: "fr" }, line("OP01-025", 1)], "en");
+
+        expect(isSameDeck(saved, current)).toBe(true);
+    });
+
     it("voit un changement de la langue du deck, même sans carte en plus ou en moins", () => {
         expect(isSameDeck(saved, buildDeckPayload(luffy, fields, [line("OP01-016", 2), line("OP01-025", 1)], "fr"))).toBe(false);
     });

@@ -18,7 +18,7 @@ import { useDeckCards } from "@/lib/hooks/useDeckCards"
 import { useSaveDeck } from "@/lib/hooks/useSaveDeck"
 import { idColorStyle } from "@/lib/idStyle"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { Link, useLocation, useNavigate } from "react-router"
 
@@ -41,19 +41,20 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
     // La langue du deck est celle de l'adresse : le catalogue la suit.
     const { lang, setLang } = useCardsFilter()
 
-    const [leaderCard, setLeaderCard] = useState(() => (existing ? undefined : historyState?.saved?.leaderCard) ?? openedWith)
+    const [leaderCard, setLeaderCard] = useState(openedWith)
 
-    const [initial] = useState(() => {
-        // Un deck existant vient du serveur : l'historique du navigateur peut en garder un état périmé.
-        const saved = existing ?? historyState?.saved
-        return {
-            deckId: saved?.deckId,
-            fields: saved?.fields ?? { name: defaultDeckName(leaderCard.name), description: "" },
-            languageCode: saved?.languageCode ?? lang,
-            leader: saved?.leader ?? mainIllustration(leaderCard),
-            lines: saved?.lines ?? [],
-        }
-    })
+    // L'éditeur n'occupe qu'une entrée d'historique (voir useCardsFilter) : revenir en arrière ne doit pas changer la langue du deck.
+    useEffect(() => {
+        if (location.state === null) navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: {} })
+    }, [location, navigate])
+
+    const [initial] = useState(() => ({
+        deckId: existing?.deckId,
+        fields: existing?.fields ?? { name: defaultDeckName(leaderCard.name), description: "" },
+        languageCode: existing?.languageCode ?? lang,
+        leader: existing?.leader ?? mainIllustration(leaderCard),
+        lines: existing?.lines ?? [],
+    }))
     // Lignes telles qu'ajoutées ; `lines` les donne dans la langue actuelle du deck.
     const [addedLines, setLines] = useState<DeckLine[]>(initial.lines)
     const [addedLeader, setDeckLeader] = useState(initial.leader)
@@ -84,9 +85,8 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
         mutate(sent, {
             onSuccess: ({ id }) => {
                 setSavedDeck(sent)
-                const saved: SavedDeck = { deckId: id, fields, languageCode: lang, leader: savedLeader, leaderCard: leader, lines }
                 // Les filtres ont pu changer pendant l'envoi : on reprend ceux de la barre d'adresse.
-                navigate({ pathname: location.pathname, search: window.location.search }, { replace: true, state: { ...historyState, saved } })
+                navigate({ pathname: location.pathname, search: window.location.search }, { replace: true, state: { ...historyState, savedDeckId: id } })
             },
         })
     }
@@ -215,7 +215,8 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
                                 lines={lines}
                                 requestedLang={lang}
                                 onRemove={(variantCode) => setLines((current) => removeCard(current, variantCode))}
-                                onChangeIllustration={(from, to, count) => setLines((current) => changeIllustration(current, from, to, count))}
+                                // Sur les lignes converties : ce sont les cartes que montre le sélecteur.
+                                onChangeIllustration={(from, to, count) => setLines(changeIllustration(lines, from, to, count))}
                             />
                             : <div className="p-3"><DeckStats cards={toStatsCards(lines)} /></div>}
                     </div>
