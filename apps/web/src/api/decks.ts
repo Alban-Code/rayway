@@ -106,6 +106,15 @@ export async function fetchDeck(deckId: string): Promise<DeckDetailDto> {
     return api<DeckDetailDto>(path);
 }
 
+export async function createDeck(deck: CreateDeckDto): Promise<DeckDetailDto> {
+    return api<DeckDetailDto>('/decks', { method: "POST", body: JSON.stringify(deck) });
+}
+
+export async function updateDeck(deckId: string, deck: CreateDeckDto): Promise<DeckDetailDto> {
+    const path = `/decks/${deckId}`;
+    return api<DeckDetailDto>(path, { method: "PUT", body: JSON.stringify(deck) });
+}
+
 export async function deleteDeck(deckId: string): Promise<void> {
     const path = `/decks/${deckId}`;
     return api<void>(path, { method: "DELETE" });

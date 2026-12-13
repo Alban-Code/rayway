@@ -9,6 +9,8 @@ import { AppLayout } from "@/components/layouts/AppLayout";
 import { Home } from "@/pages/Home";
 import { DecksPage } from "@/pages/DecksPage";
 import { DeckDetailPage } from "./pages/DeckDetailPage";
+import { NewDeckPage } from "@/pages/NewDeckPage";
+import { DeckEditorPage } from "@/pages/DeckEditorPage";
 import { DeckCardSheet } from "@/components/decks/detail/DeckCardSheet";
 
 const router = createBrowserRouter([
@@ -33,6 +35,8 @@ const router = createBrowserRouter([
         children: [
           { path: '/account', element: <AccountPage /> },
           { path: '/decks', element: <DecksPage /> },
+          { path: '/decks/new', element: <NewDeckPage /> },
+          { path: '/decks/new/:leaderCode', element: <DeckEditorPage /> },
           {
             path: "/decks/:id", element: <DeckDetailPage />, children: [
               { path: "/decks/:id/:variantCode", element: <DeckCardSheet /> }
