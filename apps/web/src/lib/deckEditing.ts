@@ -57,6 +57,26 @@ export function removeCard(lines: DeckLine[], variantCode: string): DeckLine[] {
     })
 }
 
+// Passe des exemplaires d'une illustration à une autre de la même carte : la taille du deck ne change pas.
+export function changeIllustration(lines: DeckLine[], fromVariantCode: string, toVariantCode: string, count = 1): DeckLine[] {
+    const source = lines.find((line) => line.variantCode === fromVariantCode)
+    const variant = source?.card.variants.find((v) => v.variantCode === toVariantCode)
+    if (!source || !variant || fromVariantCode === toVariantCode) return lines
+
+    const moved = Math.min(count, source.quantity)
+    const target = lines.find((line) => line.variantCode === toVariantCode)
+    const added = target
+        ? { ...target, quantity: target.quantity + moved }
+        : { card: source.card, variantCode: toVariantCode, languageCode: variant.language, quantity: moved }
+
+    const changed = lines.flatMap((line) => {
+        if (line === target) return [added]
+        if (line !== source) return [line]
+        return line.quantity > moved ? [{ ...line, quantity: line.quantity - moved }] : []
+    })
+    return target ? changed : [...changed, added]
+}
+
 export function sortedLines(lines: DeckLine[]) {
     return [...lines].sort((a, b) => (a.card.cost ?? Infinity) - (b.card.cost ?? Infinity) || a.card.name.localeCompare(b.card.name))
 }
