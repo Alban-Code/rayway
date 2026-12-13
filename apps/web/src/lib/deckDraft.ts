@@ -1,6 +1,7 @@
 import type { CardListItemDto } from "@/api/cards";
 import { ApiError } from "@/api/client";
-import type { CreateDeckDto } from "@/api/decks";
+import type { CreateDeckDto, DeckLeaderInputDto } from "@/api/decks";
+import type { DeckLine } from "@/lib/deckEditing";
 import { z } from "zod";
 
 export const deckFieldsSchema = z.object({
@@ -14,18 +15,29 @@ export function defaultDeckName(leaderName: string) {
     return `Deck ${leaderName}`
 }
 
-// Le deck entier tel que l'API l'attend ; null si le Leader n'a aucune illustration à enregistrer.
-export function buildDeckPayload(leader: CardListItemDto, fields: DeckFields): CreateDeckDto | null {
+// Le Leader tel qu'enregistré ; null s'il n'a aucune illustration.
+export function leaderInput(leader: CardListItemDto): DeckLeaderInputDto | null {
     // La première illustration est la normale ; sa langue vaut « en » quand elle est en repli.
     const variant = leader.variants[0]
-    if (!variant) return null
+    return variant ? { variantCode: variant.variantCode, languageCode: variant.language } : null
+}
 
+// Le deck entier tel que l'API l'attend.
+export function buildDeckPayload(leader: DeckLeaderInputDto, fields: DeckFields, lines: DeckLine[]): CreateDeckDto {
     return {
-        name: fields.name,
-        description: fields.description,
-        leader: { variantCode: variant.variantCode, languageCode: variant.language },
-        cards: [],
+        name: fields.name.trim(),
+        description: fields.description.trim(),
+        leader,
+        cards: lines.map(({ variantCode, languageCode, quantity }) => ({ variantCode, languageCode, quantity })),
     }
+}
+
+export function isSameDeck(a: CreateDeckDto, b: CreateDeckDto) {
+    const comparable = ({ name, description, leader, cards }: CreateDeckDto) => JSON.stringify([
+        name, description, leader.variantCode, leader.languageCode,
+        cards.map((c) => `${c.variantCode} ${c.languageCode} ${c.quantity}`).sort(),
+    ])
+    return comparable(a) === comparable(b)
 }
 
 export function saveErrorMessage(error: unknown) {

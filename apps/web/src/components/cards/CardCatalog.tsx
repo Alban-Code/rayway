@@ -2,6 +2,7 @@ import { ActiveFilterChips } from "@/components/cards/filters/ActiveFilterChips"
 import { CardFilters } from "@/components/cards/filters/CardFilters";
 import { CardGrid } from "@/components/cards/list/CardGrid";
 import { CardsSkeleton } from "@/components/cards/list/CardsSkeleton";
+import type { ThumbState } from "@/components/cards/list/CardThumb";
 import { useCards } from "@/lib/hooks/useCards";
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter";
 import { cn } from "@/lib/utils";
@@ -36,10 +37,11 @@ type CardCatalogProps = {
     imposed?: ImposedFilters
     // Sans action fournie, un clic sur une carte ouvre son détail.
     onCardClick?: (card: CardListItemDto) => void
+    thumbState?: (card: CardListItemDto) => ThumbState
     className?: string
 }
 
-export function CardCatalog({ title, imposed, onCardClick, className }: CardCatalogProps) {
+export function CardCatalog({ title, imposed, onCardClick, thumbState, className }: CardCatalogProps) {
     const filters = useCardsFilter(imposed)
     const { data, isPending, isError } = useCards({ limit: filters.size, colors: filters.searched.colors, category: filters.searched.category, page: filters.page, q: filters.q, lang: filters.lang, attribute: filters.attribute, types: filters.types, costs: filters.costs, counters: filters.counters })
     const totalPages = data ? Math.ceil(data.total / data.limit) : 0
@@ -92,7 +94,7 @@ export function CardCatalog({ title, imposed, onCardClick, className }: CardCata
                     ) : isError ? (
                         <p className="text-destructive text-center p-10">Could not load cards</p>
                     ) : (
-                        <CardGrid cards={data} requestedLang={filters.lang} onCardClick={onCardClick} />
+                        <CardGrid cards={data} requestedLang={filters.lang} onCardClick={onCardClick} thumbState={thumbState} />
                     )}
                 </div>
                 {totalPages > 1 && (

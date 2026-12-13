@@ -1,6 +1,7 @@
 import type { CardListItemDto } from "@/api/cards";
 import { ApiError } from "@/api/client";
-import { buildDeckPayload, deckFieldsSchema, defaultDeckName, saveErrorMessage } from "./deckDraft";
+import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, leaderInput, saveErrorMessage } from "./deckDraft";
+import type { DeckLine } from "./deckEditing";
 
 // Seuls les champs lus pour fabriquer un deck.
 function leader(overrides: Partial<CardListItemDto> = {}): CardListItemDto {
@@ -18,31 +19,60 @@ describe("defaultDeckName", () => {
     });
 });
 
-describe("buildDeckPayload", () => {
-    it("décrit un deck avec son seul Leader, illustration principale et aucune carte", () => {
+describe("leaderInput", () => {
+    it("retient l'illustration principale du Leader, dans la langue où elle est servie", () => {
         const card = leader({
+            language: "fr",
             variants: [
-                { variantCode: "OP01-001", language: "fr" },
+                { variantCode: "OP01-001", language: "en" },
                 { variantCode: "OP01-001_p1", language: "fr" },
             ] as CardListItemDto["variants"],
         });
 
-        expect(buildDeckPayload(card, { name: "Mon deck", description: "Agressif" })).toEqual({
+        expect(leaderInput(card)).toEqual({ variantCode: "OP01-001", languageCode: "en" });
+    });
+
+    it("ne retient rien d'un Leader sans illustration", () => {
+        expect(leaderInput(leader({ variants: [] }))).toBeNull();
+    });
+});
+
+const luffy = { variantCode: "OP01-001", languageCode: "en" };
+
+function line(variantCode: string, quantity: number): DeckLine {
+    return { card: {} as CardListItemDto, variantCode, languageCode: "en", quantity };
+}
+
+describe("buildDeckPayload", () => {
+    it("décrit le deck entier : nom, description, Leader et cartes", () => {
+        const payload = buildDeckPayload(luffy, { name: " Mon deck ", description: "Agressif " }, [line("OP01-016", 4), line("OP01-025", 1)]);
+
+        expect(payload).toEqual({
             name: "Mon deck",
             description: "Agressif",
-            leader: { variantCode: "OP01-001", languageCode: "fr" },
-            cards: [],
+            leader: luffy,
+            cards: [
+                { variantCode: "OP01-016", languageCode: "en", quantity: 4 },
+                { variantCode: "OP01-025", languageCode: "en", quantity: 1 },
+            ],
         });
     });
+});
 
-    it("enregistre en anglais un Leader dont l'illustration est en repli", () => {
-        const card = leader({ language: "fr", variants: [{ variantCode: "OP01-001", language: "en" }] as CardListItemDto["variants"] });
+describe("isSameDeck", () => {
+    const fields = { name: "Deck", description: "" };
+    const saved = buildDeckPayload(luffy, fields, [line("OP01-016", 2), line("OP01-025", 1)]);
 
-        expect(buildDeckPayload(card, { name: "Deck", description: "" })?.leader).toEqual({ variantCode: "OP01-001", languageCode: "en" });
+    it("ignore l'ordre des cartes et les espaces autour de la saisie", () => {
+        const current = buildDeckPayload(luffy, { name: "Deck ", description: " " }, [line("OP01-025", 1), line("OP01-016", 2)]);
+
+        expect(isSameDeck(saved, current)).toBe(true);
     });
 
-    it("ne peut pas enregistrer un Leader sans illustration", () => {
-        expect(buildDeckPayload(leader({ variants: [] }), { name: "Deck", description: "" })).toBeNull();
+    it("voit un exemplaire de plus, un renommage ou une description", () => {
+        expect(isSameDeck(saved, buildDeckPayload(luffy, fields, [line("OP01-016", 3), line("OP01-025", 1)]))).toBe(false);
+        expect(isSameDeck(saved, buildDeckPayload(luffy, { ...fields, name: "Autre" }, [line("OP01-016", 2), line("OP01-025", 1)]))).toBe(false);
+        expect(isSameDeck(saved, buildDeckPayload(luffy, { ...fields, description: "Contrôle" }, [line("OP01-016", 2), line("OP01-025", 1)]))).toBe(false);
     });
 });
 
