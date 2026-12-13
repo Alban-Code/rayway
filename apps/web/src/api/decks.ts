@@ -25,6 +25,7 @@ export type CreateDeckDto = {
 
 // Type retour du backend
 export type DeckLeaderDto = {
+    code: string;
     variantCode: string;
     name: string;
     languageCode: string;
@@ -41,6 +42,7 @@ export type DeckLeaderDetailDto = DeckLeaderDto & {
 }
 
 export type DeckCardDto = {
+    code: string;
     name: string;
     languageCode: string;
     variant: CardVariantDto;

@@ -1,9 +1,10 @@
 import type { DeckDetailDto } from "@/api/decks"
 import { DeleteDeckButton } from "@/components/decks/DeleteDeckButton"
+import { Button } from "@/components/ui/button"
 import { COLOR_VARS } from "@/lib/cardColors"
 import { idColorStyle } from "@/lib/idStyle"
 import type { CSSProperties } from "react"
-import { useNavigate } from "react-router"
+import { Link, useNavigate } from "react-router"
 
 type DeckHeaderProps = {
     deck: DeckDetailDto
@@ -40,10 +41,13 @@ export function DeckHeader({ deck }: DeckHeaderProps) {
                         ))}
                     </div>
                     <span className="deck-header__count">{cardCount}/50</span>
+                    <Button asChild variant="outline" size="sm" className="ml-auto">
+                        {/* Le catalogue de l'éditeur s'ouvre dans la langue du Leader. */}
+                        <Link to={{ pathname: `/decks/${deck.id}/edit`, search: leader.languageCode === "en" ? "" : `?lang=${leader.languageCode}` }}>Modifier</Link>
+                    </Button>
                     <DeleteDeckButton
                         deckId={deck.id}
                         deckName={deck.name}
-                        className="ml-auto"
                         onDeleted={() => navigate('/decks', { replace: true })}
                     />
                 </div>

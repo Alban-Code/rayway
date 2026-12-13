@@ -1,0 +1,47 @@
+import { DeckEditor } from "@/components/decks/editor/DeckEditor";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { SavedDeck } from "@/lib/editorHistory";
+import { useCardsFilter } from "@/lib/hooks/useCardsFilter";
+import { useLeaderCard } from "@/lib/hooks/useLeaderCard";
+import { useSavedDeck } from "@/lib/hooks/useSavedDeck";
+import { Link, useParams } from "react-router";
+
+const loading = <Skeleton className="m-6 h-96" aria-busy="true" />
+
+function loadError(message: string) {
+    return <p role="alert" className="p-6 text-destructive">{message}</p>
+}
+
+function SavedDeckEditor({ saved, leaderCode }: { saved: SavedDeck, leaderCode: string }) {
+    const { lang } = useCardsFilter()
+    const { leader, isPending } = useLeaderCard(leaderCode, lang)
+
+    if (!leader) return isPending ? loading : loadError("Impossible de charger ce Leader.")
+
+    return <DeckEditor key={leader.code} leader={leader} existing={saved} />
+}
+
+function EditedDeck({ deckId }: { deckId: string }) {
+    const { loaded, isError } = useSavedDeck(deckId)
+
+    if (!loaded) return isError ? loadError("Impossible de charger ce deck.") : loading
+
+    return <SavedDeckEditor {...loaded} />
+}
+
+export function DeckEditPage() {
+    const { id } = useParams<{ id: string }>()
+
+    return (
+        <div className="flex flex-col h-full">
+            <header className="shrink-0 flex items-center justify-between px-7 pt-5 pb-3 border-b border-border">
+                <h1 className="text-3xl">Modifier le deck</h1>
+                <Button asChild variant="link"><Link to={`/decks/${id}`}>Retour au deck</Link></Button>
+            </header>
+            <div className="flex-1 min-h-0">
+                <EditedDeck key={id} deckId={id!} />
+            </div>
+        </div>
+    )
+}
