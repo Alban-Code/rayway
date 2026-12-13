@@ -20,17 +20,27 @@ import { Link, useLocation, useNavigate } from "react-router"
 const DECK_CATEGORIES: readonly Category[] = ["Character", "Event", "Stage"]
 const PANELS = [["cards", "Cartes"], ["stats", "Statistiques"]] as const
 
-export function DeckEditor({ leader }: { leader: CardListItemDto }) {
+type DeckEditorProps = {
+    leader: CardListItemDto
+    // Le deck enregistré qu'on modifie ; absent pour un nouveau deck.
+    existing?: SavedDeck
+}
+
+export function DeckEditor({ leader, existing }: DeckEditorProps) {
     const location = useLocation()
     const navigate = useNavigate()
     const historyState = location.state as EditorHistoryState | null
 
-    const [initial] = useState(() => ({
-        deckId: historyState?.saved?.deckId,
-        fields: historyState?.saved?.fields ?? { name: defaultDeckName(leader.name), description: "" },
-        leader: historyState?.saved?.leader ?? mainIllustration(leader),
-        lines: historyState?.saved?.lines ?? [],
-    }))
+    const [initial] = useState(() => {
+        // Un deck existant vient du serveur : l'historique du navigateur peut en garder un état périmé.
+        const saved = existing ?? historyState?.saved
+        return {
+            deckId: saved?.deckId,
+            fields: saved?.fields ?? { name: defaultDeckName(leader.name), description: "" },
+            leader: saved?.leader ?? mainIllustration(leader),
+            lines: saved?.lines ?? [],
+        }
+    })
     const [lines, setLines] = useState<DeckLine[]>(initial.lines)
     const [panel, setPanel] = useState<(typeof PANELS)[number][0]>("cards")
     // Référence pour savoir s'il reste des changements à enregistrer.
@@ -57,6 +67,8 @@ export function DeckEditor({ leader }: { leader: CardListItemDto }) {
         })
     }
 
+    const leaderImage = (leader.variants.find((v) => v.variantCode === initial.leader?.variantCode) ?? leader.variants[0])?.imageUrl
+
     function thumbState(card: CardListItemDto): ThumbState {
         const copies = copiesOf(lines, card.code)
         return {
@@ -81,7 +93,7 @@ export function DeckEditor({ leader }: { leader: CardListItemDto }) {
                 <form className="flex flex-col h-full" onSubmit={handleSubmit(save)} noValidate>
                     <div className="flex flex-col gap-3 p-4 border-b border-border">
                         <div className="flex items-center gap-3">
-                            {leader.variants[0]?.imageUrl && <img src={leader.variants[0].imageUrl} alt="" className="w-16" />}
+                            {leaderImage && <img src={leaderImage} alt="" className="w-16" />}
                             <p className="font-medium">Leader : {leader.name}</p>
                         </div>
                         <div className="flex flex-col gap-1">

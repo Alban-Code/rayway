@@ -11,6 +11,7 @@ import { DecksPage } from "@/pages/DecksPage";
 import { DeckDetailPage } from "./pages/DeckDetailPage";
 import { NewDeckPage } from "@/pages/NewDeckPage";
 import { DeckEditorPage } from "@/pages/DeckEditorPage";
+import { DeckEditPage } from "@/pages/DeckEditPage";
 import { DeckCardSheet } from "@/components/decks/detail/DeckCardSheet";
 
 const router = createBrowserRouter([
@@ -37,6 +38,7 @@ const router = createBrowserRouter([
           { path: '/decks', element: <DecksPage /> },
           { path: '/decks/new', element: <NewDeckPage /> },
           { path: '/decks/new/:leaderCode', element: <DeckEditorPage /> },
+          { path: '/decks/:id/edit', element: <DeckEditPage /> },
           {
             path: "/decks/:id", element: <DeckDetailPage />, children: [
               { path: "/decks/:id/:variantCode", element: <DeckCardSheet /> }

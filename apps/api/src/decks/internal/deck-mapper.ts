@@ -22,6 +22,7 @@ function mapDeckBase(deck: DeckBaseInput) {
         isPublic: deck.isPublic,
         cardCount: deck.cards.reduce((acc, c) => acc + c.quantity, 0),
         leader: {
+            code: deck.leaderVariant.card.code,
             name: deck.leaderVariant.card.translations.find(t => t.languageCode === deck.leaderLanguageCode)?.name ?? "",
             imageUrl: buildImageUrl(deck.leaderVariant.images.find(i => i.languageCode === deck.leaderLanguageCode)?.storageKey),
             colors: deck.leaderVariant.card.colors,
@@ -39,6 +40,7 @@ export function mapDeck(deck: DeckWithRelations): DeckListItemDto {
 
 function mapDeckCard(line: DeckDetailWithRelations["cards"][number]): DeckCardDto {
     return {
+        code: line.variant.card.code,
         languageCode: line.languageCode,
         quantity: line.quantity,
         name: line.variant.card.translations
