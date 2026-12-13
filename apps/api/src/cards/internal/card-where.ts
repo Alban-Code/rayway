@@ -68,7 +68,7 @@ export function buildCardWhere(query: CardQueryDto): Prisma.CardWhereInput {
     }
 
     return {
-        ...(category && { category }),
+        ...(category?.length && { category: { in: category } }),
         ...(attribute && { attributes: { has: attribute } }),
         ...(colors?.length && { colors: { hasSome: colors } }),
         ...(tags?.length && { tags: { some: { tag: { code: { in: tags } } } } }),

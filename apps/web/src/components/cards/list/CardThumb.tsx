@@ -12,9 +12,11 @@ import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
 type CardThumbProps = {
     card: CardListItemDto
     requestedLang: string
+    // Remplace l'ouverture du détail.
+    onClick?: (card: CardListItemDto) => void
 }
 
-export function CardThumb({ card, requestedLang }: CardThumbProps) {
+export function CardThumb({ card, requestedLang, onClick }: CardThumbProps) {
 
     const imageUrl = card.variants[0]?.imageUrl
     const style = {
@@ -24,14 +26,26 @@ export function CardThumb({ card, requestedLang }: CardThumbProps) {
 
     const location = useLocation()
 
+    const face = (
+        <>
+            <div className={imageUrl ? "art has-image" : "art"} />
+            <LangFallbackBadge requested={requestedLang} served={shownLanguages(card)} className="absolute top-1 left-1" />
+        </>
+    )
+
 
     return (
         <HoverCard openDelay={300} closeDelay={100}>
             <HoverCardTrigger asChild>
-                <Link to={{ pathname: `/cards/${card.code}`, search: location.search }} className="card-tile" style={style}>
-                    <div className={imageUrl ? "art has-image" : "art"} />
-                    <LangFallbackBadge requested={requestedLang} served={shownLanguages(card)} className="absolute top-1 left-1" />
-                </Link>
+                {onClick ? (
+                    <button type="button" aria-label={card.name} onClick={() => onClick(card)} className="card-tile w-full" style={style}>
+                        {face}
+                    </button>
+                ) : (
+                    <Link to={{ pathname: `/cards/${card.code}`, search: location.search }} className="card-tile" style={style}>
+                        {face}
+                    </Link>
+                )}
             </HoverCardTrigger>
             <HoverCardContent side="right"
                 align="start"

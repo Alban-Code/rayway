@@ -1,12 +1,16 @@
 import { COLORS, CATEGORIES, ATTRIBUTES, COSTS, COUNTERS } from "@/api/cards"
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
+import type { ImposedFilters } from "@/lib/catalogFilters"
 import { CardSearch } from "@/components/cards/filters/CardSearch"
 import { FilterSection } from "./FilterSection"
 import { ToggleFilterGroups } from "./ToggleGroupFilter"
 import { TypeFilter } from "./TypeFilter"
 
-export function CardFilters() {
-    const { colors, category, attribute, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, setCost, setCounter } = useCardsFilter()
+export function CardFilters({ imposed }: { imposed?: ImposedFilters }) {
+    const { colors, category, attribute, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, setCost, setCounter } = useCardsFilter(imposed)
+    // Un filtre imposé à une seule valeur ne laisse rien à choisir.
+    const colorOptions = imposed?.colors ?? COLORS
+    const categoryOptions = imposed?.categories ?? CATEGORIES
 
     return (
         <aside className="border-r-2 border-foreground bg-card overflow-y-auto p-4 space-y-6">
@@ -18,13 +22,17 @@ export function CardFilters() {
                 <CardSearch />
             </FilterSection>
 
-            <FilterSection title="Colors">
-                <ToggleFilterGroups options={COLORS} isActive={(c) => colors.includes(c)} onToggle={(c) => handleColorClick(c)} />
-            </FilterSection>
+            {colorOptions.length > 1 && (
+                <FilterSection title="Colors">
+                    <ToggleFilterGroups options={colorOptions} isActive={(c) => colors.includes(c)} onToggle={(c) => handleColorClick(c)} />
+                </FilterSection>
+            )}
 
-            <FilterSection title="Categories">
-                <ToggleFilterGroups options={CATEGORIES} isActive={(cat) => cat === category} onToggle={(c, on) => setCategoryFilter(on ? c : undefined)} />
-            </FilterSection>
+            {categoryOptions.length > 1 && (
+                <FilterSection title="Categories">
+                    <ToggleFilterGroups options={categoryOptions} isActive={(cat) => cat === category} onToggle={(c, on) => setCategoryFilter(on ? c : undefined)} />
+                </FilterSection>
+            )}
 
             <FilterSection title="Attributes">
                 <TypeFilter />

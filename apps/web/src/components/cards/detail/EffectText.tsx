@@ -29,7 +29,7 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
 
     const query: CardListParams = {
         ...params,
-        category: on("category") ? filters.category : undefined,
+        category: on("category") && filters.category ? [filters.category] : undefined,
         costs: on("costs") ? filters.costs : undefined,
         excludeNames: on("exclude") ? filters.excludeNames : undefined,
     }
@@ -44,7 +44,7 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
     query.types?.forEach((t) => qs.append("types", t))
     // La recherche porte sur les noms affichés : on reprend celui d'une carte trouvée dans la langue demandée.
     if (query.names) qs.set("q", data?.items.find((c) => c.language === lang)?.name ?? query.names[0])
-    if (query.category) qs.set("category", query.category)
+    query.category?.forEach((c) => qs.append("category", c))
     query.costs?.forEach((c) => qs.append("costs", String(c)))
     const seeAll = `/cards?${qs}`
 
