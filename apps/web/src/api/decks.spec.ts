@@ -29,7 +29,7 @@ describe("deleteDeck", () => {
 })
 
 
-const deck: CreateDeckDto = { name: "Deck Zoro", leader: { variantCode: "OP01-001", languageCode: "en" }, cards: [] }
+const deck: CreateDeckDto = { name: "Deck Zoro", languageCode: "en", leader: { variantCode: "OP01-001", languageCode: "en" }, cards: [] }
 
 describe("enregistrement d'un deck", () => {
     it("envoie le deck entier à la création", async () => {

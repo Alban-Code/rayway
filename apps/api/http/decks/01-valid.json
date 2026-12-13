@@ -2,6 +2,7 @@
   "name": "Green/Purple Luffy — happy path",
   "description": "Deck valide : leader Green+Purple, 28 cartes toutes en couleur, <=4 chacune, <=50 total.",
   "isPublic": false,
+  "languageCode": "en",
   "leader": { "variantCode": "EB02-010_p2", "languageCode": "en" },
   "cards": [
     { "variantCode": "EB01-012_p3", "languageCode": "en", "quantity": 4 },

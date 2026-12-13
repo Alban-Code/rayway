@@ -1,5 +1,5 @@
 import type { CardListItemDto } from "@/api/cards";
-import { addCard, canAddCard, copiesOf, deckSize, isDeckComplete, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
+import { addCard, canAddCard, changeIllustration, convertIllustration, convertLines, copiesOf, deckSize, isDeckComplete, leaderChange, lineImageUrl, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
 import { categoryCounts, costHistogram, counterHistogram } from "./deckGrouping";
 
 // Seuls les champs lus pour construire un deck.
@@ -82,6 +82,41 @@ describe("limite de 50 cartes", () => {
     });
 });
 
+describe("changeIllustration", () => {
+    const nami = card("OP01-016", { variants: [{ variantCode: "OP01-016", language: "fr" }, { variantCode: "OP01-016_p1", language: "en" }] as CardListItemDto["variants"] });
+
+    it("passe un exemplaire sur une autre illustration, dans la langue où elle est servie", () => {
+        const mixed = changeIllustration(add([], nami, 3), "OP01-016", "OP01-016_p1");
+
+        expect(mixed).toEqual([
+            { card: nami, variantCode: "OP01-016", languageCode: "fr", quantity: 2 },
+            { card: nami, variantCode: "OP01-016_p1", languageCode: "en", quantity: 1 },
+        ]);
+    });
+
+    it("déplace tous les exemplaires demandés et les réunit avec ceux de l'illustration choisie", () => {
+        const mixed = changeIllustration(add([], nami, 3), "OP01-016", "OP01-016_p1");
+
+        const all = changeIllustration(mixed, "OP01-016", "OP01-016_p1", 2);
+
+        expect(all).toEqual([{ card: nami, variantCode: "OP01-016_p1", languageCode: "en", quantity: 3 }]);
+    });
+
+    it("garde la limite de 4 toutes illustrations confondues", () => {
+        const mixed = changeIllustration(add([], nami, 4), "OP01-016", "OP01-016_p1", 2);
+
+        expect(copiesOf(mixed, "OP01-016")).toBe(4);
+        expect(canAddCard(mixed, nami)).toBe(false);
+    });
+
+    it("ne change rien vers une illustration que la carte n'a pas", () => {
+        const lines = add([], nami, 2);
+
+        expect(changeIllustration(lines, "OP01-016", "OP01-025")).toEqual(lines);
+        expect(changeIllustration(lines, "OP01-016", "OP01-016")).toEqual(lines);
+    });
+});
+
 describe("removeCard", () => {
     it("retire un exemplaire, puis la ligne avec le dernier", () => {
         const two = add(add([], card("OP01-016"), 2), card("OP01-025"), 1);
@@ -120,5 +155,82 @@ describe("toStatsCards", () => {
         expect(counterHistogram(toStatsCards(lines)).map((bucket) => bucket.count)).toEqual([2, 0, 1]);
 
         expect(categoryCounts(toStatsCards(removeCard(lines, "OP01-029")))).toEqual({ Character: 2, Event: 0, Stage: 0 });
+    });
+});
+
+describe("leaderChange", () => {
+    const luffy = card("ST01-001", { variants: [{ variantCode: "ST01-001", language: "fr" }] as CardListItemDto["variants"] });
+
+    it("repart d'un deck vide, mené par le nouveau Leader", () => {
+        const change = leaderChange("OP01-001", add([], card("OP01-016"), 2), luffy);
+
+        expect(change).toMatchObject({ leader: { variantCode: "ST01-001", languageCode: "fr" }, lines: [] });
+    });
+
+    it("demande une confirmation seulement si le deck contient des cartes", () => {
+        expect(leaderChange("OP01-001", add([], card("OP01-016"), 1), luffy)?.needsConfirmation).toBe(true);
+        expect(leaderChange("OP01-001", [], luffy)?.needsConfirmation).toBe(false);
+    });
+
+    it("ne change rien quand on choisit le Leader déjà en place", () => {
+        expect(leaderChange("ST01-001", add([], card("OP01-016"), 1), luffy)).toBeNull();
+    });
+
+    it("refuse un Leader sans illustration", () => {
+        expect(leaderChange("OP01-001", [], card("ST01-001", { variants: [] }))).toBeNull();
+    });
+});
+
+describe("lineImageUrl", () => {
+    it("montre l'image de l'illustration de la ligne, pas celle de l'illustration normale", () => {
+        const luffy = card("OP01-001", { variants: [{ variantCode: "OP01-001", language: "en", imageUrl: "normale.png" }, { variantCode: "OP01-001_p1", language: "en", imageUrl: "parallele.png" }] as CardListItemDto["variants"] });
+
+        expect(lineImageUrl({ card: luffy, variantCode: "OP01-001_p1", languageCode: "en", quantity: 1 })).toBe("parallele.png");
+    });
+});
+
+// La carte telle que l'API la sert dans la nouvelle langue : chaque illustration dit la langue de son image.
+function served(code: string, variants: [string, string][]) {
+    return card(code, { variants: variants.map(([variantCode, language]) => ({ variantCode, language })) as CardListItemDto["variants"] });
+}
+
+describe("changement de langue", () => {
+    const nami = served("OP01-016", [["OP01-016", "en"], ["OP01-016_p1", "en"]]);
+    const zoro = served("OP01-025", [["OP01-025", "en"]]);
+    const lines = add(add([], nami, 3), zoro, 1);
+    const inFrench = new Map([
+        ["OP01-016", served("OP01-016", [["OP01-016", "fr"], ["OP01-016_p1", "en"]])],
+        ["OP01-025", served("OP01-025", [["OP01-025", "en"]])],
+    ]);
+
+    it("passe dans la nouvelle langue les cartes qui y existent, les autres restent en anglais", () => {
+        const converted = convertLines(lines, inFrench);
+
+        expect(converted.map((line) => [line.variantCode, line.languageCode, line.quantity])).toEqual([["OP01-016", "fr", 3], ["OP01-025", "en", 1]]);
+        expect(converted[0].card).toBe(inFrench.get("OP01-016"));
+    });
+
+    it("convertit illustration par illustration", () => {
+        const parallel = served("OP01-016", [["OP01-016_p1", "en"]]);
+
+        const converted = convertLines(add(lines, parallel, 1), inFrench);
+
+        expect(converted.map((line) => [line.variantCode, line.languageCode])).toEqual([["OP01-016", "fr"], ["OP01-025", "en"], ["OP01-016_p1", "en"]]);
+    });
+
+    it("revient à l'anglais quand on repasse le deck en anglais", () => {
+        const inEnglish = new Map([["OP01-016", nami], ["OP01-025", zoro]]);
+
+        expect(convertLines(convertLines(lines, inFrench), inEnglish)).toEqual(lines);
+    });
+
+    it("convertit aussi le Leader", () => {
+        const luffy = served("OP01-001", [["OP01-001", "fr"]]);
+
+        expect(convertIllustration({ variantCode: "OP01-001", languageCode: "en" }, luffy)).toEqual({ variantCode: "OP01-001", languageCode: "fr" });
+    });
+
+    it("laisse telle quelle une carte pas encore reçue dans la nouvelle langue", () => {
+        expect(convertLines(lines, new Map())).toEqual(lines);
     });
 });

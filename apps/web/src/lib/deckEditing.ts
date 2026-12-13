@@ -41,6 +41,29 @@ export function addCard(lines: DeckLine[], card: CardListItemDto): DeckLine[] {
     return lines.map((line) => line.variantCode === variant.variantCode ? { ...line, quantity: line.quantity + 1 } : line)
 }
 
+// Ce que donne le choix de `card` comme Leader, ou null s'il n'y a rien à changer.
+// Le deck repart de zéro : les couleurs autorisées ne sont plus les mêmes.
+export function leaderChange(currentCode: string, lines: DeckLine[], card: CardListItemDto) {
+    const leader = mainIllustration(card)
+    if (!leader || card.code === currentCode) return null
+    const emptied: DeckLine[] = []
+    return { leader, lines: emptied, needsConfirmation: lines.length > 0 }
+}
+
+// `card` est la carte telle qu'elle est servie dans la nouvelle langue : l'illustration prend celle de son image, l'anglais en repli.
+export function convertIllustration<T extends { variantCode: string, languageCode: string }>(illustration: T, card: CardListItemDto | undefined): T {
+    const variant = card?.variants.find((v) => v.variantCode === illustration.variantCode)
+    return variant ? { ...illustration, languageCode: variant.language } : illustration
+}
+
+// Les cartes du deck dans la nouvelle langue ; `cards` les donne par code.
+export function convertLines(lines: DeckLine[], cards: ReadonlyMap<string, CardListItemDto>): DeckLine[] {
+    return lines.map((line) => {
+        const card = cards.get(line.card.code)
+        return card ? { ...convertIllustration(line, card), card } : line
+    })
+}
+
 export function removeCard(lines: DeckLine[], variantCode: string): DeckLine[] {
     return lines.flatMap((line) => {
         if (line.variantCode !== variantCode) return [line]
@@ -48,8 +71,33 @@ export function removeCard(lines: DeckLine[], variantCode: string): DeckLine[] {
     })
 }
 
+// Passe des exemplaires d'une illustration à une autre de la même carte : la taille du deck ne change pas.
+export function changeIllustration(lines: DeckLine[], fromVariantCode: string, toVariantCode: string, count = 1): DeckLine[] {
+    const source = lines.find((line) => line.variantCode === fromVariantCode)
+    const variant = source?.card.variants.find((v) => v.variantCode === toVariantCode)
+    if (!source || !variant || fromVariantCode === toVariantCode) return lines
+
+    const moved = Math.min(count, source.quantity)
+    const target = lines.find((line) => line.variantCode === toVariantCode)
+    const added = target
+        ? { ...target, quantity: target.quantity + moved }
+        : { card: source.card, variantCode: toVariantCode, languageCode: variant.language, quantity: moved }
+
+    const changed = lines.flatMap((line) => {
+        if (line === target) return [added]
+        if (line !== source) return [line]
+        return line.quantity > moved ? [{ ...line, quantity: line.quantity - moved }] : []
+    })
+    return target ? changed : [...changed, added]
+}
+
 export function sortedLines(lines: DeckLine[]) {
     return [...lines].sort((a, b) => (a.card.cost ?? Infinity) - (b.card.cost ?? Infinity) || a.card.name.localeCompare(b.card.name))
+}
+
+// L'image de l'illustration choisie sur la ligne, quand elle en a une.
+export function lineImageUrl({ card, variantCode }: DeckLine) {
+    return card.variants.find((variant) => variant.variantCode === variantCode)?.imageUrl ?? null
 }
 
 export function isDeckComplete(lines: DeckLine[]) {

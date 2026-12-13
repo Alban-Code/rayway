@@ -6,6 +6,7 @@ import type { DeckLine } from "@/lib/deckEditing";
 export type SavedDeck = {
     deckId: string
     fields: DeckFields
+    languageCode: string
     leader: DeckLeaderInputDto
     lines: DeckLine[]
 }
@@ -14,8 +15,8 @@ export type SavedDeck = {
 export type EditorHistoryState = {
     // Filtres de la grille des Leaders, pour les retrouver au retour.
     pickerSearch?: string
-    // Revenir sur l'éditeur reprend ce deck au lieu d'en créer un second.
-    saved?: SavedDeck
+    // Revenir sur l'éditeur d'un nouveau deck déjà enregistré le rouvre depuis le serveur, au lieu d'en créer un second.
+    savedDeckId?: string
 }
 
 export function languageOnly(search: string) {

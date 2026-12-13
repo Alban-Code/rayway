@@ -208,7 +208,8 @@
 /* Quantity: always written, on an ink tab at the face's corner. */
 .deck-card-tile__qty {
     position: absolute;
-    z-index: 3;
+    /* above the face (5), which would otherwise hide it */
+    z-index: 6;
     right: var(--space-xs);
     bottom: var(--space-xs);
     min-width: 2rem;
@@ -234,6 +235,34 @@
 @media (prefers-reduced-motion: reduce) {
     .deck-card-tile__face,
     .deck-card-tile__layer { transition: none; }
+}
+
+/* The editor's panel: smaller piles, each with a row of controls under it.
+   The margin keeps the offset copies clear of the controls and of the next pile. */
+.deck-pile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: var(--space-md) var(--space-xs);
+    padding: var(--space-md);
+}
+
+.deck-pile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.deck-pile .deck-card-tile {
+    width: calc(100% - 18px);
+    margin-bottom: 18px;
+    cursor: default;
+}
+
+.deck-pile__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
 }
 
 /* ── Stats rail ───────────────────────────────────────────── */

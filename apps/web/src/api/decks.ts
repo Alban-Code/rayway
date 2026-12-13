@@ -18,6 +18,8 @@ export type CreateDeckDto = {
     name: string;
     description?: string;
     isPublic?: boolean;
+    // Langue choisie pour le deck ; une carte en repli garde « en » sur sa ligne.
+    languageCode: string;
     leader: DeckLeaderInputDto;
     cards: DeckCardInputDto[];
 }
@@ -25,6 +27,7 @@ export type CreateDeckDto = {
 
 // Type retour du backend
 export type DeckLeaderDto = {
+    code: string;
     variantCode: string;
     name: string;
     languageCode: string;
@@ -41,6 +44,7 @@ export type DeckLeaderDetailDto = DeckLeaderDto & {
 }
 
 export type DeckCardDto = {
+    code: string;
     name: string;
     languageCode: string;
     variant: CardVariantDto;
@@ -61,6 +65,7 @@ export type DeckListItemDto = {
     id: string;
     name: string;
     description: string | null;
+    languageCode: string;
     leader: DeckLeaderDto;
     isPublic: boolean;
     cardCount: number;

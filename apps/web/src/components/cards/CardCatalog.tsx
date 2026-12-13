@@ -35,13 +35,16 @@ function getPageRange(current: number, total: number): (number | 'ellipsis')[] {
 type CardCatalogProps = {
     title: string
     imposed?: ImposedFilters
+    // La page choisit la langue ailleurs.
+    hideLanguage?: boolean
     // Sans action fournie, un clic sur une carte ouvre son détail.
     onCardClick?: (card: CardListItemDto) => void
     thumbState?: (card: CardListItemDto) => ThumbState
     className?: string
+    gridClassName?: string
 }
 
-export function CardCatalog({ title, imposed, onCardClick, thumbState, className }: CardCatalogProps) {
+export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbState, className, gridClassName }: CardCatalogProps) {
     const filters = useCardsFilter(imposed)
     const { data, isPending, isError } = useCards({ limit: filters.size, colors: filters.searched.colors, category: filters.searched.category, page: filters.page, q: filters.q, lang: filters.lang, attribute: filters.attribute, types: filters.types, costs: filters.costs, counters: filters.counters })
     const totalPages = data ? Math.ceil(data.total / data.limit) : 0
@@ -65,17 +68,19 @@ export function CardCatalog({ title, imposed, onCardClick, thumbState, className
                         {title}
                         {data && (<span className="font-body text-sm text-muted-foreground ml-3 font-medium tracking-normal"><span className="code">{data.total}</span> results</span>)}
                     </h1>
-                    <Select value={filters.lang} onValueChange={(v) => { if (isLang(v)) filters.setLang(v) }}>
-                        <SelectTrigger>
-                            <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectGroup>
-                                <SelectLabel>Languages</SelectLabel>
-                                {LANGUAGES.map(({ code, label }) => (<SelectItem key={code} value={code}>{label}</SelectItem>))}
-                            </SelectGroup>
-                        </SelectContent>
-                    </Select>
+                    {!hideLanguage && (
+                        <Select value={filters.lang} onValueChange={(v) => { if (isLang(v)) filters.setLang(v) }}>
+                            <SelectTrigger>
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectGroup>
+                                    <SelectLabel>Languages</SelectLabel>
+                                    {LANGUAGES.map(({ code, label }) => (<SelectItem key={code} value={code}>{label}</SelectItem>))}
+                                </SelectGroup>
+                            </SelectContent>
+                        </Select>
+                    )}
                     <Select value={String(filters.size)} onValueChange={(v) => filters.setPageSize(Number(v) as PageSize)}>
                         <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent>
@@ -90,11 +95,11 @@ export function CardCatalog({ title, imposed, onCardClick, thumbState, className
 
                 <div ref={scrollRef} className="flex-1 overflow-auto p-6">
                     {isPending ? (
-                        <CardsSkeleton />
+                        <CardsSkeleton className={gridClassName} />
                     ) : isError ? (
                         <p className="text-destructive text-center p-10">Could not load cards</p>
                     ) : (
-                        <CardGrid cards={data} requestedLang={filters.lang} onCardClick={onCardClick} thumbState={thumbState} />
+                        <CardGrid cards={data} requestedLang={filters.lang} onCardClick={onCardClick} thumbState={thumbState} className={gridClassName} />
                     )}
                 </div>
                 {totalPages > 1 && (

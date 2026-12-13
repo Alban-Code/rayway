@@ -2,8 +2,8 @@ import { DeckEditor } from "@/components/decks/editor/DeckEditor";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { leaderPickerSearch, type EditorHistoryState } from "@/lib/editorHistory";
-import { useCardDetail } from "@/lib/hooks/useCardDetail";
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter";
+import { useLeaderCard } from "@/lib/hooks/useLeaderCard";
 import { useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router";
 
@@ -11,11 +11,10 @@ export function DeckEditorPage() {
     const { leaderCode } = useParams<{ leaderCode: string }>()
     const { search, state } = useLocation()
     const { lang } = useCardsFilter()
-    const { data, isPending } = useCardDetail(leaderCode!, lang)
-    // Un changement de langue qui échoue ne renvoie aucune donnée : l'éditeur garde le dernier Leader reçu.
-    const [lastLeader, setLastLeader] = useState(data)
-    if (data && data !== lastLeader) setLastLeader(data)
-    const leader = data ?? (lastLeader?.code === leaderCode ? lastLeader : undefined)
+    const { leader, isPending } = useLeaderCard(leaderCode!, lang)
+
+    // Lu à l'arrivée seulement : enregistrer ne doit pas quitter l'éditeur.
+    const [savedDeckId] = useState(() => (state as EditorHistoryState | null)?.savedDeckId)
 
     const pickerSearch = (state as EditorHistoryState | null)?.pickerSearch
     const leaderPickerLocation = { pathname: "/decks/new", search: leaderPickerSearch(pickerSearch, search) }
@@ -28,6 +27,8 @@ export function DeckEditorPage() {
 
         return <DeckEditor key={leader.code} leader={leader} />
     }
+
+    if (savedDeckId) return <Navigate to={`/decks/${savedDeckId}/edit`} replace />
 
     return (
         <div className="flex flex-col h-full">

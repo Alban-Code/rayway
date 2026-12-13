@@ -3,6 +3,9 @@ import { CardTypeDto, CardVariantDto } from "../../cards/dto/card-response.dto.j
 import { Attribute, Category, Color, Rarity } from "../../generated/prisma/enums.js";
 
 export class DeckLeaderDto {
+    @ApiProperty({ type: String, description: "Card code of the deck's leader", example: "OP01-001" })
+    code!: string;
+
     @ApiProperty({ type: String, description: "Variant code of the deck's leader", example: "OP01-001" })
     variantCode!: string;
 
@@ -37,6 +40,9 @@ export class DeckLeaderDetailDto extends DeckLeaderDto {
 }
 
 export class DeckCardDto {
+    @ApiProperty({ type: String, description: "Card code, shared by all its illustrations", example: "OP01-016" })
+    code!: string;
+
     @ApiProperty({ type: String, example: "Nami" })
     name!: string;
 
@@ -89,6 +95,9 @@ export class DeckListItemDto {
 
     @ApiProperty({ type: String, nullable: true })
     description!: string | null;
+
+    @ApiProperty({ type: String, description: "Language chosen for the deck; a card missing from it is stored in English", example: "fr" })
+    languageCode!: string;
 
     @ApiProperty({ type: DeckLeaderDto })
     leader!: DeckLeaderDto;
