@@ -1,3 +1,8 @@
+import { withRequestedLanguage } from "@/i18n/language"
+import { useTranslation } from "react-i18next"
+import { Loading } from "@/components/layouts/Loading"
+import { Skeleton } from "@/components/ui/skeleton"
+import type { TFunction } from "i18next"
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Link, useLocation } from "react-router"
@@ -10,19 +15,20 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/h
 
 const MAX_THUMBS = 12
 
-const CATEGORY_FR = { Leader: "Leader", Character: "Personnage", Event: "Événement", Stage: "Lieu" }
-
-function costLabel(costs: number[]) {
+function costLabel(costs: number[], t: TFunction) {
     const [lo, hi] = [costs[0], costs[costs.length - 1]]
-    return lo === hi ? `Coût ${lo}` : lo === 0 ? `Coût ≤ ${hi}` : hi === 10 ? `Coût ≥ ${lo}` : `Coût ${lo}–${hi}`
+    if (lo === hi) return t("mention.cost", { value: lo })
+    if (lo === 0) return t("mention.costAtMost", { value: hi })
+    return hi === 10 ? t("mention.costAtLeast", { value: lo }) : t("mention.costRange", { min: lo, max: hi })
 }
 
 // Les filtres déduits de la phrase sont des puces : un clic en désactive une si la déduction est fausse.
 function MentionCards({ params, filters, lang }: { params: CardListParams; filters: MentionFilters; lang: string }) {
+    const { t } = useTranslation()
     const [off, setOff] = useState<string[]>([])
     const chips = [
-        filters.category && { key: "category", label: lang === "fr" ? CATEGORY_FR[filters.category] : filters.category },
-        filters.costs && { key: "costs", label: costLabel(filters.costs) },
+        filters.category && { key: "category", label: t(`game.categories.${filters.category}`) },
+        filters.costs && { key: "costs", label: costLabel(filters.costs, t) },
         filters.excludeNames && { key: "exclude", label: `≠ ${filters.excludeNames[0]}` },
     ].filter(Boolean) as { key: string; label: string }[]
     const on = (k: string) => !off.includes(k)
@@ -33,12 +39,11 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
         costs: on("costs") ? filters.costs : undefined,
         excludeNames: on("exclude") ? filters.excludeNames : undefined,
     }
-    const { data } = useCards({ ...query, lang, limit: MAX_THUMBS })
+    const { data, isError } = useCards({ ...query, lang, limit: MAX_THUMBS })
 
     // Ouvrir une vignette garde les filtres de la page et la langue du visiteur.
-    const thumbSearch = new URLSearchParams(useLocation().search)
-    if (lang === "en") thumbSearch.delete("lang")
-    else thumbSearch.set("lang", lang)
+    const { i18n } = useTranslation()
+    const thumbSearch = withRequestedLanguage(useLocation().search, lang, i18n.language)
 
     const qs = new URLSearchParams({ lang })
     query.types?.forEach((t) => qs.append("types", t))
@@ -61,21 +66,26 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
                     ))}
                 </div>
             )}
-            {!data && <p className="text-xs text-muted-foreground">…</p>}
+            {!data && (isError
+                ? <p className="text-xs text-muted-foreground">{t("cards.loadError")}</p>
+                : <Loading className="grid grid-cols-4 gap-2">
+                    {Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="aspect-[0.715/1]" />)}
+                </Loading>
+            )}
             {data && (<>
             <div className="grid grid-cols-4 gap-2">
                 {data.items.map((c) => {
                     const img = c.variants.find((v) => v.variantType === "Regular")?.imageUrl ?? c.variants[0]?.imageUrl
                     return (
-                        <Link key={c.code} to={{ pathname: `/cards/${c.code}`, search: thumbSearch.toString() }} title={c.name}>
+                        <Link key={c.code} to={{ pathname: `/cards/${c.code}`, search: thumbSearch }} title={c.name}>
                             {img ? <img src={img} alt={c.name} loading="lazy" className="w-full" /> : <span className="text-xs">{c.name}</span>}
                         </Link>
                     )
                 })}
             </div>
-            {data.total === 0 && <p className="text-xs text-muted-foreground">Aucune carte</p>}
+            {data.total === 0 && <p className="text-xs text-muted-foreground">{t("cards.none")}</p>}
             {data.total > MAX_THUMBS && (
-                <Link to={seeAll} className="text-xs underline">+{data.total - MAX_THUMBS} autres</Link>
+                <Link to={seeAll} className="text-xs underline">{t("cards.more", { count: data.total - MAX_THUMBS })}</Link>
             )}
             </>)}
         </div>

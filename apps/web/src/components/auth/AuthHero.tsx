@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next"
+import { catalogLanguage } from "@/i18n/language"
 import type { CSSProperties } from "react";
 import { useCards } from "@/lib/hooks/useCards";
 
@@ -5,7 +7,8 @@ import { useCards } from "@/lib/hooks/useCards";
 const FAN = [-1, 0, 1]
 
 export function AuthHero() {
-    const { data } = useCards({ category: ["Leader"], limit: 24 })
+    const { t, i18n } = useTranslation()
+    const { data } = useCards({ category: ["Leader"], limit: 24, lang: catalogLanguage(null, i18n.language) })
     const images = data?.items.map((card) => card.variants[0]?.imageUrl).filter(Boolean) ?? []
 
     return (
@@ -21,7 +24,7 @@ export function AuthHero() {
             </div>
             <div className="auth-brand">
                 <h1>Rayway</h1>
-                <p>Your One Piece decks, in one place.</p>
+                <p>{t("auth.tagline")}</p>
             </div>
         </aside>
     )

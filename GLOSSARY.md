@@ -16,6 +16,8 @@
 
 **Illustration** : Version visuelle d'une carte (normale, parallèle ou réimpression). Toutes les illustrations d'une carte comptent ensemble dans la limite de 4 exemplaires.
 
+**Langue de l'interface** : Langue des textes de l'application, choisie dans la barre du haut et mémorisée par le navigateur. Elle est la langue par défaut des cartes du catalogue et ne change celle d'aucun deck.
+
 **Langue d'un deck** : Langue choisie par l'utilisateur, deck par deck, pour ses cartes. Une carte qui n'existe pas dans cette langue y figure en anglais.
 
 **Repli sur l'anglais** : Affichage en anglais de ce qui n'existe pas dans la langue demandée. Les textes d'une carte sont repliés ensemble, quand la carte n'y a pas à la fois une image et une traduction ; l'image est repliée illustration par illustration.

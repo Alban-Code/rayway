@@ -1,8 +1,14 @@
+import { useTranslation } from "react-i18next"
+import { Loading } from "@/components/layouts/Loading";
+import { PageHeader } from "@/components/layouts/PageHeader";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useSession, signOut } from "@/lib/auth-client";
 import { useNavigate } from "react-router";
 import { useState } from "react";
 
 export function AccountPage() {
+    const { t, i18n } = useTranslation()
     const { data: session, isPending } = useSession();
     const navigate = useNavigate()
     const [isSigningOut, setIsSigningOut] = useState(false)
@@ -15,46 +21,51 @@ export function AccountPage() {
         navigate("/sign-in")
     }
 
-    if (isPending) {
-        return <div className="account-page" aria-busy="true"><div className="muted">Loading…</div></div>
-    }
+    function renderContent() {
+        if (isPending) return (
+            <Loading className="account-page">
+                <Skeleton className="h-28 rounded-[var(--radius-card)]" />
+                <Skeleton className="h-32 rounded-[var(--radius-card)]" />
+            </Loading>
+        )
 
-    const user = session!.user
+        const user = session!.user
 
-    return (
-        <div className="account-page">
-            <h1>Account</h1>
+        return (
+            <div className="account-page">
+                <section className="account-identity">
+                    <span className="account-identity__avatar" aria-hidden="true">{Array.from(user.name.trim())[0]?.toUpperCase()}</span>
+                    <div className="min-w-0">
+                        <h2 className="account-identity__name">{user.name}</h2>
+                        <p className="account-identity__email">{user.email}</p>
+                    </div>
+                </section>
 
-            <div className="panel">
-                <div className="account-row">
-                    <span className="k">Name</span>
-                    <span className="v">{user.name}</span>
-                </div>
-                <div className="account-row">
-                    <span className="k">Email</span>
-                    <span className="v">{user.email}</span>
-                </div>
-                <div className="account-row">
-                    <span className="k">Verified</span>
-                    <span className="v">{user.emailVerified ? "Yes" : "No"}</span>
-                </div>
-                <div className="account-row">
-                    <span className="k">Member since</span>
-                    <span className="v">
-                        {new Date(user.createdAt).toLocaleDateString()}
-                    </span>
+                <dl className="panel">
+                    <div className="account-row">
+                        <dt className="k">{t("account.verified")}</dt>
+                        <dd className="v">{user.emailVerified ? t("account.yes") : t("account.no")}</dd>
+                    </div>
+                    <div className="account-row">
+                        <dt className="k">{t("account.memberSince")}</dt>
+                        <dd className="v">{new Date(user.createdAt).toLocaleDateString(i18n.language)}</dd>
+                    </div>
+                </dl>
+
+                <div className="account-actions">
+                    <Button type="button" variant="destructive" size="lg" className="max-sm:w-full" onClick={handleSignOut} disabled={isSigningOut}>
+                        {isSigningOut ? t("account.signingOut") : t("nav.signOut")}
+                    </Button>
                 </div>
             </div>
+        )
+    }
 
-            <div className="account-actions">
-                <button
-                    type="button"
-                    className="btn secondary"
-                    onClick={handleSignOut}
-                    disabled={isSigningOut}
-                >
-                    {isSigningOut ? "Signing out…" : "Sign out"}
-                </button>
+    return (
+        <div className="flex flex-col h-full">
+            <PageHeader title={t("account.title")} />
+            <div className="flex-1 overflow-auto">
+                {renderContent()}
             </div>
         </div>
     )

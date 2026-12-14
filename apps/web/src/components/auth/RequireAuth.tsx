@@ -1,3 +1,4 @@
+import { PageSkeleton } from "@/components/layouts/PageSkeleton";
 import { useSession } from "@/lib/auth-client";
 import { Navigate, Outlet } from "react-router";
 
@@ -5,7 +6,7 @@ export function RequireAuth() {
     const { data: session, isPending } = useSession()
 
     if (isPending) {
-        return <div>Loading…</div>
+        return <PageSkeleton />
     }
 
     if (!session) {

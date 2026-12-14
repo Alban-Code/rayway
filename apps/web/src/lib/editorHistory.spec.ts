@@ -1,4 +1,4 @@
-import { languageOnly, leaderPickerSearch } from "./editorHistory";
+import { languageOnly, leaderPickerSearch, withLanguage } from "./editorHistory";
 
 describe("languageOnly", () => {
     it("ne laisse passer que la langue", () => {
@@ -17,3 +17,11 @@ describe("leaderPickerSearch", () => {
         expect(leaderPickerSearch(undefined, "?costs=2&lang=fr")).toBe("?lang=fr");
     });
 });
+
+describe("withLanguage", () => {
+    it("écrit la langue dans l'adresse en gardant les filtres", () => {
+        expect(withLanguage("?q=zoro", "en")).toBe("?q=zoro&lang=en")
+        expect(withLanguage("", "fr")).toBe("?lang=fr")
+        expect(withLanguage("?lang=en", "fr")).toBe("?lang=fr")
+    })
+})

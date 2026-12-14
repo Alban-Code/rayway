@@ -27,3 +27,5 @@ npm test
 ```
 
 - Call the API through the wrapper in `src/api/`. A raw `fetch` without `credentials: 'include'` loses the session and the API answers as if logged out.
+- No user-facing text in components: add the key to `src/i18n/locales/en.ts` and `fr.ts`, then use `t()`. Functions outside React return keys. French game terms are the ones printed on French cards.
+- A new interface language is a file in `src/i18n/locales/` declared in `src/i18n/language.ts` and `resources.ts`.

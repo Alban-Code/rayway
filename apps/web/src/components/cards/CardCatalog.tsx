@@ -1,5 +1,7 @@
+import { useTranslation } from "react-i18next"
 import { ActiveFilterChips } from "@/components/cards/filters/ActiveFilterChips";
 import { CardFilters, CardFiltersDrawer } from "@/components/cards/filters/CardFilters";
+import { PageHeader } from "@/components/layouts/PageHeader";
 import { CardGrid } from "@/components/cards/list/CardGrid";
 import { CardsSkeleton } from "@/components/cards/list/CardsSkeleton";
 import type { ThumbState } from "@/components/cards/list/CardThumb";
@@ -46,6 +48,7 @@ type CardCatalogProps = {
 }
 
 export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbState, className, gridClassName, readingPreview }: CardCatalogProps) {
+    const { t } = useTranslation()
     const filters = useCardsFilter(imposed)
     const { data, isPending, isError } = useCards({ limit: filters.size, colors: filters.searched.colors, category: filters.searched.category, page: filters.page, q: filters.q, lang: filters.lang, attribute: filters.attribute, types: filters.types, costs: filters.costs, counters: filters.counters })
     const totalPages = data ? Math.ceil(data.total / data.limit) : 0
@@ -64,42 +67,46 @@ export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbSt
             <main
                 className={cn("flex flex-col overflow-hidden", className)}
             >
-                <header className="flex flex-wrap items-center md:items-end gap-x-3 gap-y-2 px-4 md:px-7 pt-5 pb-3 border-b border-border">
-                    <h1 className="text-3xl w-full md:w-auto md:mr-auto">
+                <PageHeader
+                    title={<>
                         {title}
-                        {data && (<span className="font-body text-sm text-muted-foreground ml-3 font-medium tracking-normal"><span className="code">{data.total}</span> results</span>)}
-                    </h1>
-                    <CardFiltersDrawer imposed={imposed} total={data?.total} />
-                    {!hideLanguage && (
-                        <Select value={filters.lang} onValueChange={(v) => { if (isLang(v)) filters.setLang(v) }}>
-                            <SelectTrigger>
-                                <SelectValue />
-                            </SelectTrigger>
+                        {data && (<span className="font-body text-sm text-muted-foreground ml-3 font-medium tracking-normal whitespace-nowrap"><span className="code">{data.total}</span> {t("cards.results", { count: data.total })}</span>)}
+                    </>}
+                    // Sur téléphone, les actions prennent une ligne : les filtres à gauche, les menus à droite.
+                    actionsClassName="max-md:w-full max-md:justify-end"
+                    actions={<>
+                        <CardFiltersDrawer imposed={imposed} total={data?.total} />
+                        {!hideLanguage && (
+                            <Select value={filters.lang} onValueChange={(v) => { if (isLang(v)) filters.setLang(v) }}>
+                                <SelectTrigger aria-label={t("cards.cardLanguage")}>
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectGroup>
+                                        <SelectLabel>{t("cards.languages")}</SelectLabel>
+                                        {LANGUAGES.map(({ code, label }) => (<SelectItem key={code} value={code}>{label}</SelectItem>))}
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+                        )}
+                        <Select value={String(filters.size)} onValueChange={(v) => filters.setPageSize(Number(v) as PageSize)}>
+                            <SelectTrigger><SelectValue /></SelectTrigger>
                             <SelectContent>
                                 <SelectGroup>
-                                    <SelectLabel>Languages</SelectLabel>
-                                    {LANGUAGES.map(({ code, label }) => (<SelectItem key={code} value={code}>{label}</SelectItem>))}
+                                    <SelectLabel>{t("cards.perPage")}</SelectLabel>
+                                    {PAGE_SIZES.map((n) => (<SelectItem key={n} value={String(n)}>{n}</SelectItem>))}
                                 </SelectGroup>
                             </SelectContent>
                         </Select>
-                    )}
-                    <Select value={String(filters.size)} onValueChange={(v) => filters.setPageSize(Number(v) as PageSize)}>
-                        <SelectTrigger><SelectValue /></SelectTrigger>
-                        <SelectContent>
-                            <SelectGroup>
-                                <SelectLabel>Per page</SelectLabel>
-                                {PAGE_SIZES.map((n) => (<SelectItem key={n} value={String(n)}>{n}</SelectItem>))}
-                            </SelectGroup>
-                        </SelectContent>
-                    </Select>
-                </header>
+                    </>}
+                />
                 <ActiveFilterChips imposed={imposed} />
 
                 <div ref={scrollRef} className="flex-1 overflow-auto p-4 md:p-6">
                     {isPending ? (
                         <CardsSkeleton className={gridClassName} />
                     ) : isError ? (
-                        <p className="text-destructive text-center p-10">Could not load cards</p>
+                        <p className="text-destructive text-center p-10">{t("cards.loadError")}</p>
                     ) : (
                         <CardGrid cards={data} requestedLang={filters.lang} onCardClick={onCardClick} thumbState={thumbState} className={gridClassName} readingPreview={readingPreview} />
                     )}

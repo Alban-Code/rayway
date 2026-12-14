@@ -1,4 +1,6 @@
-import { DEFAULT_PAGE_SIZE, isAttribute, isCategory, isColor, isCost, isCounter, isLang, isPageSize, type Attribute, type Category, type Color, type Cost, type Counter, type LangCode, type PageSize } from "@/api/cards";
+import { DEFAULT_PAGE_SIZE, isAttribute, isCategory, isColor, isCost, isCounter, isPageSize, type Attribute, type Category, type Color, type Cost, type Counter, type LangCode, type PageSize } from "@/api/cards";
+import { catalogLanguage } from "@/i18n/language";
+import { useTranslation } from "react-i18next";
 import { applyImposedFilters, type ImposedFilters } from "@/lib/catalogFilters";
 import { useLocation, useSearchParams, type NavigateOptions } from "react-router";
 
@@ -20,8 +22,8 @@ export function useCardsFilter(imposed?: ImposedFilters) {
     const pageRaw = searchParams.get('page')
     const page = pageRaw ? Math.max(1, Number(pageRaw)) : 1
     const q = searchParams.get('q') ?? ''
-    const langRaw = searchParams.get('lang')
-    const lang = langRaw && isLang(langRaw) ? langRaw : "en"
+    const { i18n } = useTranslation()
+    const lang = catalogLanguage(searchParams.get('lang'), i18n.language)
     const types = searchParams.getAll('types')
     const costs = searchParams.getAll('costs').map(Number).filter(isCost)
     const counters = searchParams.getAll('counters').map(Number).filter(isCounter)
@@ -93,8 +95,8 @@ export function useCardsFilter(imposed?: ImposedFilters) {
     function setLang(value: LangCode) {
         setSearchParams((prev) => {
             prev.delete('page')
-            if (value == "en") prev.delete('lang')
-            else prev.set('lang', value)
+            // Toujours écrit : un choix explicite ne suit plus la langue de l'interface.
+            prev.set('lang', value)
             return prev
         })
     }

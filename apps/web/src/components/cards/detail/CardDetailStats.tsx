@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import type { CardListItemDto } from "@/api/cards"
 
 // Structural prop: any card-like carrying these stats can reuse this block.
@@ -16,11 +17,12 @@ function Stat({ label, value }: { label: string; value: number }) {
 }
 
 export function CardDetailStats({ card }: CardDetailStatsProps) {
+    const { t } = useTranslation()
     const stats = [
-        card.cost !== null && <Stat key="cost" label="Cost" value={card.cost} />,
-        card.power !== null && <Stat key="power" label="Power" value={card.power} />,
-        card.counterAmount !== null && <Stat key="counter" label="Counter" value={card.counterAmount} />,
-        card.life != null && <Stat key="life" label="Life" value={card.life} />,
+        card.cost !== null && <Stat key="cost" label={t("game.cost")} value={card.cost} />,
+        card.power !== null && <Stat key="power" label={t("game.power")} value={card.power} />,
+        card.counterAmount !== null && <Stat key="counter" label={t("game.counter")} value={card.counterAmount} />,
+        card.life != null && <Stat key="life" label={t("game.life")} value={card.life} />,
     ].filter(Boolean)
 
     if (stats.length === 0) return null

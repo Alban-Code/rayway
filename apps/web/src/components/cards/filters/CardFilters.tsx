@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { COLORS, CATEGORIES, ATTRIBUTES, COSTS, COUNTERS } from "@/api/cards"
@@ -11,10 +12,11 @@ import { TypeFilter } from "./TypeFilter"
 
 // Ordinateur et tablette : les filtres en colonne, à gauche de la grille.
 export function CardFilters({ imposed }: { imposed?: ImposedFilters }) {
+    const { t } = useTranslation()
     return (
         <aside className="hidden md:flex border-r border-border bg-[var(--color-chrome)] overflow-y-auto p-4 flex-col gap-5">
             <h2 className="text-lg">
-                Filters
+                {t("filters.title")}
             </h2>
             <FilterFields imposed={imposed} />
         </aside>
@@ -23,6 +25,7 @@ export function CardFilters({ imposed }: { imposed?: ImposedFilters }) {
 
 // Téléphone : les mêmes filtres dans un tiroir, ouvert par un bouton.
 export function CardFiltersDrawer({ imposed, total }: { imposed?: ImposedFilters, total?: number }) {
+    const { t } = useTranslation()
     const { activeCount } = useCardsFilter(imposed)
     // Le tiroir bloque les clics hors de lui : la liste des types doit s'ouvrir dedans.
     const [drawer, setDrawer] = useState<HTMLDivElement | null>(null)
@@ -31,7 +34,7 @@ export function CardFiltersDrawer({ imposed, total }: { imposed?: ImposedFilters
         <Sheet>
             <SheetTrigger asChild>
                 <Button variant="secondary" className="md:hidden mr-auto">
-                    Filters
+                    {t("filters.title")}
                     {activeCount > 0 && <span className="code">{activeCount}</span>}
                 </Button>
             </SheetTrigger>
@@ -43,13 +46,13 @@ export function CardFiltersDrawer({ imposed, total }: { imposed?: ImposedFilters
                 aria-describedby={undefined}
                 onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus() }}
             >
-                <SheetTitle className="px-4 pt-5 pb-3 text-lg">Filters</SheetTitle>
+                <SheetTitle className="px-4 pt-5 pb-3 text-lg">{t("filters.title")}</SheetTitle>
                 <div className="flex-1 overflow-y-auto px-4 pb-4 flex flex-col gap-5">
                     <FilterFields imposed={imposed} popupContainer={drawer} />
                 </div>
                 <div className="border-t border-border p-4">
                     <SheetClose asChild>
-                        <Button className="w-full">{total === undefined ? "Show results" : `Show ${total} results`}</Button>
+                        <Button className="w-full">{total === undefined ? t("filters.showResults") : t("filters.showCount", { count: total })}</Button>
                     </SheetClose>
                 </div>
             </SheetContent>
@@ -58,6 +61,7 @@ export function CardFiltersDrawer({ imposed, total }: { imposed?: ImposedFilters
 }
 
 function FilterFields({ imposed, popupContainer }: { imposed?: ImposedFilters, popupContainer?: HTMLElement | null }) {
+    const { t } = useTranslation()
     const { colors, category, attribute, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, setCost, setCounter } = useCardsFilter(imposed)
     // Un filtre imposé à une seule valeur ne laisse rien à choisir.
     const colorOptions = imposed?.colors ?? COLORS
@@ -65,35 +69,35 @@ function FilterFields({ imposed, popupContainer }: { imposed?: ImposedFilters, p
 
     return (
         <>
-            <FilterSection title="Search" >
+            <FilterSection title={t("filters.search")}>
                 <CardSearch />
             </FilterSection>
 
             {colorOptions.length > 1 && (
-                <FilterSection title="Colors">
-                    <ToggleFilterGroups options={colorOptions} isActive={(c) => colors.includes(c)} onToggle={(c) => handleColorClick(c)} />
+                <FilterSection title={t("filters.colors")}>
+                    <ToggleFilterGroups options={colorOptions} isActive={(c) => colors.includes(c)} onToggle={(c) => handleColorClick(c)} renderItem={(c) => t(`game.colors.${c}`)} />
                 </FilterSection>
             )}
 
             {categoryOptions.length > 1 && (
-                <FilterSection title="Categories">
-                    <ToggleFilterGroups options={categoryOptions} isActive={(cat) => cat === category} onToggle={(c, on) => setCategoryFilter(on ? c : undefined)} />
+                <FilterSection title={t("filters.categories")}>
+                    <ToggleFilterGroups options={categoryOptions} isActive={(cat) => cat === category} onToggle={(c, on) => setCategoryFilter(on ? c : undefined)} renderItem={(c) => t(`game.categories.${c}`)} />
                 </FilterSection>
             )}
 
-            <FilterSection title="Attributes">
+            <FilterSection title={t("filters.types")}>
                 <TypeFilter popupContainer={popupContainer} />
             </FilterSection>
 
-            <FilterSection title="Attributes">
-                <ToggleFilterGroups options={ATTRIBUTES} isActive={(attr) => attr === attribute} onToggle={(attr, on) => setAttributeFilter(on ? attr : undefined)} />
+            <FilterSection title={t("filters.attributes")}>
+                <ToggleFilterGroups options={ATTRIBUTES} isActive={(attr) => attr === attribute} onToggle={(attr, on) => setAttributeFilter(on ? attr : undefined)} renderItem={(attr) => t(`game.attributes.${attr}`)} />
             </FilterSection>
 
-            <FilterSection title="Costs">
+            <FilterSection title={t("filters.costs")}>
                 <ToggleFilterGroups options={COSTS} isActive={(c) => costs.includes(c)} onToggle={(c) => setCost(c)} />
             </FilterSection>
 
-            <FilterSection title="counters">
+            <FilterSection title={t("filters.counters")}>
                 <ToggleFilterGroups options={COUNTERS} isActive={(c) => counters.includes(c)} onToggle={(c) => setCounter(c)} />
             </FilterSection>
         </>

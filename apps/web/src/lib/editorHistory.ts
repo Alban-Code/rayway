@@ -31,3 +31,9 @@ export function leaderPickerSearch(pickerSearch: string | undefined, editorSearc
     else params.delete("lang")
     return params.size ? `?${params}` : ""
 }
+
+export function withLanguage(search: string, lang: string) {
+    const params = new URLSearchParams(search)
+    params.set("lang", lang)
+    return `?${params}`
+}

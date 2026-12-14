@@ -80,3 +80,21 @@ describe("assertDeckRules", () => {
         expect(() => assertDeckRules(leaderRed, lines)).not.toThrow()
     })
 });
+
+describe("assertDeckRules, code des refus", () => {
+    const codeOf = (run: () => void) => {
+        try { run() } catch (err) { return ((err as BadRequestException).getResponse() as { code?: string }).code }
+    }
+    const character = (id: string, colors: Color[] = [Color.Red]) => variant(id, Category.Character, colors)
+
+    it.each([
+        ["DECK_LEADER_NOT_LEADER", character("X"), []],
+        ["DECK_CARD_DON", leaderRed, [line(variant("Don", Category.Don, []), 1)]],
+        ["DECK_CARD_LEADER", leaderRed, [line(variant("L2", Category.Leader, [Color.Red]), 1)]],
+        ["DECK_CARD_COLOR", leaderRed, [line(character("B", [Color.Blue]), 1)]],
+        ["DECK_TOO_MANY_COPIES", leaderRed, [line(character("A"), 5)]],
+        ["DECK_TOO_LARGE", leaderRed, Array.from({ length: 13 }, (_, i) => line(character("C" + i), 4))],
+    ])("accompagne le refus du code %s", (code, leader, lines) => {
+        expect(codeOf(() => assertDeckRules(leader, lines))).toBe(code);
+    });
+});
