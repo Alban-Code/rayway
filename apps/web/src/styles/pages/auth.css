@@ -45,10 +45,13 @@
     background: var(--color-paper-3) center / cover;
     border: var(--rule-hair) solid var(--color-rule);
     box-shadow: 0 24px 40px -16px #000a;
-    rotate: calc(var(--i) * 11deg);
+    /* The extra 0.05deg keeps the middle card off the pixel grid: Firefox snaps a perfectly
+       upright one to whole pixels, so its slow float freezes and then jumps. */
+    rotate: calc(var(--i) * 11deg + 0.05deg);
     translate: calc(var(--i) * 70%) 0;
     animation: auth-float 6s ease-in-out infinite;
-    animation-delay: calc(var(--i) * -2s);
+    /* One full cycle back, so that every delay is negative and no card waits to start. */
+    animation-delay: calc(var(--i) * -2s - 6s);
 }
 
 @keyframes auth-float {
