@@ -1,5 +1,5 @@
 import type { CardListItemDto } from "@/api/cards";
-import { addCard, canAddCard, changeIllustration, convertIllustration, convertLines, copiesOf, deckSize, isDeckComplete, leaderChange, lineImageUrl, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
+import { addCard, addCopy, canAddCard, changeIllustration, convertIllustration, convertLines, copiesOf, deckSize, isDeckComplete, leaderChange, lineImageUrl, mainIllustration, removeCard, sortedLines, toStatsCards, type DeckLine } from "./deckEditing";
 import { categoryCounts, costHistogram, counterHistogram } from "./deckGrouping";
 
 // Seuls les champs lus pour construire un deck.
@@ -232,5 +232,24 @@ describe("changement de langue", () => {
 
     it("laisse telle quelle une carte pas encore reçue dans la nouvelle langue", () => {
         expect(convertLines(lines, new Map())).toEqual(lines);
+    });
+});
+
+describe("addCopy", () => {
+    const nami = card("OP01-016", { variants: [{ variantCode: "OP01-016", language: "en" }, { variantCode: "OP01-016_p1", language: "en" }] as CardListItemDto["variants"] });
+
+    it("ajoute un exemplaire dans l'illustration de la ligne, pas dans la normale", () => {
+        const lines: DeckLine[] = [{ card: nami, variantCode: "OP01-016_p1", languageCode: "en", quantity: 1 }];
+
+        expect(addCopy(lines, "OP01-016_p1")).toEqual([{ ...lines[0], quantity: 2 }]);
+    });
+
+    it("ne dépasse pas 4 exemplaires d'une carte, illustrations confondues", () => {
+        const lines: DeckLine[] = [
+            { card: nami, variantCode: "OP01-016", languageCode: "en", quantity: 3 },
+            { card: nami, variantCode: "OP01-016_p1", languageCode: "en", quantity: 1 },
+        ];
+
+        expect(addCopy(lines, "OP01-016_p1")).toEqual(lines);
     });
 });
