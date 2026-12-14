@@ -10,7 +10,7 @@ import { signIn } from "@/lib/auth-client"
 import { signInSchema, type SignInInput } from "@/lib/auth-schemas"
 
 export function SignInForm() {
-const { t } = useTranslation()
+    const { t } = useTranslation()
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<SignInInput>({ resolver: zodResolver(signInSchema) })
 

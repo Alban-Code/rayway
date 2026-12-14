@@ -1,3 +1,4 @@
+import { withRequestedLanguage } from "@/i18n/language"
 import { useTranslation } from "react-i18next"
 import { Loading } from "@/components/layouts/Loading"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -41,8 +42,8 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
     const { data, isError } = useCards({ ...query, lang, limit: MAX_THUMBS })
 
     // Ouvrir une vignette garde les filtres de la page et la langue du visiteur.
-    const thumbSearch = new URLSearchParams(useLocation().search)
-    thumbSearch.set("lang", lang)
+    const { i18n } = useTranslation()
+    const thumbSearch = withRequestedLanguage(useLocation().search, lang, i18n.language)
 
     const qs = new URLSearchParams({ lang })
     query.types?.forEach((t) => qs.append("types", t))
@@ -76,7 +77,7 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
                 {data.items.map((c) => {
                     const img = c.variants.find((v) => v.variantType === "Regular")?.imageUrl ?? c.variants[0]?.imageUrl
                     return (
-                        <Link key={c.code} to={{ pathname: `/cards/${c.code}`, search: thumbSearch.toString() }} title={c.name}>
+                        <Link key={c.code} to={{ pathname: `/cards/${c.code}`, search: thumbSearch }} title={c.name}>
                             {img ? <img src={img} alt={c.name} loading="lazy" className="w-full" /> : <span className="text-xs">{c.name}</span>}
                         </Link>
                     )

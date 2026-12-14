@@ -24,3 +24,11 @@ export function catalogLanguage(requested: string | null, ui: string): LangCode 
     if (requested && isLang(requested)) return requested
     return isLang(ui) ? ui : "en"
 }
+
+// Les paramètres d'un lien vers des cartes dans la langue voulue. La langue n'est écrite que si l'adresse
+// en montrerait une autre : sinon les cartes continuent de suivre la langue de l'interface.
+export function withRequestedLanguage(search: string, lang: string, ui: string) {
+    const params = new URLSearchParams(search)
+    if (catalogLanguage(params.get("lang"), ui) !== lang) params.set("lang", lang)
+    return params.toString()
+}

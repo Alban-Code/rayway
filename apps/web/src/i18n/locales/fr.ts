@@ -24,7 +24,7 @@ export const fr: Translations = {
         placeholder: "Lol",
     },
     auth: {
-        tagline: "Tes decks One Piece, au même endroit.",
+        tagline: "Vos decks One Piece, au même endroit.",
         welcomeBack: "Content de vous revoir",
         noAccount: "Pas encore de compte ?",
         createOne: "En créer un",
@@ -49,7 +49,7 @@ export const fr: Translations = {
         },
     },
     account: {
-        title: "Compte",
+        title: "Profil",
         verified: "Vérifié",
         yes: "Oui",
         no: "Non",

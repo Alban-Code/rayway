@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { catalogLanguage, initialLanguage } from "./language"
+import { catalogLanguage, initialLanguage, withRequestedLanguage } from "./language"
 
 describe("initialLanguage", () => {
     it("à la première visite, suit un navigateur en français", () => {
@@ -39,5 +39,17 @@ describe("catalogLanguage", () => {
 
     it("montre les cartes en anglais pour une interface dans une langue sans cartes", () => {
         expect(catalogLanguage(null, "es")).toBe("en")
+    })
+})
+
+describe("withRequestedLanguage", () => {
+    it("n'écrit rien quand l'adresse montre déjà les cartes dans la langue voulue", () => {
+        expect(withRequestedLanguage("?q=zoro", "fr", "fr")).toBe("q=zoro")
+        expect(withRequestedLanguage("?lang=en", "en", "fr")).toBe("lang=en")
+    })
+
+    it("écrit la langue voulue quand l'adresse en montrerait une autre", () => {
+        expect(withRequestedLanguage("", "en", "fr")).toBe("lang=en")
+        expect(withRequestedLanguage("?lang=en", "fr", "fr")).toBe("lang=fr")
     })
 })

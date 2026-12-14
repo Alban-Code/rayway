@@ -7,7 +7,7 @@ import { CardDetailSkeleton } from "@/components/cards/detail/CardDetailSkeleton
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter";
 
 export function CardDetailSheet() {
-const { t } = useTranslation()
+    const { t } = useTranslation()
 
     const { lang } = useCardsFilter()
     const { code } = useParams<{ code: string }>();

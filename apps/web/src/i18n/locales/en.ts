@@ -46,7 +46,7 @@ export const en = {
         },
     },
     account: {
-        title: "Account",
+        title: "Profile",
         verified: "Verified",
         yes: "Yes",
         no: "No",

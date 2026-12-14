@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Outlet, useParams } from "react-router"
 
 export function DeckDetailPage() {
-const { t } = useTranslation()
+    const { t } = useTranslation()
 
     const { id } = useParams<{ id: string }>();
 

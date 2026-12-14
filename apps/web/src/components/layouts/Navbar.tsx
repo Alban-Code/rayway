@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const navLinkClass = ({ isActive }: { isActive: boolean }) => cn("app-chrome__link", isActive && "active")
 
 export function Navbar() {
-const { t } = useTranslation()
+    const { t } = useTranslation()
 
     const { data } = useSession();
 
