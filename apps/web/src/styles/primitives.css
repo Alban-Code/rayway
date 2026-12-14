@@ -1,4 +1,4 @@
-/* Shared primitives: buttons, chips, panels, inputs. Square, ruled in ink, no blur. */
+/* Shared primitives: buttons, chips, panels, inputs. Rounded, hairline borders, flat fills. */
 
 .btn {
     display: inline-flex;
@@ -12,9 +12,9 @@
     color: var(--color-ink);
     background: transparent;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--radius-control);
     cursor: pointer;
-    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    transition: filter var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
 }
 
 .btn svg {
@@ -23,24 +23,24 @@
 }
 
 .btn.primary {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
 }
 
 .btn.primary:hover {
-    background: var(--color-ink-2);
+    filter: brightness(1.12);
 }
 
 .btn.secondary {
-    box-shadow: inset 0 0 0 var(--rule-bar) var(--color-ink);
+    background: var(--color-paper-3);
 }
 
 .btn.secondary:hover {
-    background: var(--color-accent-soft);
+    filter: brightness(1.2);
 }
 
 .btn.ghost:hover {
-    background: var(--color-paper-2);
+    background: var(--color-paper-3);
 }
 
 .btn.lg {
@@ -59,30 +59,31 @@
     cursor: not-allowed;
 }
 
-/* Chips: square cells, the selected one is ink. */
+/* Chips: pills, the selected one is ringed in red. */
 .chip {
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
     height: 32px;
     padding: 0 var(--space-sm);
-    background: var(--color-plate);
-    border: var(--rule-hair) solid var(--color-ink);
+    background: var(--color-surface);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-pill);
     font-size: var(--text-sm);
     font-weight: 500;
     color: var(--color-ink);
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color var(--dur-micro) var(--ease-out);
+    transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
 }
 
 .chip:hover {
-    background: var(--color-accent-soft);
+    border-color: var(--color-accent);
 }
 
 .chip.on {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent);
 }
 
 .chip.removable {
@@ -95,6 +96,7 @@
     justify-content: center;
     width: 20px;
     height: 20px;
+    border-radius: 50%;
 }
 
 .chip .x:hover {
@@ -105,6 +107,7 @@
 .chip.identity .dot {
     width: 10px;
     height: 10px;
+    border-radius: 50%;
     background: var(--id-color);
 }
 
@@ -116,11 +119,12 @@
 .id-BLACK { --id-color: var(--id-black); }
 .id-YELLOW { --id-color: var(--id-yellow); }
 
-/* The page's one container: plate, ruled in ink, hard offset. */
+/* The page's one container: a translucent pane with a hairline. */
 .panel {
-    background: var(--color-plate);
-    border: var(--rule-bar) solid var(--color-ink);
-    box-shadow: var(--shadow-card);
+    background: var(--color-surface);
+    backdrop-filter: var(--blur);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
 }
 
 .input {
@@ -129,8 +133,9 @@
     gap: var(--space-xs);
     height: 40px;
     padding: 0 var(--space-sm);
-    background: var(--color-plate);
-    border: var(--rule-hair) solid var(--color-ink);
+    background: var(--color-paper-2);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-control);
 }
 
 .input:focus-within {

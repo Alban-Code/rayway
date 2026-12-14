@@ -1,14 +1,46 @@
-/* App chrome: a flat top bar on paper, closed by a 2px ink rule. */
+/* App chrome : une barre du haut translucide, fermée par un filet. */
 
 .app-chrome {
-    background: var(--color-paper);
-    border-bottom: var(--rule-bar) solid var(--color-ink);
+    background: var(--color-chrome);
+    backdrop-filter: var(--blur);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .app-chrome__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
     font-family: var(--font-display);
     font-weight: var(--display-weight);
     letter-spacing: var(--tracking-display);
     color: var(--color-ink);
     text-decoration: none;
+}
+
+.app-chrome__brand::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+}
+
+.app-chrome__link {
+    padding: 6px var(--space-md);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--dur-micro) var(--ease-out);
+}
+
+/* L'ancre double la règle : base.css donne aux liens la couleur héritée. */
+a.app-chrome__link { color: var(--color-muted); }
+a.app-chrome__link:hover, button.app-chrome__link:hover { color: var(--color-ink); }
+
+a.app-chrome__link.active {
+    color: var(--color-ink);
+    background: var(--color-paper-3);
+    box-shadow: inset 0 -2px var(--color-accent);
 }

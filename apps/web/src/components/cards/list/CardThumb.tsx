@@ -57,7 +57,7 @@ export function CardThumb({ card, requestedLang, onClick, label, badge, disabled
             <HoverCardContent side="right"
                 align="start"
                 sideOffset={8}
-                className="w-[460px] p-3 max-h-[80vh] overflow-y-auto"
+                className="w-[min(22rem,90vw)] p-3 max-h-[80vh] overflow-y-auto"
                 style={idColorStyle(card.colors)}
             >
                 <CardDetailPreview card={card} requestedLang={requestedLang} />

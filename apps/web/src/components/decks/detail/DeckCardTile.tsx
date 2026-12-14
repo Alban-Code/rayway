@@ -29,7 +29,7 @@ export function DeckCardTile({ card }: DeckCardTileProps) {
                 side="right"
                 align="start"
                 sideOffset={8}
-                className="w-[460px] p-3 max-h-[80vh] overflow-y-auto"
+                className="w-[min(22rem,90vw)] p-3 max-h-[80vh] overflow-y-auto"
                 style={idColorStyle(card.colors)}
             >
                 <DeckCardDetail card={card} />

@@ -13,8 +13,8 @@ export function CardFilters({ imposed }: { imposed?: ImposedFilters }) {
     const categoryOptions = imposed?.categories ?? CATEGORIES
 
     return (
-        <aside className="border-r-2 border-foreground bg-card overflow-y-auto p-4 space-y-6">
-            <h2 className="text-sm font-medium text-muted-foreground">
+        <aside className="border-r border-border bg-[var(--color-chrome)] overflow-y-auto p-4 flex flex-col gap-5">
+            <h2 className="text-lg">
                 Filters
             </h2>
 

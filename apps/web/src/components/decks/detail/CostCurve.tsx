@@ -7,10 +7,9 @@ import {
 } from "@/components/ui/chart"
 import { Bar, BarChart, XAxis } from "recharts"
 
-// The bar color resolves to the deck identity (--id-color-a, set on the deck
-// page and on the editor panel) and falls back to the theme's first chart hue.
+// The tallest bars are red, the others grey (the fill comes with each entry).
 const chartConfig = {
-    count: { label: "Cartes", color: "var(--id-color-a, var(--chart-1))" },
+    count: { label: "Cartes", color: "var(--color-accent)" },
 } satisfies ChartConfig
 
 type CostCurveProps = {
@@ -18,14 +17,16 @@ type CostCurveProps = {
 }
 
 export function CostCurve({ cards }: CostCurveProps) {
-    const data = costHistogram(cards)
+    const buckets = costHistogram(cards)
+    const peak = Math.max(...buckets.map((bucket) => bucket.count))
+    const data = buckets.map((bucket) => ({ ...bucket, fill: bucket.count === peak ? "var(--color-accent)" : "var(--color-grey)" }))
 
     return (
         <ChartContainer config={chartConfig} className="cost-curve">
             <BarChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: 4 }}>
                 <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={6} />
                 <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-                <Bar dataKey="count" fill="var(--color-count)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" radius={[6, 6, 6, 6]} />
             </BarChart>
         </ChartContainer>
     )

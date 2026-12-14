@@ -2,14 +2,15 @@
      [..]       <span class="fx-kw">
      [DON!! ..] <span class="fx-kw fx-kw--don">
      {..}       <span class="fx-type">
-   Keyword labels keep the printed card's black pill, squared. */
+   Keyword labels are small rounded pills. */
 
 .fx-kw {
     display: inline-block;
     padding: 0 0.5em;
     margin: 0 0.12em;
-    background: var(--color-ink);
-    color: var(--color-paper);
+    border-radius: 6px;
+    background: #ffffff1f;
+    color: var(--color-ink);
     font-weight: 500;
     font-size: 0.92em;
     line-height: 1.5;
@@ -18,9 +19,8 @@
 
 /* DON!! cost matters in play: rust-tinted, with ink text. */
 .fx-kw--don {
-    background: var(--color-accent-soft);
-    color: var(--color-ink);
-    box-shadow: inset 0 0 0 var(--rule-hair) var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
 }
 
 .fx-type {
