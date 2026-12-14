@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, saveErrorMessage, type DeckFields } from "@/lib/deckDraft"
-import { addCard, canAddCard, changeIllustration, convertIllustration, convertLines, copiesOf, DECK_SIZE, deckSize, isDeckComplete, leaderChange, mainIllustration, removeCard, toStatsCards, type DeckLine } from "@/lib/deckEditing"
+import { addCard, addCopy, canAddCard, changeIllustration, convertIllustration, convertLines, copiesOf, DECK_SIZE, deckSize, isDeckComplete, leaderChange, mainIllustration, removeCard, toStatsCards, type DeckLine } from "@/lib/deckEditing"
 import { languageOnly, leaderPickerSearch, type EditorHistoryState, type SavedDeck } from "@/lib/editorHistory"
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
 import { useDeckCards } from "@/lib/hooks/useDeckCards"
@@ -214,6 +214,7 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
                             ? <DeckLineList
                                 lines={lines}
                                 requestedLang={lang}
+                                onAdd={(variantCode) => setLines((current) => addCopy(current, variantCode))}
                                 onRemove={(variantCode) => setLines((current) => removeCard(current, variantCode))}
                                 // Sur les lignes converties : ce sont les cartes que montre le sélecteur.
                                 onChangeIllustration={(from, to, count) => setLines(changeIllustration(lines, from, to, count))}

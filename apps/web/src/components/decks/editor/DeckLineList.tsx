@@ -4,18 +4,19 @@ import { CardDetailPreview } from "@/components/cards/detail/CardDetailPreview"
 import { CardPile } from "@/components/decks/CardPile"
 import { Button } from "@/components/ui/button"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
-import { lineImageUrl, sortedLines, type DeckLine } from "@/lib/deckEditing"
+import { canAddCard, lineImageUrl, sortedLines, type DeckLine } from "@/lib/deckEditing"
 import { idColorStyle } from "@/lib/idStyle"
 import { pileTile } from "@/lib/pileTile"
 
 type DeckLineListProps = {
     lines: DeckLine[]
     requestedLang: string
+    onAdd: (variantCode: string) => void
     onRemove: (variantCode: string) => void
     onChangeIllustration: (fromVariantCode: string, toVariantCode: string, count: number) => void
 }
 
-export function DeckLineList({ lines, requestedLang, onRemove, onChangeIllustration }: DeckLineListProps) {
+export function DeckLineList({ lines, requestedLang, onAdd, onRemove, onChangeIllustration }: DeckLineListProps) {
     if (lines.length === 0) return <p className="p-4 text-sm text-muted-foreground">Cliquez sur une carte du catalogue pour l'ajouter.</p>
 
     return (
@@ -47,6 +48,7 @@ export function DeckLineList({ lines, requestedLang, onRemove, onChangeIllustrat
                             <LangFallbackBadge requested={requestedLang} served={[card.language, languageCode]} />
                             <IllustrationPicker lines={lines} line={line} onChange={onChangeIllustration} />
                             <Button type="button" variant="outline" size="icon-sm" aria-label={`Retirer un exemplaire de ${card.name}`} onClick={() => onRemove(variantCode)}>−</Button>
+                            <Button type="button" variant="outline" size="icon-sm" aria-label={`Ajouter un exemplaire de ${card.name}`} disabled={!canAddCard(lines, card)} onClick={() => onAdd(variantCode)}>+</Button>
                         </div>
                     </li>
                 )

@@ -64,6 +64,11 @@ export function convertLines(lines: DeckLine[], cards: ReadonlyMap<string, CardL
     })
 }
 
+// Un exemplaire de plus dans l'illustration de la ligne, et non dans la normale comme addCard.
+export function addCopy(lines: DeckLine[], variantCode: string): DeckLine[] {
+    return lines.map((line) => line.variantCode === variantCode && canAddCard(lines, line.card) ? { ...line, quantity: line.quantity + 1 } : line)
+}
+
 export function removeCard(lines: DeckLine[], variantCode: string): DeckLine[] {
     return lines.flatMap((line) => {
         if (line.variantCode !== variantCode) return [line]
