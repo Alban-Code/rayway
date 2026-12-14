@@ -8,9 +8,11 @@ type ComboboxFilterGroupProps<T> = {
     itemKey: (item: T) => string | number
     placeholder?: string
     emptyMessage?: string
+    // Où accrocher la liste ; par défaut, à la page.
+    popupContainer?: HTMLElement | null
 }
 
-export function ComboboxFilterGroup<T>({ items, value, onValueChange, itemToLabel, itemKey, placeholder = "Search...", emptyMessage = "No results found" }: ComboboxFilterGroupProps<T>) {
+export function ComboboxFilterGroup<T>({ items, value, onValueChange, itemToLabel, itemKey, placeholder = "Search...", emptyMessage = "No results found", popupContainer }: ComboboxFilterGroupProps<T>) {
     return (
         <Combobox
             multiple
@@ -22,7 +24,7 @@ export function ComboboxFilterGroup<T>({ items, value, onValueChange, itemToLabe
             isItemEqualToValue={(a, b) => itemKey(a) === itemKey(b)}
         >
             <ComboboxInput placeholder={placeholder} />
-            <ComboboxContent>
+            <ComboboxContent container={popupContainer}>
                 <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
                 <ComboboxList>
                     {(item: T) => (

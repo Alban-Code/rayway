@@ -2,7 +2,7 @@ import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
 import { useTypes } from "@/lib/hooks/useTypes"
 import { ComboboxFilterGroup } from "./ComboboxFilterGroup"
 
-export function TypeFilter() {
+export function TypeFilter({ popupContainer }: { popupContainer?: HTMLElement | null }) {
     const { lang, types, setTypes } = useCardsFilter()
     const { data, error, isPending } = useTypes({ lang })
 
@@ -18,6 +18,7 @@ export function TypeFilter() {
             itemToLabel={(t) => t.label}
             itemKey={(t) => t.code}
             placeholder="Search types..."
-            emptyMessage="No types found." />
+            emptyMessage="No types found."
+            popupContainer={popupContainer} />
     )
 }

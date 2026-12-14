@@ -73,7 +73,8 @@ export function CardThumb({ card, requestedLang, onClick, label, badge, disabled
             <HoverCardContent side="right"
                 align="start"
                 sideOffset={8}
-                className="w-[min(22rem,90vw)] p-3 max-h-[80vh] overflow-y-auto"
+                // Au doigt, toucher la vignette ouvre la fiche : l'aperçu la recouvrirait.
+                className="w-[min(22rem,90vw)] p-3 max-h-[80vh] overflow-y-auto [@media(hover:none)]:hidden"
                 style={idColorStyle(card.colors)}
             >
                 <CardDetailPreview card={card} requestedLang={requestedLang} />

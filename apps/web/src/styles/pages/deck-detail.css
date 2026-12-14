@@ -21,15 +21,20 @@
     align-items: start;
 }
 
-@media (max-width: 48rem) {
-    .deck-detail__body {
-        grid-template-columns: 1fr;
-    }
-}
-
 .deck-detail__aside {
     position: sticky;
     top: var(--space-xs);
+}
+
+/* Une seule colonne : minmax(0, …) empêche le contenu de l'élargir au-delà de l'écran. */
+@media (max-width: 48rem) {
+    .deck-detail__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .deck-detail__aside {
+        position: static;
+    }
 }
 
 /* ── Header: a flat dark red band, the whole Leader card on the left ───── */
@@ -109,6 +114,10 @@
 }
 
 @media (max-width: 40rem) {
+    .deck-detail {
+        padding: var(--space-md);
+    }
+
     .deck-header {
         padding: var(--space-md);
         gap: var(--space-md);

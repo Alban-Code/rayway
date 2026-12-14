@@ -9,7 +9,7 @@ export function CardReadingPreview({ card }: { card: CardListItemDto }) {
             align="start"
             sideOffset={8}
             collisionPadding={8}
-            className="reading-preview pointer-events-none w-max min-w-70 max-w-100 p-4 flex flex-col gap-2 text-[15px] leading-relaxed"
+            className="reading-preview [@media(hover:none)]:hidden pointer-events-none w-max min-w-70 max-w-100 p-4 flex flex-col gap-2 text-[15px] leading-relaxed"
         >
             <h2 className="text-lg font-display leading-tight">{card.name}</h2>
             {hasEffectText(card.effect) && <p className="whitespace-pre-line">{renderEffect(card.effect)}</p>}

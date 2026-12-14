@@ -1,23 +1,70 @@
+import { Button } from "@/components/ui/button"
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { COLORS, CATEGORIES, ATTRIBUTES, COSTS, COUNTERS } from "@/api/cards"
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
 import type { ImposedFilters } from "@/lib/catalogFilters"
+import { useState } from "react"
 import { CardSearch } from "@/components/cards/filters/CardSearch"
 import { FilterSection } from "./FilterSection"
 import { ToggleFilterGroups } from "./ToggleGroupFilter"
 import { TypeFilter } from "./TypeFilter"
 
+// Ordinateur et tablette : les filtres en colonne, à gauche de la grille.
 export function CardFilters({ imposed }: { imposed?: ImposedFilters }) {
+    return (
+        <aside className="hidden md:flex border-r border-border bg-[var(--color-chrome)] overflow-y-auto p-4 flex-col gap-5">
+            <h2 className="text-lg">
+                Filters
+            </h2>
+            <FilterFields imposed={imposed} />
+        </aside>
+    )
+}
+
+// Téléphone : les mêmes filtres dans un tiroir, ouvert par un bouton.
+export function CardFiltersDrawer({ imposed, total }: { imposed?: ImposedFilters, total?: number }) {
+    const { activeCount } = useCardsFilter(imposed)
+    // Le tiroir bloque les clics hors de lui : la liste des types doit s'ouvrir dedans.
+    const [drawer, setDrawer] = useState<HTMLDivElement | null>(null)
+
+    return (
+        <Sheet>
+            <SheetTrigger asChild>
+                <Button variant="secondary" className="md:hidden mr-auto">
+                    Filters
+                    {activeCount > 0 && <span className="code">{activeCount}</span>}
+                </Button>
+            </SheetTrigger>
+            {/* Le panneau prend le focus lui-même : sur téléphone, viser la recherche ouvrirait le clavier. */}
+            <SheetContent
+                ref={setDrawer}
+                side="left"
+                className="data-[side=left]:w-[min(20rem,85vw)]"
+                aria-describedby={undefined}
+                onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus() }}
+            >
+                <SheetTitle className="px-4 pt-5 pb-3 text-lg">Filters</SheetTitle>
+                <div className="flex-1 overflow-y-auto px-4 pb-4 flex flex-col gap-5">
+                    <FilterFields imposed={imposed} popupContainer={drawer} />
+                </div>
+                <div className="border-t border-border p-4">
+                    <SheetClose asChild>
+                        <Button className="w-full">{total === undefined ? "Show results" : `Show ${total} results`}</Button>
+                    </SheetClose>
+                </div>
+            </SheetContent>
+        </Sheet>
+    )
+}
+
+function FilterFields({ imposed, popupContainer }: { imposed?: ImposedFilters, popupContainer?: HTMLElement | null }) {
     const { colors, category, attribute, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, setCost, setCounter } = useCardsFilter(imposed)
     // Un filtre imposé à une seule valeur ne laisse rien à choisir.
     const colorOptions = imposed?.colors ?? COLORS
     const categoryOptions = imposed?.categories ?? CATEGORIES
 
     return (
-        <aside className="border-r border-border bg-[var(--color-chrome)] overflow-y-auto p-4 flex flex-col gap-5">
-            <h2 className="text-lg">
-                Filters
-            </h2>
-
+        <>
             <FilterSection title="Search" >
                 <CardSearch />
             </FilterSection>
@@ -35,7 +82,7 @@ export function CardFilters({ imposed }: { imposed?: ImposedFilters }) {
             )}
 
             <FilterSection title="Attributes">
-                <TypeFilter />
+                <TypeFilter popupContainer={popupContainer} />
             </FilterSection>
 
             <FilterSection title="Attributes">
@@ -49,5 +96,6 @@ export function CardFilters({ imposed }: { imposed?: ImposedFilters }) {
             <FilterSection title="counters">
                 <ToggleFilterGroups options={COUNTERS} isActive={(c) => counters.includes(c)} onToggle={(c) => setCounter(c)} />
             </FilterSection>
-        </aside >)
+        </>
+    )
 }

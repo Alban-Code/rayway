@@ -23,15 +23,18 @@ export function CardDetailSheet() {
                 side="right"
                 showOverlay={false}
                 onInteractOutside={(e) => e.preventDefault()}
-                className="sm:max-w-2xl w-full overflow-y-auto"
+                className="data-[side=right]:w-full data-[side=right]:lg:max-w-sm data-[side=right]:xl:max-w-[34rem]"
             >
+                {/* Seul le contenu défile : le bouton de fermeture reste à l'écran. */}
+                <div className="flex-1 overflow-y-auto pt-8 xl:pt-0">
                 {isPending && !data && <CardDetailSkeleton />}
                 {error && <div className="p-6 text-destructive">Erreur lors du chargement de la carte.</div>}
                 {data && (
-                    <div key={data.code} className="animate-in fade-in-50 duration-200">
+                    <div key={data.code} className="mx-auto max-w-2xl animate-in fade-in-50 duration-200">
                         <CardDetailView card={data} requestedLang={lang} />
                     </div>
                 )}
+                </div>
             </SheetContent>
         </Sheet>
     );
