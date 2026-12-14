@@ -41,15 +41,17 @@ export function DeckHeader({ deck }: DeckHeaderProps) {
                         ))}
                     </div>
                     <span className="deck-header__count">{cardCount}/50</span>
-                    <Button asChild variant="outline" size="sm" className="ml-auto">
-                        {/* L'éditeur s'ouvre dans la langue du deck. */}
-                        <Link to={{ pathname: `/decks/${deck.id}/edit`, search: deck.languageCode === "en" ? "" : `?lang=${deck.languageCode}` }}>Modifier</Link>
-                    </Button>
-                    <DeleteDeckButton
-                        deckId={deck.id}
-                        deckName={deck.name}
-                        onDeleted={() => navigate('/decks', { replace: true })}
-                    />
+                    <div className="ml-auto flex items-center gap-2">
+                        <Button asChild variant="outline" size="sm">
+                            {/* L'éditeur s'ouvre dans la langue du deck. */}
+                            <Link to={{ pathname: `/decks/${deck.id}/edit`, search: deck.languageCode === "en" ? "" : `?lang=${deck.languageCode}` }}>Modifier</Link>
+                        </Button>
+                        <DeleteDeckButton
+                            deckId={deck.id}
+                            deckName={deck.name}
+                            onDeleted={() => navigate('/decks', { replace: true })}
+                        />
+                    </div>
                 </div>
             </div>
         </header>

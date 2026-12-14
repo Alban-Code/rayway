@@ -7,7 +7,7 @@ import { COLOR_VARS } from "@/lib/cardColors"
 import type { ImposedFilters } from "@/lib/catalogFilters"
 
 export function ActiveFilterChips({ imposed }: { imposed?: ImposedFilters }) {
-    const { colors, category, attribute, types, lang, activeCount, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setTypes, setCost, setCounter } = useCardsFilter(imposed)
+    const { q, setSearch, colors, category, attribute, types, lang, activeCount, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setTypes, setCost, setCounter } = useCardsFilter(imposed)
     const { data: typeOptions } = useTypes({ lang })
 
     if (activeCount === 0) return null
@@ -15,10 +15,16 @@ export function ActiveFilterChips({ imposed }: { imposed?: ImposedFilters }) {
     const labelByCode = new Map(typeOptions?.map((t) => [t.code, t.label]))
 
     return (
-        <div className="flex flex-wrap items-center gap-1.5 px-7 py-3 border-b border-border bg-muted/40">
+        <div className="flex flex-wrap items-center gap-1.5 px-4 md:px-7 py-3 border-b border-border bg-muted/40">
             <span className="text-sm font-medium text-muted-foreground mr-1">
                 Filters
             </span>
+            {q && (
+                <Badge variant="secondary" className="max-w-full gap-1.5 pr-1">
+                    <span className="truncate">“{q}”</span>
+                    <button type="button" aria-label="Remove search" onClick={() => setSearch('')} className="ml-1 hover:text-destructive">×</button>
+                </Badge>
+            )}
             {colors.map((c) => (
                 <Badge key={c} variant="secondary" className="gap-1.5 pr-1" style={{ '--chip-color': COLOR_VARS[c] } as CSSProperties}>
                     <span className="size-2" style={{ background: 'var(--chip-color)' }} />

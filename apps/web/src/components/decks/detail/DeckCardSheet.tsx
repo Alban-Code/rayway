@@ -22,9 +22,10 @@ export function DeckCardSheet() {
                 side="right"
                 showOverlay={false}
                 onInteractOutside={(e) => e.preventDefault()}
-                className="w-full sm:max-w-xl overflow-y-auto"
+                className="data-[side=right]:w-full data-[side=right]:sm:max-w-xl"
                 style={card ? idColorStyle(card.colors) : undefined}
             >
+                <div className="flex-1 overflow-y-auto pt-8 sm:pt-0">
                 {isPending && <div className="p-6 text-muted-foreground">Chargement…</div>}
                 {!isPending && !card && (
                     <div className="p-6 text-destructive">Carte introuvable dans ce deck.</div>
@@ -41,6 +42,7 @@ export function DeckCardSheet() {
                         <DeckCardDetail card={card} />
                     </div>
                 )}
+                </div>
             </SheetContent>
         </Sheet>
     )

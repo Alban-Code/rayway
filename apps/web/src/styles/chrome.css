@@ -44,3 +44,7 @@ a.app-chrome__link.active {
     background: var(--color-paper-3);
     box-shadow: inset 0 -2px var(--color-accent);
 }
+
+@media (max-width: 40rem) {
+    .app-chrome__link { padding-inline: var(--space-sm); }
+}

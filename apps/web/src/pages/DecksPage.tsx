@@ -16,11 +16,11 @@ export function DecksPage() {
     }
     return (
         <div className="flex flex-col h-full">
-            <header className="shrink-0 flex items-center justify-between px-7 pt-5 pb-3 border-b border-border">
+            <header className="shrink-0 flex items-center justify-between gap-3 px-4 md:px-7 pt-5 pb-3 border-b border-border">
                 <h1 className="text-3xl">My decks</h1>
                 <Button asChild><Link to="/decks/new">Nouveau deck</Link></Button>
             </header>
-            <div className="flex-1 overflow-auto p-6">
+            <div className="flex-1 overflow-auto p-4 md:p-6">
                 {renderContent()}
             </div>
         </div>

@@ -1,5 +1,5 @@
 import { ActiveFilterChips } from "@/components/cards/filters/ActiveFilterChips";
-import { CardFilters } from "@/components/cards/filters/CardFilters";
+import { CardFilters, CardFiltersDrawer } from "@/components/cards/filters/CardFilters";
 import { CardGrid } from "@/components/cards/list/CardGrid";
 import { CardsSkeleton } from "@/components/cards/list/CardsSkeleton";
 import type { ThumbState } from "@/components/cards/list/CardThumb";
@@ -59,16 +59,17 @@ export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbSt
     }, [filters.page])
 
     return (
-        <div className="grid grid-cols-[260px_1fr] h-full overflow-hidden">
+        <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[260px_minmax(0,1fr)] h-full overflow-hidden">
             <CardFilters imposed={imposed} />
             <main
                 className={cn("flex flex-col overflow-hidden", className)}
             >
-                <header className="flex items-end justify-between px-7 pt-5 pb-3 border-b border-border">
-                    <h1 className="text-3xl">
+                <header className="flex flex-wrap items-center md:items-end gap-x-3 gap-y-2 px-4 md:px-7 pt-5 pb-3 border-b border-border">
+                    <h1 className="text-3xl w-full md:w-auto md:mr-auto">
                         {title}
                         {data && (<span className="font-body text-sm text-muted-foreground ml-3 font-medium tracking-normal"><span className="code">{data.total}</span> results</span>)}
                     </h1>
+                    <CardFiltersDrawer imposed={imposed} total={data?.total} />
                     {!hideLanguage && (
                         <Select value={filters.lang} onValueChange={(v) => { if (isLang(v)) filters.setLang(v) }}>
                             <SelectTrigger>
@@ -94,7 +95,7 @@ export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbSt
                 </header>
                 <ActiveFilterChips imposed={imposed} />
 
-                <div ref={scrollRef} className="flex-1 overflow-auto p-6">
+                <div ref={scrollRef} className="flex-1 overflow-auto p-4 md:p-6">
                     {isPending ? (
                         <CardsSkeleton className={gridClassName} />
                     ) : isError ? (

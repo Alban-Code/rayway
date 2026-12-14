@@ -1,6 +1,7 @@
 import type { CardListItemDto, PaginatedCardsDto } from "@/api/cards"
 import { cn } from "@/lib/utils"
 import { CardThumb, type ThumbState } from "./CardThumb"
+import { CARD_GRID } from "@/lib/cardGrid"
 
 type CardGridProps = {
     cards: PaginatedCardsDto
@@ -14,7 +15,7 @@ type CardGridProps = {
 
 export function CardGrid({ cards, requestedLang, onCardClick, thumbState, className, readingPreview }: CardGridProps) {
     return (
-        <div className={cn("grid grid-cols-6 min-[2560px]:grid-cols-8 gap-6", className)}>
+        <div className={cn(CARD_GRID, className)}>
             {cards.items.map((card) => <CardThumb key={card.code} card={card} requestedLang={requestedLang} onClick={onCardClick} readingPreview={readingPreview} {...thumbState?.(card)} />)}
         </div>
     )

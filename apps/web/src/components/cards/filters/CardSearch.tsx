@@ -14,9 +14,16 @@ export function CardSearch() {
     }
 
     const debounced = useDebounce(text, 300)
-    useEffect(() => { setSearch(debounced) }, [debounced])
+    // Sans changement, ne rien écrire : écrire la recherche ramène à la première page.
+    function search(value: string) {
+        if (value !== q) setSearch(value)
+    }
+
+    // Seule la saisie déclenche : réagir à q réécrirait une recherche que "Clear all" vient d'effacer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    useEffect(() => { search(debounced) }, [debounced])
 
     return (
-        <Input value={text} onChange={(e) => setText(e.target.value)} />
+        <Input aria-label="Search" value={text} onChange={(e) => setText(e.target.value)} onBlur={() => search(text)} />
     )
 }
