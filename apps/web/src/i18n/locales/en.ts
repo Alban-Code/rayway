@@ -36,7 +36,6 @@ export const en = {
         emailPlaceholder: "you@grandline.com",
         namePlaceholder: "Monkey D. Luffy",
         password: "Password",
-        forgot: "Forgot?",
         strength: "strength",
         strengthLevels: {
             empty: "empty",
@@ -48,8 +47,6 @@ export const en = {
     },
     account: {
         title: "Account",
-        name: "Name",
-        email: "Email",
         verified: "Verified",
         yes: "Yes",
         no: "No",
@@ -97,7 +94,6 @@ export const en = {
         noTypes: "No types found.",
         searchPlaceholder: "Search…",
         noResults: "No results found",
-        loadingTypes: "Loading types",
         typesError: "Error loading types",
         clearAll: "Clear all",
         showResults: "Show results",

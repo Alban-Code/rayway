@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { CardDetailSkeleton } from "@/components/cards/detail/CardDetailSkeleton"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { useDeckDetail } from "@/lib/hooks/useDeckDetail"
 import { idColorStyle } from "@/lib/idStyle"
@@ -28,7 +29,7 @@ export function DeckCardSheet() {
                 style={card ? idColorStyle(card.colors) : undefined}
             >
                 <div className="flex-1 overflow-y-auto pt-8 sm:pt-0">
-                {isPending && <div className="p-6 text-muted-foreground">{t("common.loading")}</div>}
+                {isPending && <CardDetailSkeleton />}
                 {!isPending && !card && (
                     <div className="p-6 text-destructive">{t("deck.cardNotFound")}</div>
                 )}

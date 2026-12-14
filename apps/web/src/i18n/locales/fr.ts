@@ -39,7 +39,6 @@ export const fr: Translations = {
         emailPlaceholder: "vous@grandline.com",
         namePlaceholder: "Monkey D. Luffy",
         password: "Mot de passe",
-        forgot: "Oublié ?",
         strength: "robustesse",
         strengthLevels: {
             empty: "vide",
@@ -51,8 +50,6 @@ export const fr: Translations = {
     },
     account: {
         title: "Compte",
-        name: "Nom",
-        email: "E-mail",
         verified: "Vérifié",
         yes: "Oui",
         no: "Non",
@@ -100,7 +97,6 @@ export const fr: Translations = {
         noTypes: "Aucun type trouvé.",
         searchPlaceholder: "Chercher…",
         noResults: "Aucun résultat",
-        loadingTypes: "Chargement des types",
         typesError: "Impossible de charger les types",
         clearAll: "Tout effacer",
         showResults: "Voir les résultats",

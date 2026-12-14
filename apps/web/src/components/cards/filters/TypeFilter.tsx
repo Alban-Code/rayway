@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next"
+import { Loading } from "@/components/layouts/Loading"
+import { Skeleton } from "@/components/ui/skeleton"
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
 import { useTypes } from "@/lib/hooks/useTypes"
 import { ComboboxFilterGroup } from "./ComboboxFilterGroup"
@@ -8,7 +10,7 @@ export function TypeFilter({ popupContainer }: { popupContainer?: HTMLElement | 
     const { lang, types, setTypes } = useCardsFilter()
     const { data, error, isPending } = useTypes({ lang })
 
-    if (isPending) return <div>{t("filters.loadingTypes")}</div>
+    if (isPending) return <Loading className="w-full"><Skeleton className="h-9" /></Loading>
 
     if (error) return <div>{t("filters.typesError")}</div>
 

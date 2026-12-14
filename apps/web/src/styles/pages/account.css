@@ -1,13 +1,49 @@
 .account-page {
     max-width: 640px;
     margin: 0 auto;
-    padding: var(--space-xl) var(--space-lg);
+    padding: var(--space-lg) var(--space-md);
     display: flex;
     flex-direction: column;
-    gap: var(--space-lg);
+    gap: var(--space-md);
+}
+
+/* Who is signed in: the flat dark red band of the deck header. */
+.account-identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--red-800);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+}
+
+.account-identity__avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-xl);
+}
+
+.account-identity__name,
+.account-identity__email {
+    overflow-wrap: anywhere;
+}
+
+.account-identity__email {
+    color: #ffffffbf;
+    font-size: var(--text-sm);
 }
 
 .account-page .panel {
+    margin: 0;
     padding: var(--space-lg);
     display: flex;
     flex-direction: column;
@@ -19,6 +55,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-md);
     padding-bottom: var(--space-md);
     border-bottom: var(--rule-hair) solid var(--color-rule);
     font-size: var(--text-md);
@@ -36,12 +73,12 @@
 }
 
 .account-row .v {
+    margin: 0;
     color: var(--color-ink);
     font-weight: 500;
 }
 
 .account-actions {
     display: flex;
-    gap: var(--space-sm);
     justify-content: flex-end;
 }

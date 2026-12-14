@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next"
 import { withLanguage } from "@/lib/editorHistory"
 import { DeckEditor } from "@/components/decks/editor/DeckEditor";
+import { Loading } from "@/components/layouts/Loading";
+import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { SavedDeck } from "@/lib/editorHistory";
@@ -10,7 +12,7 @@ import { useSavedDeck } from "@/lib/hooks/useSavedDeck";
 import { useState } from "react";
 import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router";
 
-const loading = <Skeleton className="m-6 h-96" aria-busy="true" />
+const loading = <Loading className="p-6"><Skeleton className="h-96" /></Loading>
 
 function loadError(message: string) {
     return <p role="alert" className="p-6 text-destructive">{message}</p>
@@ -49,10 +51,10 @@ export function DeckEditPage() {
 
     return (
         <div className="flex flex-col h-full">
-            <header className="shrink-0 flex items-center justify-between px-7 pt-5 pb-3 border-b border-border">
-                <h1 className="text-3xl">{t("decks.editTitle")}</h1>
-                <Button asChild variant="link"><Link to={`/decks/${id}`}>{t("decks.backToDeck")}</Link></Button>
-            </header>
+            <PageHeader
+                title={t("decks.editTitle")}
+                actions={<Button asChild variant="link" className="px-0"><Link to={`/decks/${id}`}>{t("decks.backToDeck")}</Link></Button>}
+            />
             <div className="flex-1 min-h-0">
                 <EditedDeck key={id} deckId={id!} />
             </div>

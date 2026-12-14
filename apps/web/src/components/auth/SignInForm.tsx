@@ -42,9 +42,7 @@ const { t } = useTranslation()
             </div>
 
             <div className="field">
-                <div className="lbl">
-                    {t("auth.password")} <a>{t("auth.forgot")}</a>
-                </div>
+                <div className="lbl">{t("auth.password")}</div>
                 <div className={`input ${errors.password ? "has-error" : ""}`}>
                     <Lock size={14} />
                     <input

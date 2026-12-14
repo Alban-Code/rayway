@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next"
+import { Loading } from "@/components/layouts/Loading"
+import { Skeleton } from "@/components/ui/skeleton"
 import type { TFunction } from "i18next"
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
@@ -36,7 +38,7 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
         costs: on("costs") ? filters.costs : undefined,
         excludeNames: on("exclude") ? filters.excludeNames : undefined,
     }
-    const { data } = useCards({ ...query, lang, limit: MAX_THUMBS })
+    const { data, isError } = useCards({ ...query, lang, limit: MAX_THUMBS })
 
     // Ouvrir une vignette garde les filtres de la page et la langue du visiteur.
     const thumbSearch = new URLSearchParams(useLocation().search)
@@ -63,7 +65,12 @@ function MentionCards({ params, filters, lang }: { params: CardListParams; filte
                     ))}
                 </div>
             )}
-            {!data && <p className="text-xs text-muted-foreground">…</p>}
+            {!data && (isError
+                ? <p className="text-xs text-muted-foreground">{t("cards.loadError")}</p>
+                : <Loading className="grid grid-cols-4 gap-2">
+                    {Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="aspect-[0.715/1]" />)}
+                </Loading>
+            )}
             {data && (<>
             <div className="grid grid-cols-4 gap-2">
                 {data.items.map((c) => {

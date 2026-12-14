@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { Loading } from "@/components/layouts/Loading";
 import { DeckCardGrid } from "@/components/decks/detail/DeckCardGrid";
 import { DeckHeader } from "@/components/decks/detail/DeckHeader";
 import { DeckStats } from "@/components/decks/detail/DeckStats";
@@ -14,7 +15,7 @@ const { t } = useTranslation()
 
     const { data, isPending, isError } = useDeckDetail(id!);
 
-    if (isPending) return (<div className="deck-detail" aria-busy="true"><Skeleton className="h-60 w-full" /><div className="deck-detail__body"><Skeleton className="h-96" /><Skeleton className="h-96" /></div></div>);
+    if (isPending) return (<Loading className="deck-detail"><Skeleton className="h-60 w-full" /><div className="deck-detail__body"><Skeleton className="h-96" /><Skeleton className="h-96" /></div></Loading>);
 
     if (isError) return (<p role="alert" className="text-destructive text-center p-10">{t("decks.deckError")}</p>)
 

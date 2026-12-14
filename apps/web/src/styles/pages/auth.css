@@ -96,7 +96,6 @@
 }
 
 .auth-sub a,
-.field .lbl a,
 .check-row a {
     color: var(--color-ink);
     text-decoration: underline;
@@ -106,7 +105,6 @@
 }
 
 .auth-sub a:hover,
-.field .lbl a:hover,
 .check-row a:hover {
     color: var(--color-accent);
 }

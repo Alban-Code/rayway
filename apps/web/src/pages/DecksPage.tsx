@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { PageHeader } from "@/components/layouts/PageHeader"
 import { Button } from "@/components/ui/button"
 import { DeckGrid } from "@/components/decks/list/DeckGrid"
 import { DecksSkeleton } from "@/components/decks/list/DecksSkeleton"
@@ -10,6 +11,9 @@ export function DecksPage() {
     const { t } = useTranslation()
     const { data, isError, isPending } = useDecks({})
 
+    // Sans aucun deck, la page vide porte le seul bouton de création.
+    const hasNewButton = !isPending && data?.items.length !== 0
+
     function renderContent() {
         if (isPending) return <DecksSkeleton />
         if (isError) return <p className="text-destructive text-center p-10">{t("decks.loadError")}</p>
@@ -18,10 +22,10 @@ export function DecksPage() {
     }
     return (
         <div className="flex flex-col h-full">
-            <header className="shrink-0 flex items-center justify-between gap-3 px-4 md:px-7 pt-5 pb-3 border-b border-border">
-                <h1 className="text-3xl">{t("decks.title")}</h1>
-                <Button asChild><Link to="/decks/new">{t("decks.new")}</Link></Button>
-            </header>
+            <PageHeader
+                title={t("decks.title")}
+                actions={hasNewButton && <Button asChild><Link to="/decks/new">{t("decks.new")}</Link></Button>}
+            />
             <div className="flex-1 overflow-auto p-4 md:p-6">
                 {renderContent()}
             </div>
