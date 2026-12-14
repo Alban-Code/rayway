@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { DeckCardGrid } from "@/components/decks/detail/DeckCardGrid";
 import { DeckHeader } from "@/components/decks/detail/DeckHeader";
 import { DeckStats } from "@/components/decks/detail/DeckStats";
@@ -7,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Outlet, useParams } from "react-router"
 
 export function DeckDetailPage() {
+const { t } = useTranslation()
 
     const { id } = useParams<{ id: string }>();
 
@@ -14,7 +16,7 @@ export function DeckDetailPage() {
 
     if (isPending) return (<div className="deck-detail" aria-busy="true"><Skeleton className="h-60 w-full" /><div className="deck-detail__body"><Skeleton className="h-96" /><Skeleton className="h-96" /></div></div>);
 
-    if (isError) return (<p role="alert" className="text-destructive text-center p-10">Error</p>)
+    if (isError) return (<p role="alert" className="text-destructive text-center p-10">{t("decks.deckError")}</p>)
 
     return (
         <div className="deck-detail" style={idColorStyle(data.leader.colors)}>

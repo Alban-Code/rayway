@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useEffect } from "react"
@@ -5,6 +6,7 @@ import { useBlocker } from "react-router"
 
 // Retient l'utilisateur qui quitte la page alors qu'il reste des changements.
 export function UnsavedChangesDialog({ when }: { when: boolean }) {
+    const { t } = useTranslation()
     // Changer un filtre du catalogue ne quitte pas la page.
     const blocker = useBlocker(({ currentLocation, nextLocation }) => when && currentLocation.pathname !== nextLocation.pathname)
 
@@ -20,12 +22,12 @@ export function UnsavedChangesDialog({ when }: { when: boolean }) {
         <Dialog open={blocker.state === "blocked"} onOpenChange={(open) => { if (!open) blocker.reset?.() }}>
             <DialogContent showCloseButton={false}>
                 <DialogHeader>
-                    <DialogTitle>Quitter sans enregistrer ?</DialogTitle>
-                    <DialogDescription>Les changements de ce deck seront perdus.</DialogDescription>
+                    <DialogTitle>{t("editor.leaveTitle")}</DialogTitle>
+                    <DialogDescription>{t("editor.leaveDescription")}</DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                    <Button variant="outline" onClick={() => blocker.reset?.()}>Rester</Button>
-                    <Button variant="destructive" onClick={() => blocker.proceed?.()}>Quitter</Button>
+                    <Button variant="outline" onClick={() => blocker.reset?.()}>{t("editor.stay")}</Button>
+                    <Button variant="destructive" onClick={() => blocker.proceed?.()}>{t("editor.leave")}</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

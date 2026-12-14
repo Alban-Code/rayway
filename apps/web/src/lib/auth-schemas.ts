@@ -1,14 +1,18 @@
+import type { ParseKeys } from "i18next";
 import { z } from "zod";
 
+// Les messages sont des clés de traduction, traduites à l'affichage.
+const key = (k: ParseKeys) => k
+
 export const signInSchema = z.object({
-    email: z.email("Email invalide"),
-    password: z.string().min(1, "Mot de passe requis")
+    email: z.email(key("validation.email")),
+    password: z.string().min(1, key("validation.passwordRequired"))
 })
 
 export const signUpSchema = z.object({
-    email: z.email("Email invalide"),
-    password: z.string().min(8, "Mot de passe de 8 caractères minimum requis"),
-    name: z.string().min(2, "Au moins 2 caractères")
+    email: z.email(key("validation.email")),
+    password: z.string().min(8, key("validation.passwordTooShort")),
+    name: z.string().min(2, key("validation.nameTooShort"))
 })
 
 export type SignInInput = z.infer<typeof signInSchema>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
 import { IllustrationPicker } from "@/components/decks/editor/IllustrationPicker"
 import { CardDetailPreview } from "@/components/cards/detail/CardDetailPreview"
@@ -17,7 +18,8 @@ type DeckLineListProps = {
 }
 
 export function DeckLineList({ lines, requestedLang, onAdd, onRemove, onChangeIllustration }: DeckLineListProps) {
-    if (lines.length === 0) return <p className="p-4 text-sm text-muted-foreground">Cliquez sur une carte du catalogue pour l'ajouter.</p>
+    const { t } = useTranslation()
+    if (lines.length === 0) return <p className="p-4 text-sm text-muted-foreground">{t("editor.emptyList")}</p>
 
     return (
         <ul className="deck-pile-grid">
@@ -47,8 +49,8 @@ export function DeckLineList({ lines, requestedLang, onAdd, onRemove, onChangeIl
                         <div className="deck-pile__controls">
                             <LangFallbackBadge requested={requestedLang} served={[card.language, languageCode]} />
                             <IllustrationPicker lines={lines} line={line} onChange={onChangeIllustration} />
-                            <Button type="button" variant="outline" size="icon-sm" aria-label={`Retirer un exemplaire de ${card.name}`} onClick={() => onRemove(variantCode)}>−</Button>
-                            <Button type="button" variant="outline" size="icon-sm" aria-label={`Ajouter un exemplaire de ${card.name}`} disabled={!canAddCard(lines, card)} onClick={() => onAdd(variantCode)}>+</Button>
+                            <Button type="button" variant="outline" size="icon-sm" aria-label={t("editor.removeCopy", { name: card.name })} onClick={() => onRemove(variantCode)}>−</Button>
+                            <Button type="button" variant="outline" size="icon-sm" aria-label={t("editor.addCopy", { name: card.name })} disabled={!canAddCard(lines, card)} onClick={() => onAdd(variantCode)}>+</Button>
                         </div>
                     </li>
                 )

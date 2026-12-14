@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../../prisma/prisma.service.js";
 import { DeckQueryDto } from "./dto/deck-query.dto.js";
 import { DeckDetailDto, PaginatedDecksDto } from "./dto/deck-response.dto.js";
@@ -8,6 +8,7 @@ import { buildDeckWhere } from "./internal/deck-where.js";
 import { CreateDeckDto } from "./dto/create-deck.dto.js";
 import { assertDeckRules, Line } from "./internal/deck-rules.js";
 import { Prisma } from "../generated/prisma/client.js";
+import { deckNotFound, deckRefused } from "./internal/deck-error.js";
 
 @Injectable()
 export class DecksService {
@@ -36,7 +37,7 @@ export class DecksService {
 
         const deck = await this.prisma.deck.findUnique({ where: { id: deckId }, include });
         if (!deck || (deck.userId !== userId && !deck.isPublic)) {
-            throw new NotFoundException(`Deck ${deckId} not found`);
+            throw deckNotFound(deckId);
         }
 
         return mapDeckDetail(deck);
@@ -73,8 +74,8 @@ export class DecksService {
 
         } catch (err) {
             if (err instanceof Prisma.PrismaClientKnownRequestError) {
-                if (err.code === "P2002") throw new BadRequestException("Duplicated line")
-                if (err.code === "P2003") throw new BadRequestException("Unknown language")
+                if (err.code === "P2002") throw deckRefused("DECK_DUPLICATED_LINE", "Duplicated line")
+                if (err.code === "P2003") throw deckRefused("DECK_UNKNOWN_LANGUAGE", "Unknown language")
             }
             throw err;
         }
@@ -112,8 +113,8 @@ export class DecksService {
             return mapDeckDetail(updated);
         } catch (err) {
             if (err instanceof Prisma.PrismaClientKnownRequestError) {
-                if (err.code === "P2002") throw new BadRequestException("Duplicated line")
-                if (err.code === "P2003") throw new BadRequestException("Unknown language")
+                if (err.code === "P2002") throw deckRefused("DECK_DUPLICATED_LINE", "Duplicated line")
+                if (err.code === "P2003") throw deckRefused("DECK_UNKNOWN_LANGUAGE", "Unknown language")
             }
             throw err;
         }
@@ -129,10 +130,10 @@ export class DecksService {
 
     private async assertOwnership(deckId: string, userId: string) {
         const deck = await this.prisma.deck.findUnique({ where: { id: deckId } });
-        if (deck === null) throw new NotFoundException(`deck ${deckId} not found`);
+        if (deck === null) throw deckNotFound(deckId);
 
         // Does it belong to the current user ?
-        if (deck.userId !== userId) throw new NotFoundException(`deck ${deckId} not found`);
+        if (deck.userId !== userId) throw deckNotFound(deckId);
     }
 
     private getCodesAndCheckDuplicates(dto: CreateDeckDto): string[] {
@@ -141,7 +142,7 @@ export class DecksService {
         const seen = new Set<string>();
         for (const line of dto.cards) {
             const key = `${line.variantCode}|${line.languageCode}`;
-            if (seen.has(key)) throw new BadRequestException(`Duplicated line: ${line.variantCode} (${line.languageCode})`)
+            if (seen.has(key)) throw deckRefused("DECK_DUPLICATED_LINE", `Duplicated line: ${line.variantCode} (${line.languageCode})`)
             seen.add(key)
         }
 
@@ -157,7 +158,7 @@ export class DecksService {
         const byCode = new Map(variants.map(v => [v.variantCode, v]));
 
         const missing = codes.filter(c => !byCode.has(c))
-        if (missing.length) throw new BadRequestException(`Unknown variant(s): ${missing.join(", ")}`);
+        if (missing.length) throw deckRefused("DECK_UNKNOWN_VARIANT", `Unknown variant(s): ${missing.join(", ")}`);
 
         const leaderVariant = byCode.get(dto.leader.variantCode)!;
 

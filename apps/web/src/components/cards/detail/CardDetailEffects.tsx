@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import type { CardListItemDto } from "@/api/cards"
 import { EffectText } from "./EffectText"
 
@@ -11,19 +12,20 @@ type CardDetailEffectsProps = {
 }
 
 export function CardDetailEffects({ card, lang = "en", requestedLang = lang }: CardDetailEffectsProps) {
+    const { t } = useTranslation()
     if (!card.effect && !card.triggerEffect) return null
 
     return (
         <div className="flex flex-col gap-3">
             {card.effect && (
                 <section className="px-3.5 py-3 bg-card border border-border">
-                    <h3 className="text-sm text-muted-foreground font-medium mb-1.5">Effect</h3>
+                    <h3 className="text-sm text-muted-foreground font-medium mb-1.5">{t("cards.effect")}</h3>
                     <p className="text-[12.5px] leading-[1.55] whitespace-pre-line"><EffectText text={card.effect} lang={lang} requestedLang={requestedLang} /></p>
                 </section>
             )}
             {card.triggerEffect && (
                 <section className="px-3.5 py-3 bg-card border border-border">
-                    <h3 className="text-sm text-muted-foreground font-medium mb-1.5">Trigger</h3>
+                    <h3 className="text-sm text-muted-foreground font-medium mb-1.5">{t("cards.trigger")}</h3>
                     <p className="text-[12.5px] leading-[1.55] whitespace-pre-line"><EffectText text={card.triggerEffect} lang={lang} requestedLang={requestedLang} /></p>
                 </section>
             )}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { useDeckDetail } from "@/lib/hooks/useDeckDetail"
 import { idColorStyle } from "@/lib/idStyle"
@@ -5,6 +6,7 @@ import { useNavigate, useParams } from "react-router"
 import { DeckCardDetail } from "./DeckCardDetail"
 
 export function DeckCardSheet() {
+    const { t } = useTranslation()
     const { id, variantCode } = useParams<{ id: string; variantCode: string }>()
     const navigate = useNavigate()
 
@@ -26,9 +28,9 @@ export function DeckCardSheet() {
                 style={card ? idColorStyle(card.colors) : undefined}
             >
                 <div className="flex-1 overflow-y-auto pt-8 sm:pt-0">
-                {isPending && <div className="p-6 text-muted-foreground">Chargement…</div>}
+                {isPending && <div className="p-6 text-muted-foreground">{t("common.loading")}</div>}
                 {!isPending && !card && (
-                    <div className="p-6 text-destructive">Carte introuvable dans ce deck.</div>
+                    <div className="p-6 text-destructive">{t("deck.cardNotFound")}</div>
                 )}
                 {card && (
                     <div key={variantCode} className="flex flex-col gap-5 p-6 animate-in fade-in-50 duration-200">

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
@@ -15,6 +16,7 @@ type IllustrationPickerProps = {
 
 export function IllustrationPicker({ lines, line, onChange }: IllustrationPickerProps) {
     const { lang } = useCardsFilter()
+    const { t } = useTranslation()
     const { card, variantCode, quantity } = line
 
     if (card.variants.length < 2) return null
@@ -22,14 +24,14 @@ export function IllustrationPicker({ lines, line, onChange }: IllustrationPicker
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button type="button" variant="outline" size="icon-sm" title="Changer l'illustration" aria-label={`Changer l'illustration de ${card.name} (${variantCode})`}>
+                <Button type="button" variant="outline" size="icon-sm" title={t("editor.changeIllustration")} aria-label={t("editor.changeIllustrationOf", { name: card.name, variant: variantCode })}>
                     <HugeiconsIcon icon={Image01Icon} strokeWidth={2} />
                 </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-lg">
                 <DialogHeader>
-                    <DialogTitle>Illustrations de {card.name}</DialogTitle>
-                    <DialogDescription>Cliquez sur une illustration pour y passer un exemplaire de {variantCode}.</DialogDescription>
+                    <DialogTitle>{t("editor.illustrationsOf", { name: card.name })}</DialogTitle>
+                    <DialogDescription>{t("editor.illustrationHint", { variant: variantCode })}</DialogDescription>
                 </DialogHeader>
                 <ul className="grid grid-cols-3 gap-3 max-h-[65vh] overflow-y-auto p-1">
                     {card.variants.map((variant) => {
@@ -40,7 +42,7 @@ export function IllustrationPicker({ lines, line, onChange }: IllustrationPicker
                                 <button
                                     type="button"
                                     disabled={current}
-                                    aria-label={`Passer un exemplaire sur ${variant.variantCode}, ${copies} dans le deck`}
+                                    aria-label={t("editor.moveOne", { variant: variant.variantCode, count: copies })}
                                     onClick={() => onChange(variantCode, variant.variantCode, 1)}
                                     className={`relative aspect-[0.715/1] overflow-hidden rounded-[var(--radius-game-card)] border-2 bg-muted enabled:cursor-pointer ${current ? "border-primary ring-2 ring-primary" : "border-border"}`}
                                 >
@@ -51,7 +53,7 @@ export function IllustrationPicker({ lines, line, onChange }: IllustrationPicker
                                 <span className="code text-center">{variant.variantCode}</span>
                                 {!current && quantity > 1 && (
                                     <Button type="button" variant="outline" size="xs" onClick={() => onChange(variantCode, variant.variantCode, quantity)}>
-                                        Les {quantity} exemplaires
+                                        {t("editor.moveAll", { count: quantity })}
                                     </Button>
                                 )}
                             </li>

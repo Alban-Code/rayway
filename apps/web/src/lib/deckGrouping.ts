@@ -11,17 +11,11 @@ export type StatsCard = Pick<DeckCardDto, "category" | "cost" | "counterAmount" 
 // counts as 0, as in the catalogue filter. Off-values stay out of the breakdown.
 const COUNTER_VALUES = [0, 1000, 2000] as const;
 
-export const CATEGORY_LABELS: Record<string, string> = {
-    Character: "Personnages",
-    Event: "Events",
-    Stage: "Stages",
-};
-
 function byCostThenName(a: DeckCardDto, b: DeckCardDto) {
     return (a.cost ?? Infinity) - (b.cost ?? Infinity) || a.name.localeCompare(b.name);
 }
 
-export function groupByCategory(cards: DeckCardDto[]): Array<{ category: Category, cards: DeckCardDto[] }> {
+export function groupByCategory(cards: DeckCardDto[]): Array<{ category: DeckCategory, cards: DeckCardDto[] }> {
 
     const grouped = new Map<Category, DeckCardDto[]>()
     for (const card of cards) {

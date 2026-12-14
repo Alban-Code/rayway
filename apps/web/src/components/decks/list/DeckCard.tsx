@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import type { DeckListItemDto } from "@/api/decks"
 import { DeleteDeckButton } from "@/components/decks/DeleteDeckButton"
 import { COLOR_VARS } from "@/lib/cardColors"
@@ -10,6 +11,7 @@ type DeckCardProps = {
 }
 
 export function DeckCard({ deck }: DeckCardProps) {
+    const { t } = useTranslation()
     const imageUrl = deck.leader.imageUrl
     const style = {
         ...idColorStyle(deck.leader.colors),
@@ -24,7 +26,7 @@ export function DeckCard({ deck }: DeckCardProps) {
                 <div className="deck-tile__body">
                     <div className="deck-tile__title-row">
                         <h3 className="deck-tile__name">{deck.name}</h3>
-                        {deck.isPublic && <span className="deck-tile__badge">Public</span>}
+                        {deck.isPublic && <span className="deck-tile__badge">{t("deck.public")}</span>}
                     </div>
                     {deck.description && <p className="deck-tile__desc">{deck.description}</p>}
                     <div className="deck-tile__footer">

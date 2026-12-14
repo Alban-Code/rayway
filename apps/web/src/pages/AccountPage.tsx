@@ -1,8 +1,10 @@
+import { useTranslation } from "react-i18next"
 import { useSession, signOut } from "@/lib/auth-client";
 import { useNavigate } from "react-router";
 import { useState } from "react";
 
 export function AccountPage() {
+    const { t, i18n } = useTranslation()
     const { data: session, isPending } = useSession();
     const navigate = useNavigate()
     const [isSigningOut, setIsSigningOut] = useState(false)
@@ -16,32 +18,32 @@ export function AccountPage() {
     }
 
     if (isPending) {
-        return <div className="account-page" aria-busy="true"><div className="muted">Loading…</div></div>
+        return <div className="account-page" aria-busy="true"><div className="muted">{t("common.loading")}</div></div>
     }
 
     const user = session!.user
 
     return (
         <div className="account-page">
-            <h1>Account</h1>
+            <h1>{t("account.title")}</h1>
 
             <div className="panel">
                 <div className="account-row">
-                    <span className="k">Name</span>
+                    <span className="k">{t("account.name")}</span>
                     <span className="v">{user.name}</span>
                 </div>
                 <div className="account-row">
-                    <span className="k">Email</span>
+                    <span className="k">{t("account.email")}</span>
                     <span className="v">{user.email}</span>
                 </div>
                 <div className="account-row">
-                    <span className="k">Verified</span>
-                    <span className="v">{user.emailVerified ? "Yes" : "No"}</span>
+                    <span className="k">{t("account.verified")}</span>
+                    <span className="v">{user.emailVerified ? t("account.yes") : t("account.no")}</span>
                 </div>
                 <div className="account-row">
-                    <span className="k">Member since</span>
+                    <span className="k">{t("account.memberSince")}</span>
                     <span className="v">
-                        {new Date(user.createdAt).toLocaleDateString()}
+                        {new Date(user.createdAt).toLocaleDateString(i18n.language)}
                     </span>
                 </div>
             </div>
@@ -53,7 +55,7 @@ export function AccountPage() {
                     onClick={handleSignOut}
                     disabled={isSigningOut}
                 >
-                    {isSigningOut ? "Signing out…" : "Sign out"}
+                    {isSigningOut ? t("account.signingOut") : t("nav.signOut")}
                 </button>
             </div>
         </div>

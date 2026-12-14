@@ -1,5 +1,6 @@
+import { useTranslation } from "react-i18next"
 import type { CSSProperties } from "react"
-import { CATEGORY_LABELS, categoryCounts, counterHistogram, type StatsCard } from "@/lib/deckGrouping"
+import { categoryCounts, counterHistogram, type StatsCard } from "@/lib/deckGrouping"
 import { CostCurve } from "./CostCurve"
 
 const CATEGORIES = ["Character", "Event", "Stage"] as const
@@ -9,6 +10,7 @@ type DeckStatsProps = {
 }
 
 export function DeckStats({ cards }: DeckStatsProps) {
+    const { t } = useTranslation()
     const categories = categoryCounts(cards)
     const counters = counterHistogram(cards)
     const withCounter = counters.reduce((n, b) => n + (b.value > 0 ? b.count : 0), 0)
@@ -17,14 +19,14 @@ export function DeckStats({ cards }: DeckStatsProps) {
     return (
         <div className="deck-stats">
             <section className="deck-stats__section">
-                <h2 className="deck-stats__title">Courbe de coût</h2>
+                <h2 className="deck-stats__title">{t("deck.costCurve")}</h2>
                 <CostCurve cards={cards} />
             </section>
 
             <section className="deck-stats__section">
                 <h2 className="deck-stats__title">
-                    Répartition
-                    <span className="deck-stats__total">{total} cartes</span>
+                    {t("deck.breakdown")}
+                    <span className="deck-stats__total">{t("deck.cards", { count: total })}</span>
                 </h2>
                 <div className="deck-split" aria-hidden="true">
                     {CATEGORIES.map((c, i) => (
@@ -35,9 +37,9 @@ export function DeckStats({ cards }: DeckStatsProps) {
                     {CATEGORIES.map((c, i) => (
                         <li key={c} className="deck-split__row" style={{ '--i': i } as CSSProperties}>
                             <span className="deck-split__swatch" aria-hidden="true" />
-                            <span className="deck-split__label">{CATEGORY_LABELS[c]}</span>
+                            <span className="deck-split__label">{t(`game.categoriesPlural.${c}`)}</span>
                             <span className="deck-split__value">{categories[c]}</span>
-                            <span className="deck-split__pct">{total ? Math.round((categories[c] / total) * 100) : 0} %</span>
+                            <span className="deck-split__pct">{t("deck.percent", { value: total ? Math.round((categories[c] / total) * 100) : 0 })}</span>
                         </li>
                     ))}
                 </ul>
@@ -45,8 +47,8 @@ export function DeckStats({ cards }: DeckStatsProps) {
 
             <section className="deck-stats__section">
                 <h2 className="deck-stats__title">
-                    Counters
-                    <span className="deck-stats__total">{withCounter} cartes avec counter</span>
+                    {t("deck.counters")}
+                    <span className="deck-stats__total">{t("deck.withCounter", { count: withCounter })}</span>
                 </h2>
                 <div className="deck-split" aria-hidden="true">
                     {counters.map((b, i) => (
@@ -59,7 +61,7 @@ export function DeckStats({ cards }: DeckStatsProps) {
                             <span className="deck-split__swatch" aria-hidden="true" />
                             <span className="deck-split__label">{bucket.value === 0 ? "0" : `+${bucket.value}`}</span>
                             <span className="deck-split__value">{bucket.count}</span>
-                            <span className="deck-split__pct">{total ? Math.round((bucket.count / total) * 100) : 0} %</span>
+                            <span className="deck-split__pct">{t("deck.percent", { value: total ? Math.round((bucket.count / total) * 100) : 0 })}</span>
                         </li>
                     ))}
                 </ul>

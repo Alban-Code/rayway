@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
@@ -9,18 +10,19 @@ type ChangeLeaderDialogProps = {
 }
 
 export function ChangeLeaderDialog({ leaderName, cardCount, onConfirm, onCancel }: ChangeLeaderDialogProps) {
+    const { t } = useTranslation()
     return (
         <Dialog open onOpenChange={(open) => { if (!open) onCancel() }}>
             <DialogContent showCloseButton={false}>
                 <DialogHeader>
-                    <DialogTitle>Changer de Leader ?</DialogTitle>
+                    <DialogTitle>{t("editor.changeLeaderTitle")}</DialogTitle>
                     <DialogDescription>
-                        {leaderName} mènera le deck, qui repart de zéro : {cardCount > 1 ? `ses ${cardCount} cartes seront retirées` : "sa carte sera retirée"}. Le nom du deck est conservé.
+                        {t("editor.changeLeaderDescription", { name: leaderName, count: cardCount })}
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                    <Button variant="outline" onClick={onCancel}>Annuler</Button>
-                    <Button variant="destructive" onClick={onConfirm}>Vider et changer</Button>
+                    <Button variant="outline" onClick={onCancel}>{t("common.cancel")}</Button>
+                    <Button variant="destructive" onClick={onConfirm}>{t("editor.emptyAndChange")}</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

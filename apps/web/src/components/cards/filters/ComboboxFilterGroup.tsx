@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
 
 type ComboboxFilterGroupProps<T> = {
@@ -12,7 +13,8 @@ type ComboboxFilterGroupProps<T> = {
     popupContainer?: HTMLElement | null
 }
 
-export function ComboboxFilterGroup<T>({ items, value, onValueChange, itemToLabel, itemKey, placeholder = "Search...", emptyMessage = "No results found", popupContainer }: ComboboxFilterGroupProps<T>) {
+export function ComboboxFilterGroup<T>({ items, value, onValueChange, itemToLabel, itemKey, placeholder, emptyMessage, popupContainer }: ComboboxFilterGroupProps<T>) {
+    const { t } = useTranslation()
     return (
         <Combobox
             multiple
@@ -23,9 +25,9 @@ export function ComboboxFilterGroup<T>({ items, value, onValueChange, itemToLabe
             itemToStringLabel={itemToLabel}
             isItemEqualToValue={(a, b) => itemKey(a) === itemKey(b)}
         >
-            <ComboboxInput placeholder={placeholder} />
+            <ComboboxInput placeholder={placeholder ?? t("filters.searchPlaceholder")} />
             <ComboboxContent container={popupContainer}>
-                <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
+                <ComboboxEmpty>{emptyMessage ?? t("filters.noResults")}</ComboboxEmpty>
                 <ComboboxList>
                     {(item: T) => (
                         <ComboboxItem key={itemKey(item)} value={item}>

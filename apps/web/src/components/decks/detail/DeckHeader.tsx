@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import type { DeckDetailDto } from "@/api/decks"
 import { DeleteDeckButton } from "@/components/decks/DeleteDeckButton"
 import { Button } from "@/components/ui/button"
@@ -11,6 +12,7 @@ type DeckHeaderProps = {
 }
 
 export function DeckHeader({ deck }: DeckHeaderProps) {
+    const { t } = useTranslation()
     const { leader } = deck
     const navigate = useNavigate()
     const cardCount = deck.cards.reduce((total, card) => total + card.quantity, 0)
@@ -26,9 +28,9 @@ export function DeckHeader({ deck }: DeckHeaderProps) {
             <div className="deck-header__body">
                 <div className="deck-header__title-row">
                     <h1 className="deck-header__name">{deck.name}</h1>
-                    {deck.isPublic && <span className="deck-header__badge">Public</span>}
+                    {deck.isPublic && <span className="deck-header__badge">{t("deck.public")}</span>}
                 </div>
-                <p className="deck-header__leader">Leader: {leader.name}</p>
+                <p className="deck-header__leader">{t("deck.leader", { name: leader.name })}</p>
                 {deck.description && <p className="deck-header__desc">{deck.description}</p>}
                 <div className="deck-header__meta">
                     <div className="deck-header__pips">
@@ -44,7 +46,7 @@ export function DeckHeader({ deck }: DeckHeaderProps) {
                     <div className="ml-auto flex items-center gap-2">
                         <Button asChild variant="outline" size="sm">
                             {/* L'éditeur s'ouvre dans la langue du deck. */}
-                            <Link to={{ pathname: `/decks/${deck.id}/edit`, search: deck.languageCode === "en" ? "" : `?lang=${deck.languageCode}` }}>Modifier</Link>
+                            <Link to={{ pathname: `/decks/${deck.id}/edit`, search: `?lang=${deck.languageCode}` }}>{t("deck.edit")}</Link>
                         </Button>
                         <DeleteDeckButton
                             deckId={deck.id}

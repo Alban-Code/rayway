@@ -1,10 +1,12 @@
 import { ApiError } from "@/api/client";
+import { en } from "@/i18n/locales/en";
+import type { ParseKeys } from "i18next";
 import type { CreateDeckDto, DeckLeaderInputDto } from "@/api/decks";
 import type { DeckLine } from "@/lib/deckEditing";
 import { z } from "zod";
 
 export const deckFieldsSchema = z.object({
-    name: z.string().trim().min(1, "Donnez un nom à votre deck"),
+    name: z.string().trim().min(1, "validation.deckName" satisfies ParseKeys),
     description: z.string().trim(),
 })
 
@@ -33,10 +35,11 @@ export function isSameDeck(a: CreateDeckDto, b: CreateDeckDto) {
     return comparable(a) === comparable(b)
 }
 
-export function saveErrorMessage(error: unknown) {
+export function saveErrorKey(error: unknown): ParseKeys {
     // fetch ne lève qu'en cas de panne réseau : toute réponse de l'API arrive en ApiError.
-    if (!(error instanceof ApiError)) return "Impossible de joindre le serveur. Vérifiez votre connexion, puis réessayez."
-    if (error.status === 401) return "Votre session a expiré. Reconnectez-vous dans un autre onglet, puis réessayez."
-    if (error.status >= 500) return "Le serveur a rencontré une erreur. Réessayez dans un instant."
-    return error.message
+    if (!(error instanceof ApiError)) return "errors.network"
+    if (error.status === 401) return "errors.sessionExpired"
+    if (error.status >= 500) return "errors.server"
+    const code = (error.body as { code?: string } | null | undefined)?.code
+    return code && code in en.errors.deck ? `errors.deck.${code as keyof typeof en.errors.deck}` : "errors.requestRefused"
 }

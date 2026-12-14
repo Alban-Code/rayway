@@ -1,6 +1,6 @@
 import type { CardListItemDto } from "@/api/cards";
 import { ApiError } from "@/api/client";
-import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, saveErrorMessage } from "./deckDraft";
+import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, saveErrorKey } from "./deckDraft";
 import type { DeckLine } from "./deckEditing";
 
 describe("defaultDeckName", () => {
@@ -70,20 +70,26 @@ describe("deckFieldsSchema", () => {
     });
 });
 
-describe("saveErrorMessage", () => {
-    it("reprend la raison donnée par l'API", () => {
-        expect(saveErrorMessage(new ApiError(400, "Leader card must be a leader"))).toBe("Leader card must be a leader");
+describe("saveErrorKey", () => {
+    it("traduit la raison que l'API désigne par son code", () => {
+        const error = new ApiError(400, "Cannot have a deck with more than 50 cards", { code: "DECK_TOO_LARGE" });
+        expect(saveErrorKey(error)).toBe("errors.deck.DECK_TOO_LARGE");
+    });
+
+    it("reste générique pour un refus sans code connu, sans montrer le message du serveur", () => {
+        expect(saveErrorKey(new ApiError(400, "name should not be empty"))).toBe("errors.requestRefused");
+        expect(saveErrorKey(new ApiError(400, "?", { code: "NEW_CODE" }))).toBe("errors.requestRefused");
     });
 
     it("demande de se reconnecter quand la session a expiré", () => {
-        expect(saveErrorMessage(new ApiError(401, "Unauthorized"))).toBe("Votre session a expiré. Reconnectez-vous dans un autre onglet, puis réessayez.");
+        expect(saveErrorKey(new ApiError(401, "Unauthorized"))).toBe("errors.sessionExpired");
     });
 
     it("ne montre pas le message brut d'une panne du serveur", () => {
-        expect(saveErrorMessage(new ApiError(500, "Internal server error"))).toBe("Le serveur a rencontré une erreur. Réessayez dans un instant.");
+        expect(saveErrorKey(new ApiError(500, "Internal server error"))).toBe("errors.server");
     });
 
     it("signale un serveur injoignable", () => {
-        expect(saveErrorMessage(new TypeError("Failed to fetch"))).toBe("Impossible de joindre le serveur. Vérifiez votre connexion, puis réessayez.");
+        expect(saveErrorKey(new TypeError("Failed to fetch"))).toBe("errors.network");
     });
 });

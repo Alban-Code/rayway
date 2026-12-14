@@ -1,9 +1,11 @@
+import { useTranslation } from "react-i18next"
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter";
 import { useDebounce } from "@/lib/hooks/useDebounce";
 import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 
 export function CardSearch() {
+    const { t } = useTranslation()
     const { q, setSearch } = useCardsFilter()
     const [text, setText] = useState(q)
     const [prevQ, setPrevQ] = useState(q)
@@ -24,6 +26,6 @@ export function CardSearch() {
     useEffect(() => { search(debounced) }, [debounced])
 
     return (
-        <Input aria-label="Search" value={text} onChange={(e) => setText(e.target.value)} onBlur={() => search(text)} />
+        <Input aria-label={t("filters.search")} value={text} onChange={(e) => setText(e.target.value)} onBlur={() => search(text)} />
     )
 }

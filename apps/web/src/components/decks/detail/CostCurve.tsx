@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { costHistogram, type StatsCard } from "@/lib/deckGrouping"
 import {
     ChartContainer,
@@ -7,17 +8,17 @@ import {
 } from "@/components/ui/chart"
 import { Bar, BarChart, XAxis } from "recharts"
 
-// The tallest bars are red, the others grey (the fill comes with each entry).
-const chartConfig = {
-    count: { label: "Cartes", color: "var(--color-accent)" },
-} satisfies ChartConfig
-
 type CostCurveProps = {
     cards: StatsCard[]
 }
 
 export function CostCurve({ cards }: CostCurveProps) {
+    const { t } = useTranslation()
+    const chartConfig = {
+        count: { label: t("deck.curveSeries"), color: "var(--color-accent)" },
+    } satisfies ChartConfig
     const buckets = costHistogram(cards)
+    // The tallest bars are red, the others grey (the fill comes with each entry).
     const peak = Math.max(...buckets.map((bucket) => bucket.count))
     const data = buckets.map((bucket) => ({ ...bucket, fill: bucket.count === peak ? "var(--color-accent)" : "var(--color-grey)" }))
 

@@ -1,3 +1,6 @@
+import { useTranslation } from "react-i18next"
+import type { ParseKeys } from "i18next"
+import { authErrorKey } from "@/lib/authErrors"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useNavigate } from "react-router"
@@ -18,13 +21,14 @@ function pwScore(p: string): 0 | 1 | 2 | 3 | 4 {
 const LVL_LABEL = ["empty", "weak", "fair", "good", "strong"] as const;
 
 export function SignUpForm() {
+    const { t } = useTranslation()
     const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm<SignUpInput>({ resolver: zodResolver(signUpSchema) })
 
     const password = watch("password", "")
     const score = pwScore(password)
 
     const navigate = useNavigate()
-    const [serverError, setServerError] = useState<string | null>(null)
+    const [serverError, setServerError] = useState<ParseKeys | null>(null)
 
     async function onSubmit(values: SignUpInput) {
         setServerError(null);
@@ -32,7 +36,7 @@ export function SignUpForm() {
         const { error } = await signUp.email({ email: values.email, name: values.name, password: values.password })
 
         if (error) {
-            setServerError(error.message ?? "Sign-up failed");
+            setServerError(authErrorKey(error, "errors.signUp"));
             return;
         }
 
@@ -42,25 +46,25 @@ export function SignUpForm() {
     return (
         <form className="field-group" onSubmit={handleSubmit(onSubmit)} noValidate>
             <div className="field">
-                <div className="lbl">Name</div>
+                <div className="lbl">{t("auth.name")}</div>
                 <div className={`input ${errors.name ? "has-error" : ""}`}>
                     <User size={14} />
-                    <input type="text" autoComplete="name" placeholder="Monkey D. Luffy" {...register("name")} />
+                    <input type="text" autoComplete="name" placeholder={t("auth.namePlaceholder")} {...register("name")} />
                 </div>
-                {errors.name && <div className="help err">{errors.name.message}</div>}
+                {errors.name && <div className="help err">{t(errors.name.message as ParseKeys)}</div>}
             </div>
 
             <div className="field">
-                <div className="lbl">Email</div>
+                <div className="lbl">{t("auth.email")}</div>
                 <div className={`input ${errors.email ? "has-error" : ""}`}>
                     <Mail size={14} />
-                    <input type="email" autoComplete="email" placeholder="you@grandline.com" {...register("email")} />
+                    <input type="email" autoComplete="email" placeholder={t("auth.emailPlaceholder")} {...register("email")} />
                 </div>
-                {errors.email && <div className="help err">{errors.email.message}</div>}
+                {errors.email && <div className="help err">{t(errors.email.message as ParseKeys)}</div>}
             </div>
 
             <div className="field">
-                <div className="lbl">Password</div>
+                <div className="lbl">{t("auth.password")}</div>
                 <div className={`input ${errors.password ? "has-error" : ""}`}>
                     <Lock size={14} />
                     <input
@@ -78,18 +82,18 @@ export function SignUpForm() {
                         <div className="b" />
                     </div>
                     <div className="lbl-row">
-                        <span className="l">strength</span>
-                        <span className="r">{LVL_LABEL[score]}</span>
+                        <span className="l">{t("auth.strength")}</span>
+                        <span className="r">{t(`auth.strengthLevels.${LVL_LABEL[score]}`)}</span>
                     </div>
                 </div>
 
-                {errors.password && <div className="help err">{errors.password.message}</div>}
+                {errors.password && <div className="help err">{t(errors.password.message as ParseKeys)}</div>}
             </div>
 
-            {serverError && <div className="help err">{serverError}</div>}
+            {serverError && <div className="help err">{t(serverError)}</div>}
 
             <button type="submit" className="submit-btn" disabled={isSubmitting}>
-                {isSubmitting ? "Creating the account" : <>Create account <ArrowRight size={14} /></>}
+                {isSubmitting ? t("auth.creatingAccount") : <>{t("auth.createAccount")} <ArrowRight size={14} /></>}
             </button>
         </form>
     )
