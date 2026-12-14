@@ -42,9 +42,10 @@ type CardCatalogProps = {
     thumbState?: (card: CardListItemDto) => ThumbState
     className?: string
     gridClassName?: string
+    readingPreview?: boolean
 }
 
-export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbState, className, gridClassName }: CardCatalogProps) {
+export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbState, className, gridClassName, readingPreview }: CardCatalogProps) {
     const filters = useCardsFilter(imposed)
     const { data, isPending, isError } = useCards({ limit: filters.size, colors: filters.searched.colors, category: filters.searched.category, page: filters.page, q: filters.q, lang: filters.lang, attribute: filters.attribute, types: filters.types, costs: filters.costs, counters: filters.counters })
     const totalPages = data ? Math.ceil(data.total / data.limit) : 0
@@ -99,7 +100,7 @@ export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbSt
                     ) : isError ? (
                         <p className="text-destructive text-center p-10">Could not load cards</p>
                     ) : (
-                        <CardGrid cards={data} requestedLang={filters.lang} onCardClick={onCardClick} thumbState={thumbState} className={gridClassName} />
+                        <CardGrid cards={data} requestedLang={filters.lang} onCardClick={onCardClick} thumbState={thumbState} className={gridClassName} readingPreview={readingPreview} />
                     )}
                 </div>
                 {totalPages > 1 && (

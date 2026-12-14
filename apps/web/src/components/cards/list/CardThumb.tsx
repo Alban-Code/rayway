@@ -6,6 +6,8 @@ import { Link, useLocation } from "react-router"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { CardDetailPreview } from "@/components/cards/detail/CardDetailPreview"
 import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
+import { CardReadingPreview } from "./CardReadingPreview"
+import { hasEffectText } from "@/lib/renderEffects"
 
 // Ce qu'une page ajoute à une vignette cliquable.
 export type ThumbState = {
@@ -20,9 +22,11 @@ type CardThumbProps = ThumbState & {
     requestedLang: string
     // Remplace l'ouverture du détail.
     onClick?: (card: CardListItemDto) => void
+    // Survol limité à la lecture de l'effet, pour parcourir la grille sans gêne.
+    readingPreview?: boolean
 }
 
-export function CardThumb({ card, requestedLang, onClick, label, badge, disabled }: CardThumbProps) {
+export function CardThumb({ card, requestedLang, onClick, label, badge, disabled, readingPreview }: CardThumbProps) {
 
     const imageUrl = card.variants[0]?.imageUrl
     const style = {
@@ -41,19 +45,31 @@ export function CardThumb({ card, requestedLang, onClick, label, badge, disabled
     )
 
 
+    const tile = onClick ? (
+        <button type="button" aria-label={label ?? card.name} aria-disabled={disabled} onClick={() => onClick(card)} className="card-tile w-full aria-disabled:cursor-not-allowed aria-disabled:opacity-60" style={style}>
+            {face}
+        </button>
+    ) : (
+        <Link to={{ pathname: `/cards/${card.code}`, search: location.search }} className="card-tile" style={style}>
+            {face}
+        </Link>
+    )
+
+    if (readingPreview) {
+        // Sans texte à lire, pas d'aperçu.
+        if (!hasEffectText(card.effect) && !hasEffectText(card.triggerEffect)) return tile
+
+        return (
+            <HoverCard openDelay={150} closeDelay={0}>
+                <HoverCardTrigger asChild>{tile}</HoverCardTrigger>
+                <CardReadingPreview card={card} />
+            </HoverCard>
+        )
+    }
+
     return (
         <HoverCard openDelay={300} closeDelay={100}>
-            <HoverCardTrigger asChild>
-                {onClick ? (
-                    <button type="button" aria-label={label ?? card.name} aria-disabled={disabled} onClick={() => onClick(card)} className="card-tile w-full aria-disabled:cursor-not-allowed aria-disabled:opacity-60" style={style}>
-                        {face}
-                    </button>
-                ) : (
-                    <Link to={{ pathname: `/cards/${card.code}`, search: location.search }} className="card-tile" style={style}>
-                        {face}
-                    </Link>
-                )}
-            </HoverCardTrigger>
+            <HoverCardTrigger asChild>{tile}</HoverCardTrigger>
             <HoverCardContent side="right"
                 align="start"
                 sideOffset={8}

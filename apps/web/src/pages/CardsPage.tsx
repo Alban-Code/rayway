@@ -9,6 +9,7 @@ export function CardsPage() {
         <>
             <CardCatalog
                 title="Cards"
+                readingPreview
                 className={cn("transition-[padding] duration-300 ease-out", isDetailOpen && "sm:pr-[min(100vw,42rem)]")}
             />
             <Outlet />

@@ -29,6 +29,9 @@
   --id-red: oklch(58% 0.2 25); --id-green: oklch(62% 0.16 150); --id-blue: oklch(56% 0.16 245);
   --id-purple: oklch(52% 0.18 305); --id-black: oklch(68% 0.02 280); --id-yellow: oklch(84% 0.16 95);
 
+  /* Keyword labels, as printed on the cards. */
+  --kw-timing: #1873ae; --kw-once: #c93a5b; --kw-counter: #cc1f26; --kw-trigger: #fde31c; --kw-ability: #e4721c;
+
   /* Faces: Syne for heads only, Onest for everything else, JetBrains Mono for codes and counts */
   --font-display: "Syne", ui-sans-serif, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
   --font-outlier: "JetBrains Mono", ui-monospace, monospace;
