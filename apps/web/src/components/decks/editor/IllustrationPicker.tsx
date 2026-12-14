@@ -42,11 +42,11 @@ export function IllustrationPicker({ lines, line, onChange }: IllustrationPicker
                                     disabled={current}
                                     aria-label={`Passer un exemplaire sur ${variant.variantCode}, ${copies} dans le deck`}
                                     onClick={() => onChange(variantCode, variant.variantCode, 1)}
-                                    className={`relative aspect-[0.715/1] overflow-hidden border-2 bg-muted enabled:cursor-pointer ${current ? "border-primary ring-2 ring-primary" : "border-foreground"}`}
+                                    className={`relative aspect-[0.715/1] overflow-hidden rounded-[var(--radius-game-card)] border-2 bg-muted enabled:cursor-pointer ${current ? "border-primary ring-2 ring-primary" : "border-border"}`}
                                 >
                                     {variant.imageUrl && <img src={variant.imageUrl} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />}
                                     <LangFallbackBadge requested={lang} served={[variant.language]} className="absolute top-1 left-1" />
-                                    {copies > 0 && <span className="code absolute bottom-1 right-1 bg-foreground text-background text-sm font-semibold px-1.5">×{copies}</span>}
+                                    {copies > 0 && <span className="code absolute bottom-1 right-1 rounded-full bg-primary text-primary-foreground text-sm font-semibold px-2">×{copies}</span>}
                                 </button>
                                 <span className="code text-center">{variant.variantCode}</span>
                                 {!current && quantity > 1 && (

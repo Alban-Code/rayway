@@ -17,6 +17,11 @@ export function DeckStats({ cards }: DeckStatsProps) {
     return (
         <div className="deck-stats">
             <section className="deck-stats__section">
+                <h2 className="deck-stats__title">Courbe de coût</h2>
+                <CostCurve cards={cards} />
+            </section>
+
+            <section className="deck-stats__section">
                 <h2 className="deck-stats__title">
                     Répartition
                     <span className="deck-stats__total">{total} cartes</span>
@@ -36,11 +41,6 @@ export function DeckStats({ cards }: DeckStatsProps) {
                         </li>
                     ))}
                 </ul>
-            </section>
-
-            <section className="deck-stats__section">
-                <h2 className="deck-stats__title">Courbe de coût</h2>
-                <CostCurve cards={cards} />
             </section>
 
             <section className="deck-stats__section">

@@ -18,7 +18,7 @@ export function CardDetailVariants({ card, requestedLang }: CardDetailVariantsPr
                 {card.variants.map(v => (
                     <li
                         key={v.variantCode}
-                        className="group relative aspect-[0.715/1] overflow-hidden border-2 border-foreground bg-background"
+                        className="group relative aspect-[0.715/1] overflow-hidden rounded-[var(--radius-game-card)] border border-border bg-background"
                         title={[v.variantCode, v.variantType, v.isPromo && 'Promo', v.isStarter && 'Starter'].filter(Boolean).join(', ')}
                     >
                         {v.imageUrl ? (
@@ -32,7 +32,7 @@ export function CardDetailVariants({ card, requestedLang }: CardDetailVariantsPr
                             <div className="absolute inset-0 bg-muted" />
                         )}
                         <LangFallbackBadge requested={requestedLang} served={[v.language]} className="absolute top-1 left-1" />
-                        <div className="absolute inset-x-0 bottom-0 px-1 py-0.5 bg-foreground text-background text-xs font-medium text-center">
+                        <div className="absolute inset-x-0 bottom-0 px-1 py-0.5 bg-black/80 text-foreground text-xs font-medium text-center">
                             {v.variantType}
                         </div>
                     </li>

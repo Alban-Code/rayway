@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayway - Maquette V1</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap");
+
+:root{
+  /* Palette fournie */
+  --r900:#250902; --r800:#38040e; --r700:#640d14; --r600:#800e13; --r500:#ad2831;
+  /* Un seul fond, des surfaces translucides, des aplats francs : aucun dégradé */
+  --ink:#ececee; --muted:#9a9aa3; --grey:#4a4a52; --dark:#0a090c80;
+  --bg:#100f13; --surface:#ffffff09; --surface-2:#ffffff12; --line:#ffffff1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font:400 14px/1.5 "Onest",system-ui,sans-serif;color:var(--ink);min-height:100vh;padding-bottom:64px}
+h1,h2,.brand{font-family:"Syne",sans-serif;font-weight:700;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--r500);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px}
+.muted{color:var(--muted)}
+
+nav{display:flex;align-items:center;gap:32px;padding:16px 24px;background:var(--dark);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-size:20px;display:flex;align-items:center;gap:8px}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--r500);box-shadow:0 0 12px var(--r500)}
+.links{display:flex;gap:4px;margin:0 auto}
+.links button{padding:6px 16px;border-radius:99px;color:var(--muted)}
+.links button:hover{color:var(--ink)}
+.links button[aria-current]{background:var(--surface-2);color:var(--ink);box-shadow:inset 0 -2px var(--r500)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:12px}
+
+main{max-width:1280px;margin:0 auto;padding:32px 40px}
+.screen{display:none}
+.screen.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+.btn{padding:9px 18px;border-radius:12px;font-weight:500;background:var(--surface-2);transition:.2s}
+.btn:hover{filter:brightness(1.3)}
+.btn.primary{background:var(--r500);color:#fff}
+.btn.primary:hover{filter:brightness(1.12)}
+
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+h1{font-size:30px;line-height:1.15}
+.tags{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--r500);display:inline-block}
+
+#deck .head{padding:28px;border-radius:20px;border:1px solid var(--line);align-items:center;background:var(--r800)}
+#deck .head .muted{color:#ffffffc4}
+#deck .head .dot{background:#fff}
+.who{display:flex;align-items:center;gap:24px}
+.who .leader{width:88px;flex:none}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px}
+
+/* Carte factice : pas d'illustration officielle dans la maquette */
+.card{aspect-ratio:63/88;border-radius:12px;position:relative;overflow:hidden;background:var(--surface-2);
+  border:1px solid var(--line);transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-5px);border-color:var(--r500);box-shadow:0 14px 30px -14px #000}
+.card .art{position:absolute;inset:0;background:hsl(240 5% var(--l))}
+.card b{position:absolute;left:7px;top:7px;width:22px;height:22px;border-radius:50%;background:#0009;display:grid;place-items:center;font:500 11px "JetBrains Mono",monospace}
+.card em{position:absolute;right:7px;bottom:7px;padding:1px 7px;border-radius:99px;background:#000a;font:normal 500 11px "JetBrains Mono",monospace}
+.card u{position:absolute;left:9px;bottom:30px;width:52%;height:5px;border-radius:5px;background:#ffffff40}
+
+.peek{position:fixed;z-index:10;width:280px;padding:16px;border-radius:16px;background:#16141ab8;backdrop-filter:blur(18px) saturate(1.4);border:1px solid #ffffff24;box-shadow:0 24px 60px -12px #000;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(6px);transition:.16s}
+.peek.on{opacity:1;visibility:visible;transform:none}
+.peek h4{font:700 16px/1.25 "Syne",sans-serif}
+.peek .meta{display:flex;justify-content:space-between;color:var(--muted);margin:2px 0 12px}
+.peek dl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.peek dl div{background:var(--surface-2);border-radius:10px;padding:6px 8px}
+.peek dt{font-size:11px;color:var(--muted)}
+.peek dd{font:500 13px "JetBrains Mono",monospace}
+.peek p+p{margin-top:8px}
+.kw{display:inline-block;padding:0 7px;margin-right:4px;border-radius:6px;background:#ffffff1f;font-size:12px;font-weight:600}
+.kw.red{background:var(--r500);color:#fff}
+
+.panel{background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stats{display:grid;gap:14px;position:sticky;top:16px}
+h2{font-size:14px;display:flex;justify-content:space-between;margin-bottom:16px}
+h2 span{font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+.curve{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:120px;align-items:end;text-align:center}
+.curve div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:4px}
+.curve i{display:block;border-radius:6px;background:var(--surface-2);transform-origin:bottom;animation:grow .6s cubic-bezier(.16,1,.3,1) backwards;transition:background .2s}
+.curve i{background:var(--grey)}
+.curve div:hover i,.curve div.peak i{background:var(--r500)}
+@keyframes grow{from{transform:scaleY(0)}}
+.split{display:flex;gap:3px;height:8px;margin-bottom:14px}
+.split i{border-radius:8px;animation:wide .6s cubic-bezier(.16,1,.3,1) backwards;transform-origin:left}
+@keyframes wide{from{transform:scaleX(0)}}
+.row{display:flex;align-items:center;gap:10px;padding:3px 0}
+.row i{width:8px;height:8px;border-radius:3px}
+.row span:last-child{margin-left:auto}
+
+body:has(#cards.on){padding-bottom:0}
+body:has(#cards.on) main{max-width:none;padding:0}
+.catalog{display:grid;grid-template-columns:250px minmax(0,1fr)}
+.filters{background:var(--surface);backdrop-filter:blur(14px);border-right:1px solid var(--line);padding:24px 20px;position:sticky;top:0;height:100vh;overflow:auto;align-self:start}
+.results{padding:32px;min-width:0}
+.search{width:100%;padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid transparent}
+.search:focus{border-color:var(--r500);outline:0}
+.filters h3{font-size:12px;font-weight:500;color:var(--muted);margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:4px 12px;border-radius:99px;border:1px solid var(--line);display:flex;align-items:center;gap:6px;transition:.2s}
+.chips button:hover{border-color:var(--r500)}
+.chips button[aria-pressed="true"]{background:#ad283133;border-color:var(--r500)}
+
+.auth{backdrop-filter:blur(14px);display:grid;grid-template-columns:1.1fr 1fr;min-height:540px;max-width:1040px;margin:0 auto;border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.hero{position:relative;min-height:300px;overflow:hidden;border-right:1px solid var(--line);background:var(--r800)}
+.hero .logo .muted{color:#ffffffc4}
+.hero .logo{position:absolute;left:36px;bottom:32px}
+.fan{position:absolute;left:50%;top:44%;width:120px}
+.fan .card{position:absolute;width:120px;top:-84px;left:-60px;box-shadow:0 24px 40px -16px #000a;animation:float 6s ease-in-out infinite;rotate:var(--rot);translate:var(--tx) 0}
+@keyframes float{50%{transform:translateY(-14px)}}
+.form{padding:48px;display:flex;flex-direction:column;justify-content:center;gap:14px;width:100%;max-width:440px;margin:auto}
+.form label{display:grid;gap:6px;color:var(--muted);font-size:13px}
+.form a{color:var(--ink);text-decoration-color:var(--r500);text-underline-offset:4px}
+
+@media (max-width:900px){
+  nav{padding:16px 20px;gap:12px} main{padding:12px 20px}
+  .catalog{grid-template-columns:200px minmax(0,1fr)} .results{padding:20px}
+}
+@media (max-width:560px){ .catalog{grid-template-columns:150px minmax(0,1fr)} .filters{padding:16px 10px} }
+@media (max-width:640px){ .deck,.auth{grid-template-columns:minmax(0,1fr)} .stats{position:static} .hero{border-right:0} }
+@media (max-width:520px){ .avatar{display:none} .form{padding:28px 22px} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><i></i>Rayway</div>
+  <div class="links">
+    <button data-go="deck" aria-current="page">Decks</button>
+    <button data-go="cards">Cartes</button>
+    <button data-go="login">Connexion</button>
+  </div>
+  <div class="avatar">AL</div>
+</nav>
+
+<main>
+  <section class="screen on" id="deck">
+    <div class="head">
+      <div class="who">
+        <div class="card leader" style="--l:30%"><div class="art"></div><b>L</b></div>
+        <div>
+          <h1>Équipage écarlate</h1>
+          <div class="tags muted"><span class="dot"></span>Leader rouge<span class="mono">50 / 50</span><span>Public</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px"><button class="btn">Supprimer</button><button class="btn primary">Modifier le deck</button></div>
+    </div>
+    <div class="deck">
+      <div class="grid" data-cards="18"></div>
+      <aside class="stats">
+        <div class="panel">
+          <h2>Courbe de coût <span>moy. 3,5</span></h2>
+          <div class="curve" id="curve"></div>
+        </div>
+        <div class="panel">
+          <h2>Répartition <span>50 cartes</span></h2>
+          <div class="split"><i style="flex:38;background:var(--r500)"></i><i style="flex:9;background:var(--grey)"></i><i style="flex:3;background:var(--ink)"></i></div>
+          <div class="row"><i style="background:var(--r500)"></i>Personnages<span class="mono">38</span></div>
+          <div class="row"><i style="background:var(--grey)"></i>Événements<span class="mono">9</span></div>
+          <div class="row"><i style="background:var(--ink)"></i>Lieux<span class="mono">3</span></div>
+        </div>
+        <div class="panel">
+          <h2>Counters <span>32 cartes</span></h2>
+          <div class="split"><i style="flex:18;background:#303037"></i><i style="flex:24;background:var(--grey)"></i><i style="flex:8;background:var(--r500)"></i></div>
+          <div class="row"><i style="background:#303037"></i>Sans<span class="mono">18</span></div>
+          <div class="row"><i style="background:var(--grey)"></i>+1000<span class="mono">24</span></div>
+          <div class="row"><i style="background:var(--r500)"></i>+2000<span class="mono">8</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="screen" id="cards">
+    <div class="catalog">
+      <aside class="filters">
+        <input class="search" placeholder="Nom ou code…" aria-label="Rechercher">
+        <h3>Couleur</h3>
+        <div class="chips">
+          <button aria-pressed="true"><i class="dot"></i>Rouge</button><button aria-pressed="false">Vert</button><button aria-pressed="false">Bleu</button><button aria-pressed="false">Violet</button><button aria-pressed="false">Noir</button><button aria-pressed="false">Jaune</button>
+        </div>
+        <h3>Type</h3>
+        <div class="chips"><button aria-pressed="false">Leader</button><button aria-pressed="true">Personnage</button><button aria-pressed="false">Événement</button><button aria-pressed="false">Lieu</button></div>
+        <h3>Coût</h3>
+        <div class="chips"><button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="false">3</button><button aria-pressed="false">4</button><button aria-pressed="false">5</button><button aria-pressed="false">6+</button></div>
+      </aside>
+      <div class="results">
+        <div class="head"><div><h1>Cartes</h1><div class="tags muted">1 248 résultats</div></div></div>
+        <div class="grid" data-cards="28"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="login">
+    <div class="auth">
+      <div class="hero">
+        <div class="fan" id="fan"></div>
+        <div class="logo"><h1>Rayway</h1><p class="muted">Tes decks One Piece, au même endroit.</p></div>
+      </div>
+      <div class="form">
+        <h1>Bon retour</h1>
+        <p class="muted" style="margin-bottom:10px">Connecte-toi pour retrouver tes decks.</p>
+        <label>E-mail<input class="search" type="email" placeholder="toi@exemple.com"></label>
+        <label>Mot de passe<input class="search" type="password" placeholder="••••••••"></label>
+        <button class="btn primary" style="margin-top:8px;padding:12px">Se connecter</button>
+        <p class="muted" style="text-align:center">Pas encore de compte ? <a href="#">Créer un compte</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="peek" id="peek" role="tooltip"></div>
+
+<script>
+const tones=[30,27,33,25,29,34,26,31];
+// Noms et effets inventés pour la maquette
+const K=(t,c="")=>`<span class="kw ${c}">${t}</span>`;
+const data=[
+ ["Mousse du pont","Personnage",1,"2000","+1000",K("Jouée")+"Regardez les 5 cartes du dessus de votre deck, ajoutez 1 Personnage à votre main."],
+ ["Vigie au long cours","Personnage",2,"3000","+2000",K("Bloqueur")+"Quand un adversaire attaque, vous pouvez dévier l'attaque sur cette carte."],
+ ["Canonnière rousse","Personnage",3,"4000","+1000",K("Attaque")+"Mettez KO 1 Personnage adverse avec 2000 de puissance ou moins."],
+ ["Second du navire","Personnage",4,"5000","+1000",K("Initiative")+"Cette carte peut attaquer le tour où elle est jouée."],
+ ["Capitaine des brumes","Personnage",5,"6000","—",K("Jouée")+"Piochez 2 cartes, puis défaussez 1 carte."],
+ ["Riposte à tribord","Événement",2,"—","—",K("Contre")+"Votre Leader gagne +3000 de puissance pendant ce combat.",K("Déclencheur","red")+"Piochez 1 carte."],
+ ["Port franc","Lieu",1,"—","—",K("Activation")+"Épuisez ce Lieu : un de vos Personnages gagne +1000 pendant ce tour."]
+];
+const stat=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+const card=(i)=>{const d=data[(i*3)%data.length];return `<div class="card" tabindex="0" aria-label="${d[0]}" data-i="${i}" style="--l:${tones[i%tones.length]}%;--x:${25+(i*23)%55}%"><div class="art"></div><b>${d[2]}</b><u></u><em>×${1+(i*5)%4}</em></div>`};
+document.querySelectorAll("[data-cards]").forEach(g=>g.innerHTML=Array.from({length:+g.dataset.cards},(_,i)=>card(i)).join(""));
+document.querySelectorAll("#cards .card em").forEach(e=>e.remove());
+const curve=[6,10,9,10,8,4,3];
+document.getElementById("curve").innerHTML=curve.map((n,i)=>`<div class="${n===10?"peak":""}"><span class="mono muted">${n}</span><i style="height:${n*8}%;animation-delay:${i*50}ms"></i><span class="mono">${i===6?"7+":i+1}</span></div>`).join("");
+document.getElementById("fan").innerHTML=[-1,0,1].map((k,i)=>card(i+1).replace('style="',`style="--rot:${k*11}deg;--tx:${k*88}px;animation-delay:${i*-2}s;`)).join("");
+document.querySelectorAll("#fan em").forEach(e=>e.remove());
+
+const peek=document.getElementById("peek");
+const hide=()=>peek.classList.remove("on");
+function show(el){
+  const i=+el.dataset.i,[name,type,cost,power,counter,effect,trigger]=data[(i*3)%data.length];
+  peek.innerHTML=`<h4>${name}</h4><div class="meta"><span>${type}</span><span class="mono">OP00-${String(i+1).padStart(3,"0")}</span></div><dl>${stat("Coût",cost)}${stat("Puissance",power)}${stat("Counter",counter)}</dl><p>${effect}</p>${trigger?`<p>${trigger}</p>`:""}`;
+  const r=el.getBoundingClientRect(),w=peek.offsetWidth,h=peek.offsetHeight;
+  const left=r.right+12+w<=innerWidth?r.right+12:r.left-12-w;
+  peek.style.left=Math.max(8,left)+"px";
+  peek.style.top=Math.max(8,Math.min(r.top,innerHeight-h-8))+"px";
+  peek.classList.add("on");
+}
+document.querySelectorAll(".grid .card").forEach(c=>{c.onmouseenter=c.onfocus=()=>show(c);c.onmouseleave=c.onblur=hide});
+addEventListener("scroll",hide,{passive:true});
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",hide));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-go]").forEach(x=>x.removeAttribute("aria-current"));
+  b.setAttribute("aria-current","page");
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===b.dataset.go));
+});
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"));
+</script>
+</body>
+</html>

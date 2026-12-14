@@ -1,7 +1,4 @@
-/* Hallmark · shape: app screen · genre: modern-minimal · theme: Terrazzo (deal 3/3, seed companion-app-one-piece-3b53·788186a7·2026-12-06·r0) · redesign: full
- * nav: top bar, wordmark left, links centre, session right · signature: the card in a ruled frame with a hard offset · states: loading, empty, error, full · terrazzo: off-white, radius 0, rust signal
- * axes: light/geometric-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V3 · weakest: V, the card art is the only colour so empty and loading screens read plain on purpose */
+/* Rayway V1 : sombre uniquement. Les couleurs et les formes viennent de styles/tokens.css. */
 @import "./styles/tokens.css";
 @import "./styles/base.css";
 @import "./styles/primitives.css";
@@ -15,7 +12,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* shadcn semantic names, bridged to the Terrazzo tokens. Controls are ink, never rust. */
+/* Un seul thème : les variantes dark: de shadcn s'appliquent toujours. */
+@custom-variant dark (&);
+
+/* shadcn semantic names, bridged to the tokens. */
 @layer base {
   :root {
     --background: var(--color-paper);
@@ -24,20 +24,20 @@
     --card-foreground: var(--color-ink);
     --popover: var(--color-plate);
     --popover-foreground: var(--color-ink);
-    --primary: var(--color-ink);
-    --primary-foreground: var(--color-paper);
+    --primary: var(--color-accent);
+    --primary-foreground: var(--color-accent-ink);
     --secondary: var(--color-paper-2);
     --secondary-foreground: var(--color-ink);
     --muted: var(--color-paper-2);
     --muted-foreground: var(--color-muted);
     /* shadcn "accent" is the hover and selected surface */
-    --accent: var(--color-accent-soft);
+    --accent: var(--color-paper-3);
     --accent-foreground: var(--color-ink);
     --destructive: var(--color-error);
     --border: var(--color-rule);
-    --input: var(--color-ink);
+    --input: var(--color-rule);
     --ring: var(--color-focus);
-    --radius: 0px;
+    --radius: var(--radius-control);
 
     --chart-1: var(--color-accent);
     --chart-2: var(--id-blue);
@@ -74,13 +74,13 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: var(--radius);
+  --radius-sm: calc(var(--radius) - 4px);
   --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: var(--radius);
-  --radius-2xl: var(--radius);
-  --radius-3xl: var(--radius);
-  --radius-4xl: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 8px);
+  --radius-4xl: calc(var(--radius) + 8px);
 }
 
 @layer base {

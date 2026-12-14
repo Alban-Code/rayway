@@ -1,4 +1,4 @@
-/* Card tile: the card itself, flat in a ruled frame. The hover swaps the offset from paper to ink. */
+/* Card tile: the card itself, with its printed corners. Hover lifts it and rings it in red. */
 
 .card-tile {
     --id-color: var(--id-color-a, var(--color-muted));
@@ -6,6 +6,7 @@
     display: block;
     aspect-ratio: 0.715 / 1;
     overflow: hidden;
+    border-radius: var(--radius-game-card);
     isolation: isolate;
     cursor: pointer;
     text-decoration: none;
@@ -15,7 +16,8 @@
 }
 
 .card-tile:hover {
-    transform: translateY(-3px);
+    transform: translateY(-5px);
+    box-shadow: 0 0 0 2px var(--color-accent), var(--shadow-lift);
 }
 
 /* No artwork (a language gap): a flat tint of the card's first colour. */
@@ -49,8 +51,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-ink);
-    color: var(--color-paper);
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
     z-index: var(--z-raised);
 }
 

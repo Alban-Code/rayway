@@ -139,7 +139,7 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
         return {
             disabled: !canAddCard(lines, card),
             label: copies ? `${card.name}, ${copies} dans le deck` : card.name,
-            badge: copies > 0 && <span aria-hidden="true" className="code absolute bottom-1 right-1 bg-foreground text-background text-sm font-semibold px-1.5">×{copies}</span>,
+            badge: copies > 0 && <span aria-hidden="true" className="code absolute bottom-1 right-1 rounded-full bg-primary text-primary-foreground text-sm font-semibold px-2">×{copies}</span>,
         }
     }
 
@@ -168,7 +168,7 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
                     />}
             </div>
 
-            <aside className="w-[clamp(28rem,36vw,44rem)] shrink-0 border-l-2 border-foreground bg-card" style={idColorStyle(leader.colors)}>
+            <aside className="w-[clamp(28rem,36vw,44rem)] shrink-0 border-l border-border bg-[var(--color-chrome)]" style={idColorStyle(leader.colors)}>
                 <form className="flex flex-col h-full" onSubmit={handleSubmit(save)} noValidate>
                     <div className="flex items-start gap-4 p-4 border-b border-border">
                         {leaderImage && <img src={leaderImage} alt="" className="w-24 shrink-0" />}

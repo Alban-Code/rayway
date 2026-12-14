@@ -12,7 +12,7 @@ export function CardDetailHeader({ card, requestedLang }: CardDetailHeaderProps)
         <header className="flex flex-col gap-1">
             <h1 className="text-2xl font-display leading-tight">{card.name}</h1>
             <p className="flex flex-wrap items-baseline gap-x-3 text-sm text-muted-foreground">
-                <span className="code text-[var(--color-accent)]">{card.code}</span>
+                <span className="code text-foreground">{card.code}</span>
                 <span>{card.setCode}</span>
                 <span>{card.rarity}</span>
                 <LangFallbackBadge requested={requestedLang} served={shownLanguages(card)} />

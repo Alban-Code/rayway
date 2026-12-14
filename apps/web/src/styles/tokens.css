@@ -1,8 +1,9 @@
-/* Terrazzo, off-white colourway: the one palette. Every colour and face in the app comes from here. */
+/* V1, sombre uniquement : un seul fond gris-noir, des surfaces translucides, des aplats rouges. Aucun dégradé.
+   Toute couleur et toute police de l'application vient d'ici. */
 @import url("https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Onest:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap");
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Spacing, type scale (ratio 1.2), motion, layers */
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
@@ -11,40 +12,33 @@
   --dur-micro: 120ms; --dur-short: 220ms;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky-nav: 300; --z-modal: 400;
 
-  /* Paper, ink, rule */
-  --color-paper: oklch(96% 0.009 82); --color-paper-2: oklch(92% 0.012 82); --color-paper-3: oklch(87.5% 0.014 80);
-  --color-plate: oklch(99.5% 0.003 82);
-  --color-ink: oklch(16% 0.006 60); --color-ink-2: oklch(27% 0.006 60); --color-muted: oklch(46% 0.01 60);
-  --color-rule: oklch(81% 0.012 80);
+  /* La palette rouge */
+  --red-900: #250902; --red-800: #38040e; --red-700: #640d14; --red-600: #800e13; --red-500: #ad2831;
 
-  /* Rust: the one signal. Selection, codes, hover underline, focus ring. */
-  --color-accent: oklch(53% 0.15 38); --color-accent-soft: oklch(91% 0.035 45); --color-accent-ink: oklch(99.5% 0.003 82); --color-focus: oklch(50% 0.16 38);
-  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  /* Fond, surfaces (paper), texte (ink), filets (rule). plate est opaque : menus, modales, cartes sans image. */
+  --color-paper: #100f13; --color-paper-2: #1c1b20; --color-paper-3: #29282e;
+  --color-plate: #18171c; --color-surface: #ffffff09; --color-chrome: #0a090c99;
+  --color-ink: #ececee; --color-ink-2: #c9c9cf; --color-muted: #9a9aa3; --color-grey: #4a4a52;
+  --color-rule: #ffffff1a;
+
+  /* Le rouge : action principale, sélection, survol, focus. */
+  --color-accent: var(--red-500); --color-accent-soft: #ad283133; --color-accent-ink: #ffffff; --color-focus: var(--red-500);
+  --color-error: oklch(68% 0.18 27); --color-success: oklch(72% 0.13 150);
 
   /* Card colours are game data (filters, chips, deck breakdown), not the site's palette. */
   --id-red: oklch(58% 0.2 25); --id-green: oklch(62% 0.16 150); --id-blue: oklch(56% 0.16 245);
-  --id-purple: oklch(52% 0.18 305); --id-black: oklch(30% 0.02 280); --id-yellow: oklch(84% 0.16 95);
+  --id-purple: oklch(52% 0.18 305); --id-black: oklch(68% 0.02 280); --id-yellow: oklch(84% 0.16 95);
+
+  /* Keyword labels, as printed on the cards. */
+  --kw-timing: #1873ae; --kw-once: #c93a5b; --kw-counter: #cc1f26; --kw-trigger: #fde31c; --kw-ability: #e4721c;
 
   /* Faces: Syne for heads only, Onest for everything else, JetBrains Mono for codes and counts */
   --font-display: "Syne", ui-sans-serif, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
   --font-outlier: "JetBrains Mono", ui-monospace, monospace;
   --tracking-display: -0.025em; --display-weight: 700;
 
-  /* Surfaces: square, ruled in ink, a hard offset and no blur */
-  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-bar: 2px;
-  --shadow-card: none; --shadow-card-hover: none;
-  --shadow-tile: none; --shadow-tile-hover: none;
-}
-
-/* Dark theme: the Terrazzo "Black" colourway. Set by data-theme="dark" on <html> (see useTheme and index.html).
-   Surfaces stay one step apart in lightness, the signal rust is lifted, and controls turn bone with dark text. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-paper: oklch(14% 0.005 60); --color-paper-2: oklch(21% 0.006 60); --color-paper-3: oklch(28% 0.008 60);
-  --color-plate: oklch(18% 0.006 60);
-  --color-ink: oklch(96% 0.01 80); --color-ink-2: oklch(86% 0.01 80); --color-muted: oklch(70% 0.012 70);
-  --color-rule: oklch(32% 0.008 60);
-  --color-accent: oklch(68% 0.14 40); --color-accent-soft: oklch(30% 0.05 40); --color-accent-ink: oklch(14% 0.005 60); --color-focus: oklch(72% 0.14 40);
-  --color-error: oklch(68% 0.18 27); --color-success: oklch(72% 0.13 150);
-  --id-black: oklch(68% 0.02 280);
+  /* Surfaces arrondies, bordure fine. --radius-game-card suit le coin d'une carte imprimée. */
+  --radius-card: 20px; --radius-control: 12px; --radius-pill: 999px; --radius-game-card: 4.75% / 3.4%;
+  --rule-hair: 1px; --blur: blur(14px);
+  --shadow-lift: 0 14px 30px -14px #000;
 }

@@ -12,8 +12,12 @@ export function AuthPage() {
         navigate(mode === "signin" ? "/sign-up" : "/sign-in")
     }
 
-    return (<div className="auth-stage">
-        <AuthHero />
-        <AuthForm mode={mode} onToggleMode={toggleMode} />
-    </div>)
+    return (
+        <div className="auth-stage">
+            <div className="auth-box">
+                <AuthHero />
+                <AuthForm mode={mode} onToggleMode={toggleMode} />
+            </div>
+        </div>
+    )
 }
