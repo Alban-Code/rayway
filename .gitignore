@@ -13,6 +13,9 @@ build/
 # Prisma generated client
 apps/api/src/generated/
 
+# PID du script de dev
+scripts/.dev-pids.json
+
 # Logs
 *.log
 npm-debug.log*

@@ -9,6 +9,11 @@ services:
       POSTGRES_DB: onepiecetcg-db
     ports: ["${DB_PORT:-5432}:5432"] # DB_PORT=5433 si le 5432 est déjà pris
     volumes: [pgdata18:/var/lib/postgresql] # depuis la 18, on monte le dossier parent
+    healthcheck: # permet à `docker compose up --wait` d'attendre que Postgres accepte les connexions
+      test: ["CMD-SHELL", "pg_isready -U rayway -d onepiecetcg-db"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
 
 volumes:
   pgdata18: # un volume par version majeure : la 18 ne lit pas les données d'une version antérieure
