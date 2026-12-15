@@ -21,7 +21,15 @@ export const fr: Translations = {
         signOut: "Déconnexion",
     },
     home: {
-        placeholder: "Lol",
+        title: "Accueil",
+        cardsTitle: "Cartes",
+        cardsText: "Parcourez le catalogue et filtrez les cartes.",
+        decksTitle: "Decks",
+        decksText: "Construisez et retrouvez vos decks.",
+        profileTitle: "Profil",
+        profileText: "Gérez votre compte.",
+        recentDecks: "Mes derniers decks",
+        seeAll: "Tout voir",
     },
     auth: {
         tagline: "Vos decks One Piece, au même endroit.",

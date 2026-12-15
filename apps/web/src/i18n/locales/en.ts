@@ -18,7 +18,15 @@ export const en = {
         signOut: "Sign out",
     },
     home: {
-        placeholder: "Lol",
+        title: "Home",
+        cardsTitle: "Cards",
+        cardsText: "Browse the catalogue and filter cards.",
+        decksTitle: "Decks",
+        decksText: "Build and find your decks.",
+        profileTitle: "Profile",
+        profileText: "Manage your account.",
+        recentDecks: "My latest decks",
+        seeAll: "See all",
     },
     auth: {
         tagline: "Your One Piece decks, in one place.",
