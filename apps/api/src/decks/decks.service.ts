@@ -25,7 +25,7 @@ export class DecksService {
         const take = limit;
 
         const [decks, total] = await this.prisma.$transaction([
-            this.prisma.deck.findMany({ where, include, skip, take }),
+            this.prisma.deck.findMany({ where, include, skip, take, orderBy: { updatedAt: "desc" } }),
             this.prisma.deck.count({ where })]);
 
         return { items: decks.map((d) => mapDeck(d)), total, page, limit }
