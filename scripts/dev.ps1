@@ -19,7 +19,8 @@ function Stop-App {
     if (Test-Path $pidFile) {
         foreach ($p in (Get-Content $pidFile -Raw | ConvertFrom-Json).PSObject.Properties) {
             Write-Host ">> Fermeture $($p.Name) (PID $($p.Value))" -ForegroundColor Cyan
-            taskkill /PID $p.Value /T /F 2>&1 | Out-Null # /T tue aussi node et ses enfants
+            # /T tue aussi node et ses enfants ; PID déjà mort = pas grave
+            if (Get-Process -Id $p.Value -ErrorAction SilentlyContinue) { taskkill /PID $p.Value /T /F | Out-Null }
         }
         Remove-Item $pidFile
     } else {
