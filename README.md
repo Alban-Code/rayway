@@ -46,7 +46,16 @@ npx prisma generate
 
 ## Lancer le projet
 
-Depuis la racine du repo :
+Tout d'un coup (Windows, Docker Desktop lancé) : Postgres, puis l'API et le front, chacun dans sa fenêtre.
+
+```powershell
+.\scripts\dev.ps1                # démarrer
+.\scripts\dev.ps1 restart        # relancer API + front
+.\scripts\dev.ps1 stop           # fermer API + front
+.\scripts\dev.ps1 stop -Db       # fermer aussi Postgres
+```
+
+Ou séparément, depuis la racine du repo :
 
 ```bash
 # API (port 3000 par défaut)
