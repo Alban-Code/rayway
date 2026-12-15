@@ -55,6 +55,8 @@ Tout d'un coup (Windows, Docker Desktop lancé) : Postgres, puis l'API et le fro
 .\scripts\dev.ps1 stop -Db       # fermer aussi Postgres
 ```
 
+Depuis Git Bash : `./scripts/dev.sh` accepte les mêmes arguments (`restart`, `stop`, `stop -Db`).
+
 Ou séparément, depuis la racine du repo :
 
 ```bash
