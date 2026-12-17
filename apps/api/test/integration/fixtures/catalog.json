@@ -1,0 +1,3185 @@
+{
+    "sets": [
+        {
+            "id": "cmpl1iogr00002yvavu70eihk",
+            "code": "EB01",
+            "name": "EB01",
+            "releaseDate": null
+        },
+        {
+            "id": "cmpl1itnl002n2yvawmzh4iit",
+            "code": "OP01",
+            "name": "OP01",
+            "releaseDate": null
+        }
+    ],
+    "cards": [
+        {
+            "id": "cmpl1p6bd03f92yvab0eh413g",
+            "code": "EB01-011",
+            "cost": 1,
+            "life": null,
+            "power": null,
+            "setId": "cmpl1iogr00002yvavu70eihk",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "C",
+            "category": "Stage",
+            "attributes": [
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl1kcuz00zk2yvac1t32yfl",
+            "code": "OP01-001",
+            "cost": null,
+            "life": 5,
+            "power": 5000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "L",
+            "category": "Leader",
+            "attributes": [
+                "Slash"
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl1kd1s00zo2yvaowf31sd8",
+            "code": "OP01-004",
+            "cost": 2,
+            "life": null,
+            "power": 3000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "R",
+            "category": "Character",
+            "attributes": [
+                "Ranged"
+            ],
+            "counterAmount": 2000
+        },
+        {
+            "id": "cmpl1kd8h00zs2yvaofq4ea2u",
+            "code": "OP01-005",
+            "cost": 4,
+            "life": null,
+            "power": 4000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "R",
+            "category": "Character",
+            "attributes": [
+                "Special"
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl1kdm000zz2yvadke4y61g",
+            "code": "OP01-006",
+            "cost": 1,
+            "life": null,
+            "power": null,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "UC",
+            "category": "Character",
+            "attributes": [
+                "Special"
+            ],
+            "counterAmount": 2000
+        },
+        {
+            "id": "cmpl21fg20a422yva7i07ow1v",
+            "code": "OP01-007",
+            "cost": 3,
+            "life": null,
+            "power": 4000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "C",
+            "category": "Character",
+            "attributes": [
+                "Special"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl21fmt0a462yvahh6gf5a2",
+            "code": "OP01-008",
+            "cost": 4,
+            "life": null,
+            "power": 5000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "C",
+            "category": "Character",
+            "attributes": [
+                "Slash"
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl1kdsr01032yvalk1no4n6",
+            "code": "OP01-013",
+            "cost": 2,
+            "life": null,
+            "power": 3000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "R",
+            "category": "Character",
+            "attributes": [
+                "Strike"
+            ],
+            "counterAmount": 2000
+        },
+        {
+            "id": "cmpl1kecw010d2yvalvnavxtf",
+            "code": "OP01-014",
+            "cost": 4,
+            "life": null,
+            "power": 5000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "UC",
+            "category": "Character",
+            "attributes": [
+                "Strike"
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl1itno002o2yva3qbeh8rl",
+            "code": "OP01-015",
+            "cost": 3,
+            "life": null,
+            "power": 4000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "UC",
+            "category": "Character",
+            "attributes": [
+                "Wisdom"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl1kejp010h2yvajloa4aby",
+            "code": "OP01-016",
+            "cost": 1,
+            "life": null,
+            "power": 2000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "R",
+            "category": "Character",
+            "attributes": [
+                "Special"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl1kf3w010r2yvavjwhr0lm",
+            "code": "OP01-017",
+            "cost": 3,
+            "life": null,
+            "power": 4000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "R",
+            "category": "Character",
+            "attributes": [
+                "Strike"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl1ituj002s2yvav5ofsu2z",
+            "code": "OP01-021",
+            "cost": 3,
+            "life": null,
+            "power": 4000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "UC",
+            "category": "Character",
+            "attributes": [
+                "Ranged"
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl1kg1601142yvadjfwz4h3",
+            "code": "OP01-022",
+            "cost": 4,
+            "life": null,
+            "power": 5000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "UC",
+            "category": "Character",
+            "attributes": [
+                "Slash"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl1mgbb02042yva9y1whchi",
+            "code": "OP01-024",
+            "cost": 2,
+            "life": null,
+            "power": 3000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "SR",
+            "category": "Character",
+            "attributes": [
+                "Strike"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl1kg7w01182yvacdfka1ht",
+            "code": "OP01-025",
+            "cost": 3,
+            "life": null,
+            "power": 5000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "SR",
+            "category": "Character",
+            "attributes": [
+                "Slash"
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl1mgou020b2yvatydp2yeu",
+            "code": "OP01-029",
+            "cost": 1,
+            "life": null,
+            "power": null,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "UC",
+            "category": "Event",
+            "attributes": [
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl21kod0a6r2yvaqasjf3k9",
+            "code": "OP01-030",
+            "cost": 1,
+            "life": null,
+            "power": null,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "UC",
+            "category": "Event",
+            "attributes": [
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl21rg90aad2yva6eao7uw1",
+            "code": "OP01-060",
+            "cost": null,
+            "life": 5,
+            "power": 5000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Blue"
+            ],
+            "rarity": "L",
+            "category": "Leader",
+            "attributes": [
+                "Special"
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl21skx0aay2yvaix2lk0mn",
+            "code": "OP01-063",
+            "cost": 4,
+            "life": null,
+            "power": 5000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Blue"
+            ],
+            "rarity": "UC",
+            "category": "Character",
+            "attributes": [
+                "Slash"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl21srs0ab22yvae2cj45v0",
+            "code": "OP01-064",
+            "cost": 2,
+            "life": null,
+            "power": 3000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Blue"
+            ],
+            "rarity": "C",
+            "category": "Character",
+            "attributes": [
+                "Strike"
+            ],
+            "counterAmount": 2000
+        },
+        {
+            "id": "cmpl21tc50abd2yvajg3ehfxo",
+            "code": "OP01-066",
+            "cost": 4,
+            "life": null,
+            "power": 6000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Blue"
+            ],
+            "rarity": "C",
+            "category": "Character",
+            "attributes": [
+                "Slash"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl21tiv0abh2yvazva3e9ff",
+            "code": "OP01-067",
+            "cost": 7,
+            "life": null,
+            "power": 7000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Blue"
+            ],
+            "rarity": "SR",
+            "category": "Character",
+            "attributes": [
+                "Special"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl1iuz1003k2yvao5ehfwub",
+            "code": "OP01-070",
+            "cost": 9,
+            "life": null,
+            "power": 9000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Blue"
+            ],
+            "rarity": "SR",
+            "category": "Character",
+            "attributes": [
+                "Slash"
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl1wjx007iv2yva54wd2piz",
+            "code": "OP01-073",
+            "cost": 3,
+            "life": null,
+            "power": 4000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Blue"
+            ],
+            "rarity": "SP",
+            "category": "Character",
+            "attributes": [
+                "Special"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl1mkfq02222yvab7d0jrsn",
+            "code": "OP01-078",
+            "cost": 4,
+            "life": null,
+            "power": 5000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Blue"
+            ],
+            "rarity": "SR",
+            "category": "Character",
+            "attributes": [
+                "Special"
+            ],
+            "counterAmount": 1000
+        },
+        {
+            "id": "cmpl21y0u0adx2yva80ttlqf5",
+            "code": "OP01-086",
+            "cost": 2,
+            "life": null,
+            "power": null,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Blue"
+            ],
+            "rarity": "R",
+            "category": "Event",
+            "attributes": [
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl21y7l0ae12yvaftt326n3",
+            "code": "OP01-087",
+            "cost": 2,
+            "life": null,
+            "power": null,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Blue"
+            ],
+            "rarity": "C",
+            "category": "Event",
+            "attributes": [
+            ],
+            "counterAmount": null
+        },
+        {
+            "id": "cmpl1mkt602292yvay5xmwhzy",
+            "code": "OP01-120",
+            "cost": 9,
+            "life": null,
+            "power": 10000,
+            "setId": "cmpl1itnl002n2yvawmzh4iit",
+            "colors": [
+                "Red"
+            ],
+            "rarity": "SEC",
+            "category": "Character",
+            "attributes": [
+                "Slash"
+            ],
+            "counterAmount": null
+        }
+    ],
+    "types": [
+        {
+            "id": "cmpl1iq71000h2yvax2pqnbei",
+            "code": "animal"
+        },
+        {
+            "id": "cmpl1iwhv004y2yvabk6ha50t",
+            "code": "arlong-pirates"
+        },
+        {
+            "id": "cmpl1j5wy00at2yvapbrzek0r",
+            "code": "baroque-works"
+        },
+        {
+            "id": "cmpl1iqe3000p2yvarby7yl05",
+            "code": "beautiful-pirates"
+        },
+        {
+            "id": "cmpl1ks3p017m2yvaym0tzv2v",
+            "code": "buggy-pirates"
+        },
+        {
+            "id": "cmpl1tvzt062u2yvayvsij1xa",
+            "code": "caribou-pirates"
+        },
+        {
+            "id": "cmpl1j02v007d2yvae9zq10ap",
+            "code": "donquixote-pirates"
+        },
+        {
+            "id": "cmpl1iqkz000v2yvacgj5i5px",
+            "code": "film"
+        },
+        {
+            "id": "cmpl1it8j002g2yvapqahypnv",
+            "code": "fish-man"
+        },
+        {
+            "id": "cmpl1pri903r52yvaz0mg0ga8",
+            "code": "krieg-pirates"
+        },
+        {
+            "id": "cmpl1kglp011k2yvaatfxfffp",
+            "code": "kuja-pirates"
+        },
+        {
+            "id": "cmpl1iu1d002y2yvafdtizkir",
+            "code": "land-of-wano"
+        },
+        {
+            "id": "cmpl1jb0c00dw2yvaprix1tuf",
+            "code": "red-haired-pirates"
+        },
+        {
+            "id": "cmpl1iq75000j2yvaib8yrnt7",
+            "code": "straw-hat-crew"
+        },
+        {
+            "id": "cmpl1ioh700032yva3qjmsn88",
+            "code": "supernovas"
+        },
+        {
+            "id": "cmpl1iy01005y2yva6r50vqus",
+            "code": "the-four-emperors"
+        },
+        {
+            "id": "cmpl1iuz3003m2yva74dukjhn",
+            "code": "the-seven-warlords-of-the-sea"
+        }
+    ],
+    "variants": [
+        {
+            "id": "cmpl1p6bi03fb2yvahkcn3l7j",
+            "cardId": "cmpl1p6bd03f92yvab0eh413g",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "EB01-011",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21drn0a3a2yvatiodexyx",
+            "cardId": "cmpl1kcuz00zk2yvac1t32yfl",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-001",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21dyf0a3d2yvav3wlurul",
+            "cardId": "cmpl1kcuz00zk2yvac1t32yfl",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-001_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kcv900zm2yvac2n9v02b",
+            "cardId": "cmpl1kcuz00zk2yvac1t32yfl",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-001_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21ew20a3u2yvag04wc3uq",
+            "cardId": "cmpl1kd1s00zo2yvaowf31sd8",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-004",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kd1w00zq2yva8ba796nu",
+            "cardId": "cmpl1kd1s00zo2yvaowf31sd8",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-004_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21f2r0a3x2yvazqmkko76",
+            "cardId": "cmpl1kd8h00zs2yvaofq4ea2u",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-005",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kd8m00zu2yvabo7v6ufd",
+            "cardId": "cmpl1kd8h00zs2yvaofq4ea2u",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-005_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kdfd00zx2yvawiz43218",
+            "cardId": "cmpl1kd8h00zs2yvaofq4ea2u",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-005_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21f9g0a402yvaeyci7wh2",
+            "cardId": "cmpl1kdm000zz2yvadke4y61g",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-006",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kdm501012yval5pfflax",
+            "cardId": "cmpl1kdm000zz2yvadke4y61g",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-006_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl271xh0csh2yvada7zxuih",
+            "cardId": "cmpl1kdm000zz2yvadke4y61g",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-006_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mfdw01zq2yvaevb2kl3x",
+            "cardId": "cmpl1kdm000zz2yvadke4y61g",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-006_p3",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mfkl01zt2yvamzyqsuri",
+            "cardId": "cmpl1kdm000zz2yvadke4y61g",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-006_p4",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mfrb01zw2yvazwzpoewr",
+            "cardId": "cmpl1kdm000zz2yvadke4y61g",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-006_p5",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mfy101zz2yva7bph6uvy",
+            "cardId": "cmpl1kdm000zz2yvadke4y61g",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-006_r1",
+            "variantType": "Reprint",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21fg90a442yvam3uexmle",
+            "cardId": "cmpl21fg20a422yva7i07ow1v",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-007",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21fn00a482yva4x9f05gc",
+            "cardId": "cmpl21fmt0a462yvahh6gf5a2",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-008",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21fts0a4b2yva4ihrndzv",
+            "cardId": "cmpl21fmt0a462yvahh6gf5a2",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-008_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21gra0a4u2yva126u6yd1",
+            "cardId": "cmpl1kdsr01032yvalk1no4n6",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-013",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21gxz0a4x2yva06zw0fyf",
+            "cardId": "cmpl1kdsr01032yvalk1no4n6",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-013_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kdsw01052yvax2loi0ci",
+            "cardId": "cmpl1kdsr01032yvalk1no4n6",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-013_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kdzm01082yva1rls0h3g",
+            "cardId": "cmpl1kdsr01032yvalk1no4n6",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-013_p3",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1ke6c010b2yva7b12fgvb",
+            "cardId": "cmpl1kdsr01032yvalk1no4n6",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-013_p4",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21h4q0a502yva1cli6f8w",
+            "cardId": "cmpl1kecw010d2yvalvnavxtf",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-014",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1ked4010f2yvaflz58ogd",
+            "cardId": "cmpl1kecw010d2yvalvnavxtf",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-014_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21hbj0a532yvaw7ea8cyw",
+            "cardId": "cmpl1itno002o2yva3qbeh8rl",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-015",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1itnx002q2yvawqc5zipv",
+            "cardId": "cmpl1itno002o2yva3qbeh8rl",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-015_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21hi80a562yvaksv0fb7d",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-016",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21hox0a592yva4uoefxps",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-016_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmxc14h1l094q0gva4lyjf813",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-016_p10",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1keju010j2yva6xpxhefj",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-016_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl241pq0bgh2yvanb0s5lzv",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-016_p3",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1y4ej08dg2yva0e1jk42v",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-016_p4",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1keqk010m2yvabal279vh",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-016_p5",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kexa010p2yvax0w4rjao",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-016_p7",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mg4r02022yva9p4mhl4t",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-016_p8",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmvnmziof01apthva0cex0o1v",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-016_p9",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21hvn0a5c2yvaqt9nvs69",
+            "cardId": "cmpl1kf3w010r2yvavjwhr0lm",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-017",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kf41010t2yvatyej9v67",
+            "cardId": "cmpl1kf3w010r2yvavjwhr0lm",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-017_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kfh1010w2yvaal7httef",
+            "cardId": "cmpl1kf3w010r2yvavjwhr0lm",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-017_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21imj0a5r2yvabvxq229h",
+            "cardId": "cmpl1ituj002s2yvav5ofsu2z",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-021",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kfns010z2yvavpvfxxj4",
+            "cardId": "cmpl1ituj002s2yvav5ofsu2z",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-021_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1ituo002u2yvauv4ioi2r",
+            "cardId": "cmpl1ituj002s2yvav5ofsu2z",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-021_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kfuj01122yvanyzywdpn",
+            "cardId": "cmpl1ituj002s2yvav5ofsu2z",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-021_p3",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21it70a5u2yvacqjn4mb4",
+            "cardId": "cmpl1kg1601142yvadjfwz4h3",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-022",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kg1b01162yva0qtivl0b",
+            "cardId": "cmpl1kg1601142yvadjfwz4h3",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-022_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21j6m0a612yva27trz1p2",
+            "cardId": "cmpl1mgbb02042yva9y1whchi",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-024",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21jde0a642yva31pbeczd",
+            "cardId": "cmpl1mgbb02042yva9y1whchi",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-024_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl272ur0cst2yvan9qp3jz0",
+            "cardId": "cmpl1mgbb02042yva9y1whchi",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-024_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mgbi02062yvar47lzd8k",
+            "cardId": "cmpl1mgbb02042yva9y1whchi",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-024_p3",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mgia02092yva0lktez3u",
+            "cardId": "cmpl1mgbb02042yva9y1whchi",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-024_r1",
+            "variantType": "Reprint",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21jk60a672yva67p5dz8t",
+            "cardId": "cmpl1kg7w01182yvacdfka1ht",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-025",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21jqx0a6a2yvan80ecs7x",
+            "cardId": "cmpl1kg7w01182yvacdfka1ht",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-025_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl241wi0bgk2yvaln1uzdkg",
+            "cardId": "cmpl1kg7w01182yvacdfka1ht",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-025_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1kg85011a2yvahcz46tn2",
+            "cardId": "cmpl1kg7w01182yvacdfka1ht",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-025_p3",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21khs0a6p2yvammcf4qow",
+            "cardId": "cmpl1mgou020b2yvatydp2yeu",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-029",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl2731e0csw2yva48929qt0",
+            "cardId": "cmpl1mgou020b2yvatydp2yeu",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-029_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mgoz020d2yvam2ny760l",
+            "cardId": "cmpl1mgou020b2yvatydp2yeu",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-029_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mgvl020g2yvatoxwjtcv",
+            "cardId": "cmpl1mgou020b2yvatydp2yeu",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-029_p3",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmq0nm1xm00wruavaeybldi4r",
+            "cardId": "cmpl1mgou020b2yvatydp2yeu",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-029_p4",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mh2c020j2yvaj14vz88b",
+            "cardId": "cmpl1mgou020b2yvatydp2yeu",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-029_r1",
+            "variantType": "Reprint",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21koh0a6t2yvaeqf54w41",
+            "cardId": "cmpl21kod0a6r2yvaqasjf3k9",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-030",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmq0nm24c00wuuava4mjxk2xt",
+            "cardId": "cmpl21kod0a6r2yvaqasjf3k9",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-030_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21rgg0aaf2yvaq7e99lp0",
+            "cardId": "cmpl21rg90aad2yva6eao7uw1",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-060",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21rn90aai2yva4rbmqac3",
+            "cardId": "cmpl21rg90aad2yva6eao7uw1",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-060_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl23djj0b4g2yva9a07d9t5",
+            "cardId": "cmpl21rg90aad2yva6eao7uw1",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-060_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21sl50ab02yvamt20jrmb",
+            "cardId": "cmpl21skx0aay2yvaix2lk0mn",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-063",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21srz0ab42yvatq02honu",
+            "cardId": "cmpl21srs0ab22yvae2cj45v0",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-064",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21syp0ab72yvaa1m38w7h",
+            "cardId": "cmpl21srs0ab22yvae2cj45v0",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-064_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21tca0abf2yvaboabocz4",
+            "cardId": "cmpl21tc50abd2yvajg3ehfxo",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-066",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21tj20abj2yvafyr2pupb",
+            "cardId": "cmpl21tiv0abh2yvazva3e9ff",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-067",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21tpu0abm2yvaaedqyz3x",
+            "cardId": "cmpl21tiv0abh2yvazva3e9ff",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-067_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21ua80abx2yvakbnr3hk2",
+            "cardId": "cmpl1iuz1003k2yvao5ehfwub",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-070",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21ugz0ac02yvaf8qyuryx",
+            "cardId": "cmpl1iuz1003k2yvao5ehfwub",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-070_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1iuz6003o2yvacnwr7rjk",
+            "cardId": "cmpl1iuz1003k2yvao5ehfwub",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-070_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mk2g021x2yva94iukqh1",
+            "cardId": "cmpl1iuz1003k2yvao5ehfwub",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-070_p4",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mk9502202yvaapnkuosu",
+            "cardId": "cmpl1iuz1003k2yvao5ehfwub",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-070_r1",
+            "variantType": "Reprint",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21v170acb2yva8rb3sz0w",
+            "cardId": "cmpl1wjx007iv2yva54wd2piz",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-073",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21v7y0ace2yvahgs1eav8",
+            "cardId": "cmpl1wjx007iv2yva54wd2piz",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-073_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1wjx707ix2yvatfp3jlcj",
+            "cardId": "cmpl1wjx007iv2yva54wd2piz",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-073_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl23dqd0b4j2yvavqza3rbc",
+            "cardId": "cmpl1wjx007iv2yva54wd2piz",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-073_r1",
+            "variantType": "Reprint",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21wci0ad02yvaf7vysd0d",
+            "cardId": "cmpl1mkfq02222yvab7d0jrsn",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-078",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21wja0ad32yvaaagb372j",
+            "cardId": "cmpl1mkfq02222yvab7d0jrsn",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-078_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1yxjq08sp2yva7kd1562g",
+            "cardId": "cmpl1mkfq02222yvab7d0jrsn",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-078_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mkfx02242yvasftkgodu",
+            "cardId": "cmpl1mkfq02222yvab7d0jrsn",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-078_p4",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mkmn02272yvan78uo1c0",
+            "cardId": "cmpl1mkfq02222yvab7d0jrsn",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-078_r1",
+            "variantType": "Reprint",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21y120adz2yvajq5wakzj",
+            "cardId": "cmpl21y0u0adx2yva80ttlqf5",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-086",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl2h1nt0gsa2yvap4k5858c",
+            "cardId": "cmpl21y0u0adx2yva80ttlqf5",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-086_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl23dx80b4m2yvajuwki9e0",
+            "cardId": "cmpl21y0u0adx2yva80ttlqf5",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-086_r1",
+            "variantType": "Reprint",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl21y7q0ae32yva4xo8uvrk",
+            "cardId": "cmpl21y7l0ae12yvaftt326n3",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-087",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl225ph0aia2yvac4dtaony",
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-120",
+            "variantType": "Regular",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl225wa0aid2yvayvfmj4g8",
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-120_p1",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl226310aig2yva21kg5wun",
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-120_p2",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl277h30cuh2yvar2skxzob",
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-120_p3",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1mktd022b2yvaif9nhm0s",
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-120_p5",
+            "variantType": "Parallel",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1ml06022e2yvadv30su7p",
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-120_r1",
+            "variantType": "Reprint",
+            "inventoryPrice": null
+        },
+        {
+            "id": "cmpl1ml6y022h2yvajgzcsaku",
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "isPromo": false,
+            "isStarter": false,
+            "marketPrice": null,
+            "variantCode": "OP01-120_r2",
+            "variantType": "Reprint",
+            "inventoryPrice": null
+        }
+    ],
+    "cardTypes": [
+        {
+            "order": 0,
+            "cardId": "cmpl1itno002o2yva3qbeh8rl",
+            "typeId": "cmpl1iq71000h2yvax2pqnbei"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl1itno002o2yva3qbeh8rl",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1ituj002s2yvav5ofsu2z",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1iuz1003k2yvao5ehfwub",
+            "typeId": "cmpl1iuz3003m2yva74dukjhn"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1kcuz00zk2yvac1t32yfl",
+            "typeId": "cmpl1ioh700032yva3qjmsn88"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl1kcuz00zk2yvac1t32yfl",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1kd1s00zo2yvaowf31sd8",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1kd8h00zs2yvaofq4ea2u",
+            "typeId": "cmpl1iqkz000v2yvacgj5i5px"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1kdm000zz2yvadke4y61g",
+            "typeId": "cmpl1iu1d002y2yvafdtizkir"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1kdsr01032yvalk1no4n6",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1kecw010d2yvalvnavxtf",
+            "typeId": "cmpl1it8j002g2yvapqahypnv"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl1kecw010d2yvalvnavxtf",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1kf3w010r2yvavjwhr0lm",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1kg1601142yvadjfwz4h3",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1kg7w01182yvacdfka1ht",
+            "typeId": "cmpl1ioh700032yva3qjmsn88"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl1kg7w01182yvacdfka1ht",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1mgbb02042yva9y1whchi",
+            "typeId": "cmpl1ioh700032yva3qjmsn88"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl1mgbb02042yva9y1whchi",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1mgou020b2yvatydp2yeu",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1mkfq02222yvab7d0jrsn",
+            "typeId": "cmpl1iuz3003m2yva74dukjhn"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl1mkfq02222yvab7d0jrsn",
+            "typeId": "cmpl1kglp011k2yvaatfxfffp"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "typeId": "cmpl1iy01005y2yva6r50vqus"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "typeId": "cmpl1jb0c00dw2yvaprix1tuf"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1p6bd03f92yvab0eh413g",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl1wjx007iv2yva54wd2piz",
+            "typeId": "cmpl1iuz3003m2yva74dukjhn"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl1wjx007iv2yva54wd2piz",
+            "typeId": "cmpl1j02v007d2yvae9zq10ap"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl21fg20a422yva7i07ow1v",
+            "typeId": "cmpl1ioh700032yva3qjmsn88"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl21fg20a422yva7i07ow1v",
+            "typeId": "cmpl1tvzt062u2yvayvsij1xa"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl21fmt0a462yvahh6gf5a2",
+            "typeId": "cmpl1ioh700032yva3qjmsn88"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl21fmt0a462yvahh6gf5a2",
+            "typeId": "cmpl1iqe3000p2yvarby7yl05"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl21kod0a6r2yvaqasjf3k9",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl21rg90aad2yva6eao7uw1",
+            "typeId": "cmpl1iuz3003m2yva74dukjhn"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl21rg90aad2yva6eao7uw1",
+            "typeId": "cmpl1j02v007d2yvae9zq10ap"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl21skx0aay2yvaix2lk0mn",
+            "typeId": "cmpl1it8j002g2yvapqahypnv"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl21skx0aay2yvaix2lk0mn",
+            "typeId": "cmpl1iwhv004y2yvabk6ha50t"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl21srs0ab22yvae2cj45v0",
+            "typeId": "cmpl1ks3p017m2yvaym0tzv2v"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl21tc50abd2yvajg3ehfxo",
+            "typeId": "cmpl1pri903r52yvaz0mg0ga8"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl21tiv0abh2yvazva3e9ff",
+            "typeId": "cmpl1iuz3003m2yva74dukjhn"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl21tiv0abh2yvazva3e9ff",
+            "typeId": "cmpl1j5wy00at2yvapbrzek0r"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl21y0u0adx2yva80ttlqf5",
+            "typeId": "cmpl1iuz3003m2yva74dukjhn"
+        },
+        {
+            "order": 1,
+            "cardId": "cmpl21y0u0adx2yva80ttlqf5",
+            "typeId": "cmpl1j02v007d2yvae9zq10ap"
+        },
+        {
+            "order": 0,
+            "cardId": "cmpl21y7l0ae12yvaftt326n3",
+            "typeId": "cmpl1j5wy00at2yvapbrzek0r"
+        }
+    ],
+    "languages": [
+        {
+            "code": "en",
+            "name": "English"
+        },
+        {
+            "code": "fr",
+            "name": "Français"
+        }
+    ],
+    "variantImages": [
+        {
+            "id": "cmpl1itny002r2yvab5mz1zil",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-015_p1.png",
+            "variantId": "cmpl1itnx002q2yvawqc5zipv",
+            "storageKey": "en/OP01-015_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1itup002v2yva1k58pdij",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-021_p2.png",
+            "variantId": "cmpl1ituo002u2yvauv4ioi2r",
+            "storageKey": "en/OP01-021_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1iuz7003p2yvapcqd5e9w",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-070_p2.png",
+            "variantId": "cmpl1iuz6003o2yvacnwr7rjk",
+            "storageKey": "en/OP01-070_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kcv900zn2yvao55mot7g",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001_p2.png",
+            "variantId": "cmpl1kcv900zm2yvac2n9v02b",
+            "storageKey": "en/OP01-001_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kd1x00zr2yval8sjph22",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-004_p1.png",
+            "variantId": "cmpl1kd1w00zq2yva8ba796nu",
+            "storageKey": "en/OP01-004_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kd8m00zv2yva9brv5hqw",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-005_p1.png",
+            "variantId": "cmpl1kd8m00zu2yvabo7v6ufd",
+            "storageKey": "en/OP01-005_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kdfd00zy2yvatsk8nxhj",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-005_p2.png",
+            "variantId": "cmpl1kdfd00zx2yvawiz43218",
+            "storageKey": "en/OP01-005_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kdm601022yvayvzak2l2",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-006_p1.png",
+            "variantId": "cmpl1kdm501012yval5pfflax",
+            "storageKey": "en/OP01-006_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kdsw01062yvaq9t00su5",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-013_p2.png",
+            "variantId": "cmpl1kdsw01052yvax2loi0ci",
+            "storageKey": "en/OP01-013_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kdzn01092yvaivj3y4ka",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-013_p3.png",
+            "variantId": "cmpl1kdzm01082yva1rls0h3g",
+            "storageKey": "en/OP01-013_p3.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1ke6d010c2yva453gsxff",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-013_p4.png",
+            "variantId": "cmpl1ke6c010b2yva7b12fgvb",
+            "storageKey": "en/OP01-013_p4.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1ked5010g2yva2m54f6wf",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-014_p1.png",
+            "variantId": "cmpl1ked4010f2yvaflz58ogd",
+            "storageKey": "en/OP01-014_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1keju010k2yva9irb3dfx",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p2.png",
+            "variantId": "cmpl1keju010j2yva6xpxhefj",
+            "storageKey": "en/OP01-016_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1keqk010n2yvav3okrlnw",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p5.png",
+            "variantId": "cmpl1keqk010m2yvabal279vh",
+            "storageKey": "en/OP01-016_p5.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kexb010q2yvaxseton51",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p7.png",
+            "variantId": "cmpl1kexa010p2yvax0w4rjao",
+            "storageKey": "en/OP01-016_p7.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kf42010u2yva5ldxg63w",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-017_p1.png",
+            "variantId": "cmpl1kf41010t2yvatyej9v67",
+            "storageKey": "en/OP01-017_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kfh2010x2yva30mauf5y",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-017_p2.png",
+            "variantId": "cmpl1kfh1010w2yvaal7httef",
+            "storageKey": "en/OP01-017_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kfns01102yva1q5my7d1",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-021_p1.png",
+            "variantId": "cmpl1kfns010z2yvavpvfxxj4",
+            "storageKey": "en/OP01-021_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kfuk01132yvafamwgqlz",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-021_p3.png",
+            "variantId": "cmpl1kfuj01122yvanyzywdpn",
+            "storageKey": "en/OP01-021_p3.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kg1b01172yvaffuys5ab",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-022_p1.png",
+            "variantId": "cmpl1kg1b01162yva0qtivl0b",
+            "storageKey": "en/OP01-022_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kg86011b2yvabobnun20",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-025_p3.png",
+            "variantId": "cmpl1kg85011a2yvahcz46tn2",
+            "storageKey": "en/OP01-025_p3.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mfdw01zr2yva6t734t1d",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-006_p3.png",
+            "variantId": "cmpl1mfdw01zq2yvaevb2kl3x",
+            "storageKey": "en/OP01-006_p3.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mfkm01zu2yvasumbhfkw",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-006_p4.png",
+            "variantId": "cmpl1mfkl01zt2yvamzyqsuri",
+            "storageKey": "en/OP01-006_p4.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mfrb01zx2yva0nrcwkz2",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-006_p5.png",
+            "variantId": "cmpl1mfrb01zw2yvazwzpoewr",
+            "storageKey": "en/OP01-006_p5.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mfy202002yvaiyvat50k",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-006_r1.png",
+            "variantId": "cmpl1mfy101zz2yva7bph6uvy",
+            "storageKey": "en/OP01-006_r1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mg4r02032yvam9xzxi9g",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p8.png",
+            "variantId": "cmpl1mg4r02022yva9p4mhl4t",
+            "storageKey": "en/OP01-016_p8.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mgbi02072yvat47x99nx",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-024_p3.png",
+            "variantId": "cmpl1mgbi02062yvar47lzd8k",
+            "storageKey": "en/OP01-024_p3.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mgia020a2yvag9r7gwkh",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-024_r1.png",
+            "variantId": "cmpl1mgia02092yva0lktez3u",
+            "storageKey": "en/OP01-024_r1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mgoz020e2yvao88xr2kt",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-029_p2.png",
+            "variantId": "cmpl1mgoz020d2yvam2ny760l",
+            "storageKey": "en/OP01-029_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mgvm020h2yvay25q2wq2",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-029_p3.png",
+            "variantId": "cmpl1mgvl020g2yvatoxwjtcv",
+            "storageKey": "en/OP01-029_p3.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mh2d020k2yvavgj0ent1",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-029_r1.png",
+            "variantId": "cmpl1mh2c020j2yvaj14vz88b",
+            "storageKey": "en/OP01-029_r1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mk2g021y2yvavts8tb3v",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-070_p4.png",
+            "variantId": "cmpl1mk2g021x2yva94iukqh1",
+            "storageKey": "en/OP01-070_p4.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mk9502212yvaamecio46",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-070_r1.png",
+            "variantId": "cmpl1mk9502202yvaapnkuosu",
+            "storageKey": "en/OP01-070_r1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mkfy02252yvase4oiyzb",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-078_p4.png",
+            "variantId": "cmpl1mkfx02242yvasftkgodu",
+            "storageKey": "en/OP01-078_p4.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mkmo02282yvalqgova50",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-078_r1.png",
+            "variantId": "cmpl1mkmn02272yvan78uo1c0",
+            "storageKey": "en/OP01-078_r1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1mkte022c2yvateajfwko",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-120_p5.png",
+            "variantId": "cmpl1mktd022b2yvaif9nhm0s",
+            "storageKey": "en/OP01-120_p5.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1ml07022f2yvaujxh7rfd",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-120_r1.png",
+            "variantId": "cmpl1ml06022e2yvadv30su7p",
+            "storageKey": "en/OP01-120_r1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1ml6z022i2yvaqh5sxs1d",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-120_r2.png",
+            "variantId": "cmpl1ml6y022h2yvajgzcsaku",
+            "storageKey": "en/OP01-120_r2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1p6bi03fc2yvavbynlega",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/EB01-011.png",
+            "variantId": "cmpl1p6bi03fb2yvahkcn3l7j",
+            "storageKey": "en/EB01-011.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1wjx807iy2yvas4qygfq6",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-073_p2.png",
+            "variantId": "cmpl1wjx707ix2yvatfp3jlcj",
+            "storageKey": "en/OP01-073_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1y4ej08dh2yvac7gtk5iw",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p4.png",
+            "variantId": "cmpl1y4ej08dg2yva0e1jk42v",
+            "storageKey": "en/OP01-016_p4.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1yxjr08sq2yvavwset4oa",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-078_p2.png",
+            "variantId": "cmpl1yxjq08sp2yva7kd1562g",
+            "storageKey": "en/OP01-078_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21dro0a3b2yva5tv0upji",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001.png",
+            "variantId": "cmpl21drn0a3a2yvatiodexyx",
+            "storageKey": "en/OP01-001.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21dyg0a3e2yva6e072xzv",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001_p1.png",
+            "variantId": "cmpl21dyf0a3d2yvav3wlurul",
+            "storageKey": "en/OP01-001_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21ew20a3v2yvazk2jppx8",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-004.png",
+            "variantId": "cmpl21ew20a3u2yvag04wc3uq",
+            "storageKey": "en/OP01-004.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21f2r0a3y2yvaezbzxo16",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-005.png",
+            "variantId": "cmpl21f2r0a3x2yvazqmkko76",
+            "storageKey": "en/OP01-005.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21f9h0a412yvaxn2ey0st",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-006.png",
+            "variantId": "cmpl21f9g0a402yvaeyci7wh2",
+            "storageKey": "en/OP01-006.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21fg90a452yva8f51782c",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-007.png",
+            "variantId": "cmpl21fg90a442yvam3uexmle",
+            "storageKey": "en/OP01-007.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21fn00a492yvac2z4ldzv",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-008.png",
+            "variantId": "cmpl21fn00a482yva4x9f05gc",
+            "storageKey": "en/OP01-008.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21fts0a4c2yvaqh8209u4",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-008_p1.png",
+            "variantId": "cmpl21fts0a4b2yva4ihrndzv",
+            "storageKey": "en/OP01-008_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21gra0a4v2yvatg416iqq",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-013.png",
+            "variantId": "cmpl21gra0a4u2yva126u6yd1",
+            "storageKey": "en/OP01-013.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21gxz0a4y2yvabv8vin2g",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-013_p1.png",
+            "variantId": "cmpl21gxz0a4x2yva06zw0fyf",
+            "storageKey": "en/OP01-013_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21h4r0a512yvausvg27hc",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-014.png",
+            "variantId": "cmpl21h4q0a502yva1cli6f8w",
+            "storageKey": "en/OP01-014.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21hbj0a542yvawr2aa7s6",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-015.png",
+            "variantId": "cmpl21hbj0a532yvaw7ea8cyw",
+            "storageKey": "en/OP01-015.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21hi80a572yva1uc1c6q3",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016.png",
+            "variantId": "cmpl21hi80a562yvaksv0fb7d",
+            "storageKey": "en/OP01-016.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21hoy0a5a2yva34r40sr7",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p1.png",
+            "variantId": "cmpl21hox0a592yva4uoefxps",
+            "storageKey": "en/OP01-016_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21hvo0a5d2yvagydubjdp",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-017.png",
+            "variantId": "cmpl21hvn0a5c2yvaqt9nvs69",
+            "storageKey": "en/OP01-017.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21imk0a5s2yvafsqev1ks",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-021.png",
+            "variantId": "cmpl21imj0a5r2yvabvxq229h",
+            "storageKey": "en/OP01-021.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21it80a5v2yva7wphjjrb",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-022.png",
+            "variantId": "cmpl21it70a5u2yvacqjn4mb4",
+            "storageKey": "en/OP01-022.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21j6m0a622yvabhe7menl",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-024.png",
+            "variantId": "cmpl21j6m0a612yva27trz1p2",
+            "storageKey": "en/OP01-024.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21jdf0a652yvamebxkoe2",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-024_p1.png",
+            "variantId": "cmpl21jde0a642yva31pbeczd",
+            "storageKey": "en/OP01-024_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21jk60a682yvaxicm26vd",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-025.png",
+            "variantId": "cmpl21jk60a672yva67p5dz8t",
+            "storageKey": "en/OP01-025.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21jqx0a6b2yvad1yym036",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-025_p1.png",
+            "variantId": "cmpl21jqx0a6a2yvan80ecs7x",
+            "storageKey": "en/OP01-025_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21khs0a6q2yvalspl5qr9",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-029.png",
+            "variantId": "cmpl21khs0a6p2yvammcf4qow",
+            "storageKey": "en/OP01-029.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21koi0a6u2yva0cexg6c8",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-030.png",
+            "variantId": "cmpl21koh0a6t2yvaeqf54w41",
+            "storageKey": "en/OP01-030.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21rgh0aag2yvacofrt773",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-060.png",
+            "variantId": "cmpl21rgg0aaf2yvaq7e99lp0",
+            "storageKey": "en/OP01-060.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21rn90aaj2yva1hjm515m",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-060_p1.png",
+            "variantId": "cmpl21rn90aai2yva4rbmqac3",
+            "storageKey": "en/OP01-060_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21sl60ab12yvaoq8uvez8",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-063.png",
+            "variantId": "cmpl21sl50ab02yvamt20jrmb",
+            "storageKey": "en/OP01-063.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21ss00ab52yva41q6sazp",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-064.png",
+            "variantId": "cmpl21srz0ab42yvatq02honu",
+            "storageKey": "en/OP01-064.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21syp0ab82yvabsxgfbg1",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-064_p1.png",
+            "variantId": "cmpl21syp0ab72yvaa1m38w7h",
+            "storageKey": "en/OP01-064_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21tca0abg2yva3lw3j1r1",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-066.png",
+            "variantId": "cmpl21tca0abf2yvaboabocz4",
+            "storageKey": "en/OP01-066.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21tj20abk2yvain4jt0pc",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-067.png",
+            "variantId": "cmpl21tj20abj2yvafyr2pupb",
+            "storageKey": "en/OP01-067.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21tpv0abn2yva9c4scba9",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-067_p1.png",
+            "variantId": "cmpl21tpu0abm2yvaaedqyz3x",
+            "storageKey": "en/OP01-067_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21ua90aby2yvadmwg4dk7",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-070.png",
+            "variantId": "cmpl21ua80abx2yvakbnr3hk2",
+            "storageKey": "en/OP01-070.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21ugz0ac12yvas5c9n2pc",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-070_p1.png",
+            "variantId": "cmpl21ugz0ac02yvaf8qyuryx",
+            "storageKey": "en/OP01-070_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21v180acc2yvayfk2s82r",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-073.png",
+            "variantId": "cmpl21v170acb2yva8rb3sz0w",
+            "storageKey": "en/OP01-073.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21v7y0acf2yva6zfgkqob",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-073_p1.png",
+            "variantId": "cmpl21v7y0ace2yvahgs1eav8",
+            "storageKey": "en/OP01-073_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21wci0ad12yvab4njfv06",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-078.png",
+            "variantId": "cmpl21wci0ad02yvaf7vysd0d",
+            "storageKey": "en/OP01-078.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21wja0ad42yvatim5ys12",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-078_p1.png",
+            "variantId": "cmpl21wja0ad32yvaaagb372j",
+            "storageKey": "en/OP01-078_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21y120ae02yva7my09vte",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-086.png",
+            "variantId": "cmpl21y120adz2yvajq5wakzj",
+            "storageKey": "en/OP01-086.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl21y7q0ae42yvaz2bcyayx",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-087.png",
+            "variantId": "cmpl21y7q0ae32yva4xo8uvrk",
+            "storageKey": "en/OP01-087.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl225ph0aib2yvazqxj3xev",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-120.png",
+            "variantId": "cmpl225ph0aia2yvac4dtaony",
+            "storageKey": "en/OP01-120.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl225wb0aie2yvae7n20xds",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-120_p1.png",
+            "variantId": "cmpl225wa0aid2yvayvfmj4g8",
+            "storageKey": "en/OP01-120_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl226310aih2yva9jtqaulp",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-120_p2.png",
+            "variantId": "cmpl226310aig2yva21kg5wun",
+            "storageKey": "en/OP01-120_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl23djk0b4h2yva26jtx2ni",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-060_p2.png",
+            "variantId": "cmpl23djj0b4g2yva9a07d9t5",
+            "storageKey": "en/OP01-060_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl23dqe0b4k2yvax8jylqni",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-073_r1.png",
+            "variantId": "cmpl23dqd0b4j2yvavqza3rbc",
+            "storageKey": "en/OP01-073_r1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl23dx80b4n2yvaxp3xtmik",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-086_r1.png",
+            "variantId": "cmpl23dx80b4m2yvajuwki9e0",
+            "storageKey": "en/OP01-086_r1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl241pr0bgi2yvajusweaj6",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p3.png",
+            "variantId": "cmpl241pq0bgh2yvanb0s5lzv",
+            "storageKey": "en/OP01-016_p3.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl241wj0bgl2yva74279lyf",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-025_p2.png",
+            "variantId": "cmpl241wi0bgk2yvaln1uzdkg",
+            "storageKey": "en/OP01-025_p2.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl271qv0csg2yva3eekix4n",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-006_p1.webp",
+            "variantId": "cmpl1kdm501012yval5pfflax",
+            "storageKey": "fr/OP01-006_p1.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl271xi0csi2yvatayisuog",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-006_p2.webp",
+            "variantId": "cmpl271xh0csh2yvada7zxuih",
+            "storageKey": "fr/OP01-006_p2.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl272470csk2yvaq6gq9lc0",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-006_p3.webp",
+            "variantId": "cmpl1mfdw01zq2yvaevb2kl3x",
+            "storageKey": "fr/OP01-006_p3.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl272au0csm2yvair97yw80",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-006_p4.webp",
+            "variantId": "cmpl1mfkl01zt2yvamzyqsuri",
+            "storageKey": "fr/OP01-006_p4.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl272hg0csp2yvahdk5hw9d",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-016_p1.webp",
+            "variantId": "cmpl21hox0a592yva4uoefxps",
+            "storageKey": "fr/OP01-016_p1.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl272o50css2yvaovcaliep",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-024_p1.webp",
+            "variantId": "cmpl21jde0a642yva31pbeczd",
+            "storageKey": "fr/OP01-024_p1.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl272us0csu2yva0k5lnvzs",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-024_p2.webp",
+            "variantId": "cmpl272ur0cst2yvan9qp3jz0",
+            "storageKey": "fr/OP01-024_p2.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl2731e0csx2yva762kl8fq",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-029_p1.webp",
+            "variantId": "cmpl2731e0csw2yva48929qt0",
+            "storageKey": "fr/OP01-029_p1.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl273810csz2yvazna9l03y",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-029_p2.webp",
+            "variantId": "cmpl1mgoz020d2yvam2ny760l",
+            "storageKey": "fr/OP01-029_p2.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl273eo0ct12yvacmh7sm6t",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-029_p3.webp",
+            "variantId": "cmpl1mgvl020g2yvatoxwjtcv",
+            "storageKey": "fr/OP01-029_p3.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl276d50cu42yva9xpowyt8",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-070_p1.webp",
+            "variantId": "cmpl21ugz0ac02yvaf8qyuryx",
+            "storageKey": "fr/OP01-070_p1.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl276js0cu62yva01w93ugr",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-070_p2.webp",
+            "variantId": "cmpl1iuz6003o2yvacnwr7rjk",
+            "storageKey": "fr/OP01-070_p2.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl276qf0cu92yvavqjebaap",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-078_p1.webp",
+            "variantId": "cmpl21wja0ad32yvaaagb372j",
+            "storageKey": "fr/OP01-078_p1.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl276x30cub2yvaztwfi5rs",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-078_p2.webp",
+            "variantId": "cmpl1yxjq08sp2yva7kd1562g",
+            "storageKey": "fr/OP01-078_p2.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl2773r0cue2yvajqkjre2t",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-120_p1.webp",
+            "variantId": "cmpl225wa0aid2yvayvfmj4g8",
+            "storageKey": "fr/OP01-120_p1.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl277af0cug2yvau7korgay",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-120_p2.webp",
+            "variantId": "cmpl226310aig2yva21kg5wun",
+            "storageKey": "fr/OP01-120_p2.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl277h30cui2yvarppk5bgg",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-120_p3.webp",
+            "variantId": "cmpl277h30cuh2yvar2skxzob",
+            "storageKey": "fr/OP01-120_p3.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl2h1ah0gs52yvaeych9xhi",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-060_p1.webp",
+            "variantId": "cmpl21rn90aai2yva4rbmqac3",
+            "storageKey": "fr/OP01-060_p1.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl2h1h50gs82yva3jf1dkou",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-073_p1.webp",
+            "variantId": "cmpl21v7y0ace2yvahgs1eav8",
+            "storageKey": "fr/OP01-073_p1.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl2h1nt0gsb2yvaxphc9vqr",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-086_p1.webp",
+            "variantId": "cmpl2h1nt0gsa2yvap4k5858c",
+            "storageKey": "fr/OP01-086_p1.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmq0nm1xm00wsuavarczvrcmg",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-029_p4.png",
+            "variantId": "cmq0nm1xm00wruavaeybldi4r",
+            "storageKey": "en/OP01-029_p4.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmq0nm24c00wvuavaezr1ogf2",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-030_p1.png",
+            "variantId": "cmq0nm24c00wuuava4mjxk2xt",
+            "storageKey": "en/OP01-030_p1.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmvnmzioj01aqthvah8us966e",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p9.png",
+            "variantId": "cmvnmziof01apthva0cex0o1v",
+            "storageKey": "en/OP01-016_p9.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmvnn27cp0c0uthvapkm8c3wi",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-016_p2.webp",
+            "variantId": "cmpl1keju010j2yva6xpxhefj",
+            "storageKey": "fr/OP01-016_p2.png",
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmxc14h1n094r0gvayev13c9c",
+            "sourceUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p10.png",
+            "variantId": "cmxc14h1l094q0gva4lyjf813",
+            "storageKey": "en/OP01-016_p10.png",
+            "languageCode": "en"
+        },
+        {
+            "id": "cmxc1p2r30fo90gvato5y5pvw",
+            "sourceUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP01-016_p3.webp",
+            "variantId": "cmpl241pq0bgh2yvanb0s5lzv",
+            "storageKey": "fr/OP01-016_p3.png",
+            "languageCode": "fr"
+        }
+    ],
+    "cardTranslations": [
+        {
+            "id": "cmpl1itnq002p2yvaohabgfbs",
+            "name": "Tony Tony.Chopper",
+            "cardId": "cmpl1itno002o2yva3qbeh8rl",
+            "effect": "[DON!! x1] [When Attacking] You may trash 1 card from your hand: Add up to 1 {Straw Hat Crew} type Character card other than [Tony Tony.Chopper] with a cost of 4 or less from your trash to your hand.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1ituk002t2yvasenaqwpu",
+            "name": "Franky",
+            "cardId": "cmpl1ituj002s2yvav5ofsu2z",
+            "effect": "[DON!! x1] This Character can also attack your opponent's active Characters.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1iuz2003l2yvaizkrhfkj",
+            "name": "Dracule Mihawk",
+            "cardId": "cmpl1iuz1003k2yvao5ehfwub",
+            "effect": "[On Play] Place up to 1 Character with a cost of 7 or less at the bottom of the owner's deck.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1kcv100zl2yva51zykju5",
+            "name": "Roronoa Zoro",
+            "cardId": "cmpl1kcuz00zk2yvac1t32yfl",
+            "effect": "[DON!! x1] [Your Turn] All of your Characters gain +1000 power.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1kd1t00zp2yva3r2r6haz",
+            "name": "Usopp",
+            "cardId": "cmpl1kd1s00zo2yvaowf31sd8",
+            "effect": "[DON!! x1] [Your Turn] [Once Per Turn] Draw 1 card when your opponent activates an Event.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1kd8i00zt2yvavjsw6wer",
+            "name": "Uta",
+            "cardId": "cmpl1kd8h00zs2yvaofq4ea2u",
+            "effect": "[On Play] Add up to 1 red Character card other than [Uta] with a cost of 3 or less from your trash to your hand.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1kdm201002yvaaxo2qyb3",
+            "name": "Otama",
+            "cardId": "cmpl1kdm000zz2yvadke4y61g",
+            "effect": "[On Play] Give up to 1 of your opponent's Characters −2000 power during this turn.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1kdss01042yvanj5tl7um",
+            "name": "Sanji",
+            "cardId": "cmpl1kdsr01032yvalk1no4n6",
+            "effect": "[Activate: Main] [Once Per Turn] You may add 1 card from your Life area to your hand: This Character gains +2000 power during this turn. Then, give this Character up to 2 rested DON!! cards.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1kecy010e2yva6as7irnm",
+            "name": "Jinbe",
+            "cardId": "cmpl1kecw010d2yvalvnavxtf",
+            "effect": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [DON!! x1] [On Block] Play up to 1 red Character card with a cost of 2 or less from your hand.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1kejq010i2yvacvrtq9ff",
+            "name": "Nami",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "effect": "[On Play] Look at 5 cards from the top of your deck; reveal up to 1 {Straw Hat Crew} type card other than [Nami] and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1kf3x010s2yvavzb9qc87",
+            "name": "Nico Robin",
+            "cardId": "cmpl1kf3w010r2yvavjwhr0lm",
+            "effect": "[DON!! x1] [When Attacking] K.O. up to 1 of your opponent's Characters with 3000 power or less.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1kg1701152yvazdnu7lko",
+            "name": "Brook",
+            "cardId": "cmpl1kg1601142yvadjfwz4h3",
+            "effect": "[DON!! x1] [When Attacking] Give up to 2 of your opponent's Characters －2000 power during this turn.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1kg7x01192yvaz0fkc4f4",
+            "name": "Roronoa Zoro",
+            "cardId": "cmpl1kg7w01182yvacdfka1ht",
+            "effect": "[Rush] (This card can attack on the turn in which it is played.)",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1mgbc02052yva116etw0k",
+            "name": "Monkey.D.Luffy",
+            "cardId": "cmpl1mgbb02042yva9y1whchi",
+            "effect": "[DON!! x2] This Character cannot be K.O.'d in battle by <Strike> attribute Characters. [Activate: Main] [Once Per Turn] Give this Character up to 2 rested DON!! cards.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1mgov020c2yva1i4obab1",
+            "name": "Radical Beam!!",
+            "cardId": "cmpl1mgou020b2yvatydp2yeu",
+            "effect": "[Counter] Up to 1 of your Leader or Character cards gains +2000 power during this battle. Then, if you have 2 or less Life cards, that card gains an additional +2000 power.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": "[Trigger] Up to 1 of your Leader or Character cards gains +1000 power during this turn."
+        },
+        {
+            "id": "cmpl1mkfr02232yvat3efeonc",
+            "name": "Boa Hancock",
+            "cardId": "cmpl1mkfq02222yvab7d0jrsn",
+            "effect": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [DON!! x1] [When Attacking]/[On Block] Draw 1 card if you have 5 or less cards in your hand.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1mkt7022a2yvadncsn5ck",
+            "name": "Shanks",
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "effect": "[Rush] (This card can attack on the turn in which it is played.) [When Attacking] Your opponent cannot activate a [Blocker] Character that has 2000 or less power during this battle.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1p6be03fa2yva4kecawzw",
+            "name": "Mini-Merry",
+            "cardId": "cmpl1p6bd03f92yvab0eh413g",
+            "effect": "[Activate: Main] You may rest this card and place 1 of your Characters with 1000 base power at the bottom of your deck: Draw 1 card.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl1wjx107iw2yvawyrxz2ur",
+            "name": "Donquixote Doflamingo",
+            "cardId": "cmpl1wjx007iv2yva54wd2piz",
+            "effect": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [On Play] Look at 5 cards from the top of your deck and place them at the top or bottom of the deck in any order.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl21fg30a432yvad7qzz8y8",
+            "name": "Caribou",
+            "cardId": "cmpl21fg20a422yva7i07ow1v",
+            "effect": "[On K.O.] K.O. up to 1 of your opponent's Characters with 4000 power or less.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl21fmu0a472yvaj9ogsfuy",
+            "name": "Cavendish",
+            "cardId": "cmpl21fmt0a462yvahh6gf5a2",
+            "effect": "[On Play] You may add 1 card from your Life area to your hand: This Character gains [Rush] during this turn. (This card can attack on the turn in which it is played.)",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl21koe0a6s2yvandeu89jf",
+            "name": "In Two Years!! At the Sabaody Archipelago!!",
+            "cardId": "cmpl21kod0a6r2yvaqasjf3k9",
+            "effect": "[Main] Look at 5 cards from the top of your deck; reveal up to 1 {Straw Hat Crew} type Character card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": "[Trigger] Activate this card's [Main] effect."
+        },
+        {
+            "id": "cmpl21rga0aae2yvaeph3ja6g",
+            "name": "Donquixote Doflamingo",
+            "cardId": "cmpl21rg90aad2yva6eao7uw1",
+            "effect": "[DON!! x2] [When Attacking] ➀ (You may rest the specified number of DON!! cards in your cost area.): Reveal 1 card from the top of your deck. If that card is a {The Seven Warlords of the Sea} type Character card with a cost of 4 or less, you may play that card rested.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl21skz0aaz2yvaf9ntxflf",
+            "name": "Arlong",
+            "cardId": "cmpl21skx0aay2yvaix2lk0mn",
+            "effect": "[DON!! x1] [Activate: Main] You may rest this Character: Choose 1 card from your opponent's hand; your opponent reveals that card. If the revealed card is an Event, place up to 1 card from your opponent's Life area at the bottom of the owner's deck.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl21sru0ab32yvab0x8oop8",
+            "name": "Alvida",
+            "cardId": "cmpl21srs0ab22yvae2cj45v0",
+            "effect": "[DON!! x1] [When Attacking] You may trash 1 card from your hand: Return up to 1 of your opponent's Characters with a cost of 3 or less to the owner's hand.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl21tc60abe2yva6yj8y0z4",
+            "name": "Krieg",
+            "cardId": "cmpl21tc50abd2yvajg3ehfxo",
+            "effect": "-",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl21tiw0abi2yvau5q5l2uu",
+            "name": "Crocodile",
+            "cardId": "cmpl21tiv0abh2yvazva3e9ff",
+            "effect": "[Banish] (When this card deals damage, the target card is trashed without activating its Trigger.) [DON!! x1] Give blue Events in your hand −1 cost.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl21y0w0ady2yva3s0xb2ug",
+            "name": "Overheat",
+            "cardId": "cmpl21y0u0adx2yva80ttlqf5",
+            "effect": "[Counter] Up to 1 of your Leader or Character cards gains +4000 power during this battle. Then, return up to 1 active Character with a cost of 3 or less to the owner's hand.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": "[Trigger] Return up to 1 Character with a cost of 4 or less to the owner's hand."
+        },
+        {
+            "id": "cmpl21y7m0ae22yvaqlro2zth",
+            "name": "Officer Agents",
+            "cardId": "cmpl21y7l0ae12yvaftt326n3",
+            "effect": "[Counter] Play up to 1 {Baroque Works} type Character card with a cost of 3 or less from your hand.",
+            "overridden": false,
+            "languageCode": "en",
+            "triggerEffect": "[Trigger] Activate this card's [Counter] effect."
+        },
+        {
+            "id": "cmpl271qs0cse2yvax48nywwd",
+            "name": "O-Tama",
+            "cardId": "cmpl1kdm000zz2yvadke4y61g",
+            "effect": "[Jouée] Jusqu'à 1 Personnage adverse perd -2000 de puissance pour tout le tour.",
+            "overridden": false,
+            "languageCode": "fr",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl272hd0csn2yvagk5h9igj",
+            "name": "Nami",
+            "cardId": "cmpl1kejp010h2yvajloa4aby",
+            "effect": "[Jouée] Regardez 5 cartes du dessus de votre deck, révélez jusqu'à 1 carte de type {Équipage de Chapeau de paille} autre que [Nami] et ajoutez-la à votre main. Puis, placez les cartes restantes au-dessous de votre deck dans l'ordre de votre choix.",
+            "overridden": false,
+            "languageCode": "fr",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl272o10csq2yvaqoaputlq",
+            "name": "Monkey D. Luffy",
+            "cardId": "cmpl1mgbb02042yva9y1whchi",
+            "effect": "[DON!! x2] Ce Personnage ne peut pas être mis KO en combat par un Personnage ayant l'attribut <Frappe>. [Activation : Principale] [Une fois par tour] Donnez jusqu'à 2 cartes DON!! épuisées à ce Personnage.",
+            "overridden": false,
+            "languageCode": "fr",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl2731c0csv2yva4ioua2tu",
+            "name": "Radical Beam !!",
+            "cardId": "cmpl1mgou020b2yvatydp2yeu",
+            "effect": "[Contre] Jusqu'à 1 de vos Leaders ou Personnages gagne +2000 de puissance pour tout le combat. Puis, si vous avez 2 cartes ou moins dans votre Vie, il gagne de nouveau +2000 de puissance pour tout le combat.",
+            "overridden": false,
+            "languageCode": "fr",
+            "triggerEffect": "[Déclenchement] Jusqu'à 1 de vos Leaders ou Personnages gagne +1000 de puissance pour tout le tour."
+        },
+        {
+            "id": "cmpl276d20cu22yvawasvw4yz",
+            "name": "Dracule Mihawk",
+            "cardId": "cmpl1iuz1003k2yvao5ehfwub",
+            "effect": "[Jouée] Placez au-dessous du deck de son propriétaire jusqu'à 1 Personnage ayant un coût de 7 ou moins.",
+            "overridden": false,
+            "languageCode": "fr",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl276qb0cu72yvamj1t0g0b",
+            "name": "Boa Hancock",
+            "cardId": "cmpl1mkfq02222yvab7d0jrsn",
+            "effect": "[Bloqueur] (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.) [DON!! x1] [En attaquant]/[En bloquant] Si vous avez 5 cartes ou moins dans votre main, piochez 1 carte.",
+            "overridden": false,
+            "languageCode": "fr",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl2773n0cuc2yvayc59an5x",
+            "name": "Shanks",
+            "cardId": "cmpl1mkt602292yvay5xmwhzy",
+            "effect": "[Initiative] (Cette carte peut attaquer durant le tour où elle est jouée.) [En attaquant] Votre adversaire ne peut pas activer l'effet [Bloqueur] de ses Personnages ayant 2000 de puissance ou moins pour tout le combat.",
+            "overridden": false,
+            "languageCode": "fr",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl2h1ad0gs32yvacifhj0jr",
+            "name": "Don Quijote Doflamingo",
+            "cardId": "cmpl21rg90aad2yva6eao7uw1",
+            "effect": "[DON!! x2] [En attaquant] Vous pouvez épuiser 1 de vos cartes DON!! : Révélez la carte du dessus de votre deck ; si c'est une carte Personnage de type {Sept grands corsaires} ayant un coût de 4 ou moins, vous pouvez la jouer épuisée.",
+            "overridden": false,
+            "languageCode": "fr",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl2h1h10gs62yvan4hvl1w3",
+            "name": "Don Quijote Doflamingo",
+            "cardId": "cmpl1wjx007iv2yva54wd2piz",
+            "effect": "[Bloqueur] (Après que votre adversaire a déclaré une attaque, vous pouvez épuiser cette carte pour qu'elle devienne la cible de l'attaque.) [Jouée] Regardez 5 cartes du dessus de votre deck, réorganisez-les dans l'ordre de votre choix et placez-les au-dessus ou au-dessous de votre deck.",
+            "overridden": false,
+            "languageCode": "fr",
+            "triggerEffect": null
+        },
+        {
+            "id": "cmpl2h1nq0gs92yvafyckhpvg",
+            "name": "Overheat",
+            "cardId": "cmpl21y0u0adx2yva80ttlqf5",
+            "effect": "[Contre] Jusqu'à 1 de vos Leaders ou Personnages gagne +4000 de puissance pour tout le combat. Puis, renvoyez à la main de son propriétaire jusqu'à 1 Personnage redressé ayant un coût de 3 ou moins.",
+            "overridden": false,
+            "languageCode": "fr",
+            "triggerEffect": "[Déclenchement] Renvoyez à la main de son propriétaire jusqu'à 1 Personnage ayant un coût de 4 ou moins."
+        }
+    ],
+    "typeTranslations": [
+        {
+            "id": "cmpl1ioha00042yvar8ax3rf1",
+            "label": "Supernovas",
+            "typeId": "cmpl1ioh700032yva3qjmsn88",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1iq73000i2yvaqhsnkmne",
+            "label": "Animal",
+            "typeId": "cmpl1iq71000h2yvax2pqnbei",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1iq76000k2yvabpoainvt",
+            "label": "Straw Hat Crew",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1iqe5000q2yvavuz19jbz",
+            "label": "Beautiful Pirates",
+            "typeId": "cmpl1iqe3000p2yvarby7yl05",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1iql2000w2yvajt52o97i",
+            "label": "FILM",
+            "typeId": "cmpl1iqkz000v2yvacgj5i5px",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1it8l002h2yvau8adtbdr",
+            "label": "Fish-Man",
+            "typeId": "cmpl1it8j002g2yvapqahypnv",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1iu1e002z2yvasa5nfhzi",
+            "label": "Land of Wano",
+            "typeId": "cmpl1iu1d002y2yvafdtizkir",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1iuz5003n2yvaob2k4l8n",
+            "label": "The Seven Warlords of the Sea",
+            "typeId": "cmpl1iuz3003m2yva74dukjhn",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1iwhx004z2yvaz71w0yjk",
+            "label": "Arlong Pirates",
+            "typeId": "cmpl1iwhv004y2yvabk6ha50t",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1iy02005z2yvazv5qv5ws",
+            "label": "The Four Emperors",
+            "typeId": "cmpl1iy01005y2yva6r50vqus",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1j02w007e2yvaxfix2yvj",
+            "label": "Donquixote Pirates",
+            "typeId": "cmpl1j02v007d2yvae9zq10ap",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1j5wz00au2yvazukhhwpx",
+            "label": "Baroque Works",
+            "typeId": "cmpl1j5wy00at2yvapbrzek0r",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1jb0d00dx2yvacn6bdf3f",
+            "label": "Red-Haired Pirates",
+            "typeId": "cmpl1jb0c00dw2yvaprix1tuf",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1kglq011l2yvaxpbm8nbh",
+            "label": "Kuja Pirates",
+            "typeId": "cmpl1kglp011k2yvaatfxfffp",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1ks3r017n2yval6jr13yz",
+            "label": "Buggy Pirates",
+            "typeId": "cmpl1ks3p017m2yvaym0tzv2v",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1pria03r62yva6a4k64ul",
+            "label": "Krieg Pirates",
+            "typeId": "cmpl1pri903r52yvaz0mg0ga8",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl1tvzv062v2yvatco3dxsz",
+            "label": "Caribou Pirates",
+            "typeId": "cmpl1tvzt062u2yvayvsij1xa",
+            "overridden": false,
+            "languageCode": "en"
+        },
+        {
+            "id": "cmpl24x3a0bxu2yva525sy5pm",
+            "label": "FILM",
+            "typeId": "cmpl1iqkz000v2yvacgj5i5px",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl24x3b0bxv2yva2v4wplyo",
+            "label": "Équipage de Chapeau de paille",
+            "typeId": "cmpl1iq75000j2yvaib8yrnt7",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl24y890by12yvac0vuxdxs",
+            "label": "Supernovae",
+            "typeId": "cmpl1ioh700032yva3qjmsn88",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl24z5i0bye2yvas6pbstde",
+            "label": "Animal",
+            "typeId": "cmpl1iq71000h2yvax2pqnbei",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl250g90bz02yva9skck1g3",
+            "label": "Équipage de Don Quijote",
+            "typeId": "cmpl1j02v007d2yvae9zq10ap",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl251090bz82yvae46pyr1m",
+            "label": "Pays de Wano",
+            "typeId": "cmpl1iu1d002y2yvafdtizkir",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl252hj0bzz2yva2qgv83qw",
+            "label": "Sept grands corsaires",
+            "typeId": "cmpl1iuz3003m2yva74dukjhn",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl252hk0c002yvab2hyeppy",
+            "label": "Baroque Works",
+            "typeId": "cmpl1j5wy00at2yvapbrzek0r",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl254c80c0u2yvau4nw09ir",
+            "label": "Équipage du Roux",
+            "typeId": "cmpl1jb0c00dw2yvaprix1tuf",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl256r00c1z2yvafg6qkecy",
+            "label": "Quatre Empereurs",
+            "typeId": "cmpl1iy01005y2yva6r50vqus",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl25ci80c4k2yva0jyk2kov",
+            "label": "Équipage des Kuja",
+            "typeId": "cmpl1kglp011k2yvaatfxfffp",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl25exc0c5k2yvaanmo5whb",
+            "label": "Équipage des jolis pirates",
+            "typeId": "cmpl1iqe3000p2yvarby7yl05",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl25jkj0c7j2yvan44zzvky",
+            "label": "Bande à Baggy",
+            "typeId": "cmpl1ks3p017m2yvaym0tzv2v",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl26e0f0cjk2yvaeoc1n7tc",
+            "label": "Hommes-poissons",
+            "typeId": "cmpl1it8j002g2yvapqahypnv",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl282ik0d5j2yvar66ffsq3",
+            "label": "Équipage d'Arlong",
+            "typeId": "cmpl1iwhv004y2yvabk6ha50t",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl29xty0dwa2yvapbmlhdgk",
+            "label": "Équipage de Krieg",
+            "typeId": "cmpl1pri903r52yvaz0mg0ga8",
+            "overridden": false,
+            "languageCode": "fr"
+        },
+        {
+            "id": "cmpl2ew810fyy2yvaiy0fkh6z",
+            "label": "Équipage de Caribou",
+            "typeId": "cmpl1tvzt062u2yvayvsij1xa",
+            "overridden": false,
+            "languageCode": "fr"
+        }
+    ]
+}

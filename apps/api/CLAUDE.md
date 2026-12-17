@@ -21,11 +21,13 @@ prisma/  docs/  http/                 schema + migrations, reference docs, manua
 - **Deck rules** (`decks/internal/assertDeckRules`): leader, color intersection, at most 4 copies per `Card.code`, at most 50 cards, no DON!! or Leader in the main deck.
 - **Auth guard is global.** Routes are protected unless they opt out with `@AllowAnonymous()`, as the cards routes do.
 - **`internal/`** holds each module's Prisma `include` objects, `mapX` row-to-DTO functions and `buildXWhere` builders.
+- **App-wide settings** (global pipes, prefix, CORS) go in `src/configure-app.ts`, shared by `main.ts` and the integration tests. Set in `main.ts`, they would not be tested.
 
 ## How Claude should operate within it
 
 ```bash
 npm run build | lint | test
+npm run test:int                                       # integration tests, needs Postgres (see README.md)
 npx vitest run src/decks/internal/deck-rules.spec.ts   # one file
 npx vitest run -t "nom du test"                        # one test by name
 npx prisma migrate dev && npx prisma generate

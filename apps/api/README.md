@@ -46,6 +46,17 @@ npm run test:cov       # vitest with coverage
 npm run ingest:punk    # ingest cards from buhbbl/punk-records (idempotent, incremental)
 ```
 
+## Tests d'intégration
+
+De vraies requêtes HTTP sur le vrai `AppModule`, contre Postgres. Depuis `apps/api`, Postgres démarré :
+
+```bash
+docker compose up -d --wait db
+npm run test:int
+```
+
+La base `rayway_test` est créée et migrée automatiquement, puis vidée avant chaque test et repeuplée avec `test/integration/fixtures/catalog.json` (un extrait figé du catalogue). La base de dev n'est pas touchée. Pour viser un autre Postgres, définir `TEST_DATABASE_URL` ; le nom de la base doit finir par `_test`.
+
 ## Modules
 
 | Module     | Status | Notes                                                                 |
