@@ -1,0 +1,27 @@
+import { defineConfig } from "vitest/config";
+import swc from "unplugin-swc";
+
+// La base vient de TEST_DATABASE_URL, jamais du DATABASE_URL de .env (qui est la base de dev).
+const databaseUrl = process.env.TEST_DATABASE_URL
+    ?? "postgresql://rayway:rayway@localhost:5432/rayway_test?schema=public";
+
+export default defineConfig({
+    test: {
+        globals: true,
+        root: "./",
+        include: ["test/integration/**/*.test.ts"],
+        environment: "node",
+        // Tous les fichiers partagent une seule base : ils doivent tourner l'un après l'autre.
+        fileParallelism: false,
+        globalSetup: ["test/integration/global-setup.ts"],
+        setupFiles: ["test/integration/setup.ts"],
+        env: {
+            DATABASE_URL: databaseUrl,
+            BETTER_AUTH_SECRET: "secret-de-test-sans-aucune-valeur-reelle",
+            BETTER_AUTH_URL: "http://localhost:3000",
+            IMAGE_STORAGE_PATH: "test/integration/fixtures",
+            IMAGE_BASE_URL: "http://localhost:3000/images",
+        },
+    },
+    plugins: [swc.vite()]
+})

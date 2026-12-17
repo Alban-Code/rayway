@@ -18,7 +18,8 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "seed": "tsx prisma/seed",
-    "ingest:punk": "tsx src/ingestion/punk-records/run.ts"
+    "ingest:punk": "tsx src/ingestion/punk-records/run.ts",
+    "test:int": "vitest run --config vitest.integration.config.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
