@@ -37,7 +37,7 @@ export class DecksService {
 
         const deck = await this.prisma.deck.findUnique({ where: { id: deckId }, include });
         if (!deck || (deck.userId !== userId && !deck.isPublic)) {
-            throw deckNotFound(deckId);
+            throw deckNotFound();
         }
 
         return mapDeckDetail(deck);
@@ -130,10 +130,10 @@ export class DecksService {
 
     private async assertOwnership(deckId: string, userId: string) {
         const deck = await this.prisma.deck.findUnique({ where: { id: deckId } });
-        if (deck === null) throw deckNotFound(deckId);
+        if (deck === null) throw deckNotFound();
 
         // Does it belong to the current user ?
-        if (deck.userId !== userId) throw deckNotFound(deckId);
+        if (deck.userId !== userId) throw deckNotFound();
     }
 
     private getCodesAndCheckDuplicates(dto: CreateDeckDto): string[] {

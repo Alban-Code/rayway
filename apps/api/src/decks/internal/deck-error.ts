@@ -17,7 +17,7 @@ export function deckRefused(code: DeckErrorCode, message: string) {
     return new BadRequestException({ statusCode: HttpStatus.BAD_REQUEST, error: "Bad Request", code, message });
 }
 
-export function deckNotFound(deckId: string) {
+export function deckNotFound() {
     const code: DeckErrorCode = "DECK_NOT_FOUND";
-    return new NotFoundException({ statusCode: HttpStatus.NOT_FOUND, error: "Not Found", code, message: `Deck ${deckId} not found` });
+    return new NotFoundException({ statusCode: HttpStatus.NOT_FOUND, error: "Not Found", code, message: "Deck not found" });
 }
