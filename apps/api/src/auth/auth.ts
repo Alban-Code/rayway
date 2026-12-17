@@ -13,5 +13,9 @@ export const auth = betterAuth({
         enabled: true,
         requireEmailVerification: false,
     },
-    trustedOrigins: ['http://localhost:5173']
+    trustedOrigins: ['http://localhost:5173'],
+    advanced: {
+        // Déjà la valeur en prod. Explicite, car Better Auth coupe la vérification quand il détecte NODE_ENV=test.
+        disableOriginCheck: false,
+    }
 })
