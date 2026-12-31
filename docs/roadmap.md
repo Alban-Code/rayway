@@ -11,7 +11,7 @@ Décisions d'architecture : [docs/adr](adr/). Périmètre : `apps/api`, `apps/we
 - `main.ts` et `auth.ts` écrivent `http://localhost:5173` en dur (CORS, `trustedOrigins`).
 - Ni `helmet` ni rate limiting. Swagger est exposé sur `/api/docs`.
 - Auth e-mail + mot de passe, `requireEmailVerification: false`, aucun envoi de mail.
-- Le front lit `VITE_API_URL` au build. Les images de cartes sont des `sourceUrl` externes.
+- Le front lit `VITE_API_URL` au build. L'ingestion télécharge les images de cartes (environ 2 Go) et l'API les sert sur `/images`.
 
 ## Phase 1 : CI et filet de tests d'intégration
 
@@ -29,8 +29,10 @@ Sortie : une PR qui casse l'autorisation ou une migration est rouge.
 Premier passage de l'audit, couches application et dépendances, puis correction.
 
 - Configuration par variables d'environnement : origines CORS et `trustedOrigins`, URL publique, plus de `localhost` en dur.
-- `helmet` (dont une CSP qui autorise l'origine des images de cartes) et rate limiting, plus strict sur l'auth.
+- `helmet` sur les réponses de l'API.
+- Limitation de débit : celle de Better Auth (active en production) à tester et régler, à compléter hors auth.
 - Swagger désactivé en production.
+- Achat du nom de domaine, nécessaire à l'envoi d'e-mails.
 - Vérification d'e-mail et réinitialisation du mot de passe : service d'envoi transactionnel à palier gratuit, SPF et DKIM sur le domaine.
 - Suppression de compte et des données associées ; page de confidentialité minimale (RGPD).
 - Dependabot, `npm audit`, CodeQL et gitleaks en CI.
@@ -38,9 +40,12 @@ Premier passage de l'audit, couches application et dépendances, puis correction
 
 ## Phase 3 : conteneurisation, testée en local
 
-- Dockerfile de l'API (utilisateur non root, build multi-étapes) et du front (build statique, `VITE_API_URL` en argument de build).
+- Front et API sur la même adresse : Caddy envoie `/api` et `/images` vers l'API, le reste vers le front.
+- CSP de la page du front, posée par Caddy.
+- Volume dédié aux images de cartes.
+- Dockerfile de l'API (utilisateur non root, build multi-étapes) et du front (build statique qui appelle l'API en chemin relatif).
 - `docker-compose` de production : Caddy, API, front, Postgres sur réseau interne, secrets par variables d'environnement.
-- Commande one-off pour les migrations et pour `npm run ingest:punk`.
+- Commande one-off pour les migrations et pour l'ingestion, qu'on doit pouvoir forcer en entier (images perdues).
 - Trivy sur les images en CI.
 - Tests de bout en bout Playwright sur les parcours critiques (inscription, connexion, construction d'un deck) contre la stack Compose complète, en CI.
 
@@ -48,7 +53,7 @@ Sortie : toute la stack démarre d'une commande en local, et la CI la teste de b
 
 ## Phase 4 : VPS, domaine, premier déploiement manuel
 
-- Achat du nom de domaine, DNS vers le VPS.
+- DNS du domaine vers le VPS.
 - VPS Ubuntu LTS (un seul, quelques euros par mois), Docker installé.
 - Durcissement serveur : SSH par clé uniquement, pas de connexion root, ufw (80, 443, SSH), fail2ban, mises à jour automatiques, Postgres jamais publié.
 - Utilisateur de déploiement limité.
@@ -75,5 +80,5 @@ Sortie : le site répond en HTTPS sur le domaine. L'inscription reste fermée ou
 
 - Environnement de staging (ADR 0003).
 - Déploiement de `apps/ai` (ADR 0004).
-- Copie locale ou CDN pour les images de cartes.
+- CDN pour les images de cartes.
 - Mise à jour planifiée (cron) de l'ingestion des cartes.

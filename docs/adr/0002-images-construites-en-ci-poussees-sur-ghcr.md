@@ -6,5 +6,5 @@ Construire sur le VPS a été écarté : plus lent, et le serveur de production 
 
 ## Consequences
 
-- Le front lit `VITE_API_URL` au moment du build : l'image du front est donc propre à un domaine.
+- Front et API partagent la même adresse : le front appelle l'API en chemin relatif, son image ne dépend pas du domaine.
 - La clé SSH de déploiement et les secrets de production vivent dans les secrets GitHub, jamais dans le dépôt.
