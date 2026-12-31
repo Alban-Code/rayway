@@ -1,102 +1,134 @@
-import { IsOptional, IsEnum, IsInt, Min, Max, IsArray, IsString, Length, ArrayMaxSize } from "class-validator";
-import { Transform, Type } from "class-transformer";
-import { ApiPropertyOptional } from "@nestjs/swagger";
-import { Attribute, Category, Color } from "../../generated/prisma/enums.js";
-import { DEFAULT_LANG } from "../../common/constants.js";
+import {
+  IsOptional,
+  IsEnum,
+  IsInt,
+  Min,
+  Max,
+  IsArray,
+  IsString,
+  Length,
+  ArrayMaxSize,
+} from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { Attribute, Category, Color } from '../../generated/prisma/enums.js';
+import { DEFAULT_LANG } from '../../common/constants.js';
 
 export class CardQueryDto {
-    @IsOptional()
-    @IsArray()
-    @IsEnum(Color, { each: true })
-    @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
-    @ApiPropertyOptional({ enum: Color, isArray: true, example: ["Red", "Blue"] })
-    colors?: Color[];
+  @IsOptional()
+  @IsArray()
+  @IsEnum(Color, { each: true })
+  @Transform(({ value }: { value: unknown }) => [value].flat())
+  @ApiPropertyOptional({ enum: Color, isArray: true, example: ['Red', 'Blue'] })
+  colors?: Color[];
 
-    @IsOptional()
-    @IsArray()
-    @IsEnum(Category, { each: true })
-    @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
-    @ApiPropertyOptional({ enum: Category, isArray: true, example: ["Character", "Event"] })
-    category?: Category[];
+  @IsOptional()
+  @IsArray()
+  @IsEnum(Category, { each: true })
+  @Transform(({ value }: { value: unknown }) => [value].flat())
+  @ApiPropertyOptional({
+    enum: Category,
+    isArray: true,
+    example: ['Character', 'Event'],
+  })
+  category?: Category[];
 
-    @IsOptional()
-    @IsEnum(Attribute)
-    @ApiPropertyOptional({ enum: Attribute, example: "Slash" })
-    attribute?: Attribute
+  @IsOptional()
+  @IsEnum(Attribute)
+  @ApiPropertyOptional({ enum: Attribute, example: 'Slash' })
+  attribute?: Attribute;
 
-    @IsOptional()
-    @IsArray()
-    @IsString({ each: true })
-    @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
-    @ApiPropertyOptional({ type: String, isArray: true, example: ["drawer", "searcher"] })
-    tags?: string[];
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  @Transform(({ value }: { value: unknown }) => [value].flat())
+  @ApiPropertyOptional({
+    type: String,
+    isArray: true,
+    example: ['drawer', 'searcher'],
+  })
+  tags?: string[];
 
-    @IsOptional()
-    @IsArray()
-    @IsString({ each: true })
-    @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
-    @ApiPropertyOptional({ type: String, isArray: true, example: ["straw-hat-crew", "animal"] })
-    types?: string[]
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  @Transform(({ value }: { value: unknown }) => [value].flat())
+  @ApiPropertyOptional({
+    type: String,
+    isArray: true,
+    example: ['straw-hat-crew', 'animal'],
+  })
+  types?: string[];
 
-    @IsOptional()
-    @IsArray()
-    @ArrayMaxSize(50)
-    @IsString({ each: true })
-    @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
-    @ApiPropertyOptional({ type: String, isArray: true, description: "Noms de carte exacts (dans la langue demandée)" })
-    names?: string[]
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(50)
+  @IsString({ each: true })
+  @Transform(({ value }: { value: unknown }) => [value].flat())
+  @ApiPropertyOptional({
+    type: String,
+    isArray: true,
+    description: 'Noms de carte exacts (dans la langue demandée)',
+  })
+  names?: string[];
 
-    @IsOptional()
-    @IsArray()
-    @ArrayMaxSize(50)
-    @IsString({ each: true })
-    @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
-    @ApiPropertyOptional({ type: String, isArray: true, description: "Exclut les cartes dont le nom exact est dans cette liste" })
-    excludeNames?: string[]
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(50)
+  @IsString({ each: true })
+  @Transform(({ value }: { value: unknown }) => [value].flat())
+  @ApiPropertyOptional({
+    type: String,
+    isArray: true,
+    description: 'Exclut les cartes dont le nom exact est dans cette liste',
+  })
+  excludeNames?: string[];
 
-    @IsOptional()
-    @IsString()
-    @ApiPropertyOptional({ description: "Recherche full-text sur le nom et l'effet" })
-    q?: string;
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional({
+    description: "Recherche full-text sur le nom et l'effet",
+  })
+  q?: string;
 
-    @IsOptional()
-    @IsArray()
-    @IsInt({ each: true })
-    @Transform(({ value }) => {
-        const arr = Array.isArray(value) ? value : [value]
-        return arr.map(Number)
-    })
-    @ApiPropertyOptional({ type: Number, isArray: true, example: [2, 4] })
-    costs?: number[]
+  @IsOptional()
+  @IsArray()
+  @IsInt({ each: true })
+  @Transform(({ value }: { value: unknown }) => {
+    const arr = Array.isArray(value) ? value : [value];
+    return arr.map(Number);
+  })
+  @ApiPropertyOptional({ type: Number, isArray: true, example: [2, 4] })
+  costs?: number[];
 
-    @IsOptional()
-    @IsArray()
-    @IsInt({ each: true })
-    @Transform(({ value }) => {
-        const arr = Array.isArray(value) ? value : [value]
-        return arr.map(Number)
-    })
-    @ApiPropertyOptional({ type: Number, isArray: true, example: [1000, 2000] })
-    counters?: number[]
+  @IsOptional()
+  @IsArray()
+  @IsInt({ each: true })
+  @Transform(({ value }: { value: unknown }) => {
+    const arr = Array.isArray(value) ? value : [value];
+    return arr.map(Number);
+  })
+  @ApiPropertyOptional({ type: Number, isArray: true, example: [1000, 2000] })
+  counters?: number[];
 
-    @IsOptional()
-    @IsString()
-    @Length(2, 5)
-    @ApiPropertyOptional({ default: "en", example: "fr" })
-    lang: string = DEFAULT_LANG;
+  @IsOptional()
+  @IsString()
+  @Length(2, 5)
+  @ApiPropertyOptional({ default: 'en', example: 'fr' })
+  lang: string = DEFAULT_LANG;
 
-    @IsOptional()
-    @Type(() => Number)
-    @IsInt()
-    @Min(1)
-    @ApiPropertyOptional({ minimum: 1, default: 1 })
-    page?: number = 1;
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @ApiPropertyOptional({ minimum: 1, default: 1 })
+  page?: number = 1;
 
-    @IsOptional()
-    @Type(() => Number)
-    @IsInt()
-    @Min(1)
-    @Max(100)
-    @ApiPropertyOptional({ minimum: 1, maximum: 100, default: 20 })
-    limit?: number = 20;
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  @ApiPropertyOptional({ minimum: 1, maximum: 100, default: 20 })
+  limit?: number = 20;
 }

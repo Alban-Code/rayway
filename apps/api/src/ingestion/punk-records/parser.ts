@@ -21,8 +21,8 @@ import type { PunkCard } from './types.js';
  * de la langue source du fichier qu'on a lu, pour la translation).
  */
 export interface NormalizedCard {
-  code: string;                  // "OP01-001"
-  setCode: string;               // "OP01" — extrait du préfixe de `code`
+  code: string; // "OP01-001"
+  setCode: string; // "OP01" — extrait du préfixe de `code`
   category: Category;
   colors: Color[];
   cost: number | null;
@@ -32,15 +32,15 @@ export interface NormalizedCard {
   attributes: Attribute[];
   rarity: Rarity;
 
-  typeCodes: string[];       // slugs ("straw-hat-crew", …) — valides uniquement en EN
+  typeCodes: string[]; // slugs ("straw-hat-crew", …) — valides uniquement en EN
 
   // Traduction dans la langue du fichier lu
   translation: {
-    languageCode: string;        // "en" | "fr" | ...
+    languageCode: string; // "en" | "fr" | ...
     name: string;
     effect: string | null;
     triggerEffect: string | null;
-    typeLabels: string[];        // labels DANS L'ORDRE des typeCodes (position-matching EN↔FR)
+    typeLabels: string[]; // labels DANS L'ORDRE des typeCodes (position-matching EN↔FR)
   };
 
   // Variantes (printings) de cette carte
@@ -48,7 +48,7 @@ export interface NormalizedCard {
 }
 
 export interface NormalizedVariant {
-  variantCode: string;            // "OP01-001", "OP01-001_p1", "OP01-001_r1"
+  variantCode: string; // "OP01-001", "OP01-001_p1", "OP01-001_r1"
   variantType: 'Regular' | 'Parallel' | 'Reprint'; // dérivé du suffixe
   isPromo: boolean;
   isStarter: boolean;
@@ -112,7 +112,7 @@ function normalize(card: PunkCard, languageCode: string): NormalizedCard {
         isPromo: card.rarity === 'Promo',
         isStarter: setCode.startsWith('ST'),
         sourceUrl: card.img_full_url,
-        storageKey: `${languageCode}/${card.id}.png`
+        storageKey: `${languageCode}/${card.id}.png`,
       },
     ],
   };
@@ -123,7 +123,9 @@ function normalize(card: PunkCard, languageCode: string): NormalizedCard {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** "OP01-001_p1" → "Parallel", "OP01-001_r1" → "Reprint", sinon "Regular". */
-export function classifyVariant(variantCode: string): NormalizedVariant['variantType'] {
+export function classifyVariant(
+  variantCode: string,
+): NormalizedVariant['variantType'] {
   if (/_p\d+$/.test(variantCode)) return 'Parallel';
   if (/_r\d+$/.test(variantCode)) return 'Reprint';
   return 'Regular';
@@ -138,63 +140,65 @@ export function classifyVariant(variantCode: string): NormalizedVariant['variant
  */
 export function slugifyType(label: string): string {
   return label
-    .normalize('NFD')                  // "Équipage" → "Équipage" (sépare accent et lettre)
-    .replace(/[̀-ͯ]/g, '')   // supprime les marques d'accent
+    .normalize('NFD') // "Équipage" → "Équipage" (sépare accent et lettre)
+    .replace(/[̀-ͯ]/g, '') // supprime les marques d'accent
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')       // tout caractère non-alphanum → '-'
-    .replace(/^-+|-+$/g, '');          // trim les '-' aux extrémités
+    .replace(/[^a-z0-9]+/g, '-') // tout caractère non-alphanum → '-'
+    .replace(/^-+|-+$/g, ''); // trim les '-' aux extrémités
 }
 
 // Maps de normalisation — à compléter en regardant un fichier réel.
 // Mettre QUE les valeurs qu'on a observées dans le dataset.
 
 export const COLOR_MAP: Record<string, Color> = {
-  "Red": Color.Red,
-  "Green": Color.Green,
-  "Blue": Color.Blue,
-  "Purple": Color.Purple,
-  "Yellow": Color.Yellow,
-  "Black": Color.Black
+  Red: Color.Red,
+  Green: Color.Green,
+  Blue: Color.Blue,
+  Purple: Color.Purple,
+  Yellow: Color.Yellow,
+  Black: Color.Black,
 };
 
 export const CARD_CATEGORY_MAP: Record<string, Category> = {
-  "Leader": Category.Leader,
-  "Character": Category.Character,
-  "Event": Category.Event,
-  "Stage": Category.Stage,
-  "Don": Category.Don
+  Leader: Category.Leader,
+  Character: Category.Character,
+  Event: Category.Event,
+  Stage: Category.Stage,
+  Don: Category.Don,
 };
 
 export const RARITY_MAP: Record<string, Rarity> = {
-  "Common": Rarity.C,
-  "Uncommon": Rarity.UC,
-  "Rare": Rarity.R,
-  "SuperRare": Rarity.SR,
-  "Leader": Rarity.L,
-  "SecretRare": Rarity.SEC,
-  "Special": Rarity.SP,
-  "TreasureRare": Rarity.TR,
-  "Promo": Rarity.P
+  Common: Rarity.C,
+  Uncommon: Rarity.UC,
+  Rare: Rarity.R,
+  SuperRare: Rarity.SR,
+  Leader: Rarity.L,
+  SecretRare: Rarity.SEC,
+  Special: Rarity.SP,
+  TreasureRare: Rarity.TR,
+  Promo: Rarity.P,
 };
 
 export const ATTRIBUTE_MAP: Record<string, Attribute> = {
-  "Slash": Attribute.Slash,
-  "Strike": Attribute.Strike,
-  "Ranged": Attribute.Ranged,
-  "Special": Attribute.Special,
-  "Wisdom": Attribute.Wisdom
+  Slash: Attribute.Slash,
+  Strike: Attribute.Strike,
+  Ranged: Attribute.Ranged,
+  Special: Attribute.Special,
+  Wisdom: Attribute.Wisdom,
 };
 
 // Valeurs Bandai qu'on traite comme "pas d'attribut" plutôt qu'erreur.
 // "Unknown" apparaît sur certains Leaders (ex: OP13-079) qui n'ont pas
 // d'attribut de combat — on les filtre, l'array `attributes` finit juste vide.
-export const ATTRIBUTE_IGNORE = new Set<string>(["Unknown"]);
+export const ATTRIBUTE_IGNORE = new Set<string>(['Unknown']);
 
 /** Mappe une valeur d'attribut Bandai vers notre enum, en throw si valeur inconnue. */
 export function mapAttribute(src: string): Attribute {
   const mapped = ATTRIBUTE_MAP[src];
   if (mapped === undefined) {
-    throw new Error(`Unknown attribute "${src}" — add to ATTRIBUTE_MAP or ATTRIBUTE_IGNORE.`);
+    throw new Error(
+      `Unknown attribute "${src}" — add to ATTRIBUTE_MAP or ATTRIBUTE_IGNORE.`,
+    );
   }
   return mapped;
 }

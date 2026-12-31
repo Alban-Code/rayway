@@ -12,7 +12,7 @@
 type Level = 'info' | 'warn' | 'error';
 
 interface LogPayload {
-  event: string;          // ex: "ingest_started", "card_upserted", "diff_empty"
+  event: string; // ex: "ingest_started", "card_upserted", "diff_empty"
   [key: string]: unknown; // champs additionnels (durationMs, code, error...)
 }
 

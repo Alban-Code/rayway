@@ -16,7 +16,8 @@ import { log } from './logger.js';
 
 const exec = promisify(execFile);
 
-const REPO_URL = process.env.PUNK_REPO_URL ?? 'https://github.com/buhbbl/punk-records.git';
+const REPO_URL =
+  process.env.PUNK_REPO_URL ?? 'https://github.com/buhbbl/punk-records.git';
 const CLONE_DIR = process.env.PUNK_CLONE_DIR ?? '/tmp/punk-records';
 const BRANCH = process.env.PUNK_REPO_BRANCH ?? 'main';
 
@@ -67,7 +68,12 @@ export async function syncRepo(): Promise<string> {
     await git('fetch', 'origin', BRANCH);
     await git('reset', '--hard', `origin/${BRANCH}`);
   } else {
-    log.info({ event: 'repo_sync_start', mode: 'clone', cloneDir: CLONE_DIR, repoUrl: REPO_URL });
+    log.info({
+      event: 'repo_sync_start',
+      mode: 'clone',
+      cloneDir: CLONE_DIR,
+      repoUrl: REPO_URL,
+    });
     // Pour un clone, on ne peut pas utiliser `cwd: CLONE_DIR` (le dossier n'existe pas
     // forcément). On laisse git créer le dossier cible lui-même.
     await exec('git', ['clone', '--branch', BRANCH, REPO_URL, CLONE_DIR]);

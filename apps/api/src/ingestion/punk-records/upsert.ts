@@ -71,9 +71,10 @@ export async function ensureLanguage(
  */
 export async function ensureSet(
   prisma: PrismaClient,
-  code: string,        // "OP01"
-  name: string,        // pour l'instant on met le code aussi en `name` (on enrichira plus tard)
-): Promise<string> {   // retourne l'id cuid du set
+  code: string, // "OP01"
+  name: string, // pour l'instant on met le code aussi en `name` (on enrichira plus tard)
+): Promise<string> {
+  // retourne l'id cuid du set
   const set = await prisma.cardSet.upsert({
     where: { code },
     update: {},
@@ -124,7 +125,7 @@ export async function upsertCard(
       power: card.power,
       life: card.life,
       counterAmount: card.counterAmount,
-      cost: card.cost
+      cost: card.cost,
     };
 
     let cardId: string;
@@ -133,7 +134,9 @@ export async function upsertCard(
       const setId = setIdsByCode.get(card.setCode);
 
       if (setId === undefined) {
-        throw new Error(`Set ${card.setCode} not pre-loaded for card ${card.code}`);
+        throw new Error(
+          `Set ${card.setCode} not pre-loaded for card ${card.code}`,
+        );
       }
 
       const upserted = await tx.card.upsert({
@@ -141,30 +144,33 @@ export async function upsertCard(
         create: {
           code: card.code,
           setId: setId,
-          ...canonicalFields
+          ...canonicalFields,
         },
         update: canonicalFields,
-        select: { id: true }
+        select: { id: true },
       });
 
       cardId = upserted.id;
-
-
     } else {
-      const existing = await tx.card.findUnique({ where: { code: card.code }, select: { id: true } });
+      const existing = await tx.card.findUnique({
+        where: { code: card.code },
+        select: { id: true },
+      });
 
       if (!existing) {
-        log.warn({ event: "card_skipped_no_canonical", code: card.code });
+        log.warn({ event: 'card_skipped_no_canonical', code: card.code });
         return;
       }
 
       cardId = existing.id;
     }
 
-
     // Étape 2 — la translation
     const ctWhere = {
-      cardId_languageCode: { cardId, languageCode: card.translation.languageCode },
+      cardId_languageCode: {
+        cardId,
+        languageCode: card.translation.languageCode,
+      },
     };
     const ctData = {
       name: card.translation.name,
@@ -172,10 +178,19 @@ export async function upsertCard(
       triggerEffect: card.translation.triggerEffect,
     };
     await upsertRespectingOverride(
-      () => tx.cardTranslation.findUnique({ where: ctWhere, select: { overridden: true } }),
-      () => tx.cardTranslation.create({
-        data: { cardId, languageCode: card.translation.languageCode, ...ctData },
-      }),
+      () =>
+        tx.cardTranslation.findUnique({
+          where: ctWhere,
+          select: { overridden: true },
+        }),
+      () =>
+        tx.cardTranslation.create({
+          data: {
+            cardId,
+            languageCode: card.translation.languageCode,
+            ...ctData,
+          },
+        }),
       () => tx.cardTranslation.update({ where: ctWhere, data: ctData }),
     );
 
@@ -203,32 +218,46 @@ export async function upsertCard(
           where: { code: currentCode },
           create: { code: currentCode },
           update: {},
-          select: { id: true }
+          select: { id: true },
         });
 
         const ttWhereEn = {
-          typeId_languageCode: { typeId: type.id, languageCode: card.translation.languageCode },
+          typeId_languageCode: {
+            typeId: type.id,
+            languageCode: card.translation.languageCode,
+          },
         };
         await upsertRespectingOverride(
-          () => tx.typeTranslation.findUnique({ where: ttWhereEn, select: { overridden: true } }),
-          () => tx.typeTranslation.create({
-            data: { typeId: type.id, languageCode: card.translation.languageCode, label: currentLabel },
-          }),
-          () => tx.typeTranslation.update({ where: ttWhereEn, data: { label: currentLabel } }),
+          () =>
+            tx.typeTranslation.findUnique({
+              where: ttWhereEn,
+              select: { overridden: true },
+            }),
+          () =>
+            tx.typeTranslation.create({
+              data: {
+                typeId: type.id,
+                languageCode: card.translation.languageCode,
+                label: currentLabel,
+              },
+            }),
+          () =>
+            tx.typeTranslation.update({
+              where: ttWhereEn,
+              data: { label: currentLabel },
+            }),
         );
 
         await tx.cardType.create({
-          data: { cardId, typeId: type.id, order: i }
+          data: { cardId, typeId: type.id, order: i },
         });
-
       }
-
     } else {
       // On récupère les types de la carte en anglais et dans l'ordre
       const orderedTypes = await tx.cardType.findMany({
         where: { cardId },
         orderBy: { order: 'asc' },
-        select: { type: { select: { id: true } } }
+        select: { type: { select: { id: true } } },
       });
 
       if (orderedTypes.length !== card.translation.typeLabels.length) {
@@ -243,19 +272,30 @@ export async function upsertCard(
           const typeId = orderedTypes[i].type.id;
           const label = card.translation.typeLabels[i];
           const ttWhereFr = {
-            typeId_languageCode: { typeId, languageCode: card.translation.languageCode },
+            typeId_languageCode: {
+              typeId,
+              languageCode: card.translation.languageCode,
+            },
           };
           await upsertRespectingOverride(
-            () => tx.typeTranslation.findUnique({ where: ttWhereFr, select: { overridden: true } }),
-            () => tx.typeTranslation.create({
-              data: { typeId, languageCode: card.translation.languageCode, label },
-            }),
-            () => tx.typeTranslation.update({ where: ttWhereFr, data: { label } }),
+            () =>
+              tx.typeTranslation.findUnique({
+                where: ttWhereFr,
+                select: { overridden: true },
+              }),
+            () =>
+              tx.typeTranslation.create({
+                data: {
+                  typeId,
+                  languageCode: card.translation.languageCode,
+                  label,
+                },
+              }),
+            () =>
+              tx.typeTranslation.update({ where: ttWhereFr, data: { label } }),
           );
         }
       }
-
-
     }
 
     // Étape 4 — variantes
@@ -273,16 +313,16 @@ export async function upsertCard(
           cardId,
           isPromo: variant.isPromo,
           variantType: variant.variantType,
-          isStarter: variant.isStarter
+          isStarter: variant.isStarter,
         },
         update: {
           isPromo: variant.isPromo,
           variantType: variant.variantType,
-          isStarter: variant.isStarter
+          isStarter: variant.isStarter,
         },
         select: {
-          id: true
-        }
+          id: true,
+        },
       });
 
       await tx.cardVariantImage.upsert({
@@ -296,16 +336,14 @@ export async function upsertCard(
           variantId: variantDb.id,
           languageCode: card.translation.languageCode,
           sourceUrl: variant.sourceUrl,
-          storageKey: variant.storageKey
+          storageKey: variant.storageKey,
         },
         update: {
           sourceUrl: variant.sourceUrl,
-          storageKey: variant.storageKey
+          storageKey: variant.storageKey,
         },
-
-      })
+      });
     }
-
   });
 }
 
@@ -336,16 +374,18 @@ export async function recordRun(
 }
 
 /** Récupère le SHA du dernier run RÉUSSI pour calculer le diff incrémental. */
-export async function getLastSuccessfulSha(prisma: PrismaClient): Promise<string | null> {
+export async function getLastSuccessfulSha(
+  prisma: PrismaClient,
+): Promise<string | null> {
   // TODO: prisma.ingestionRun.findFirst({
   //   where: { source: 'punk-records', status: 'success' },
   //   orderBy: { finishedAt: 'desc' },
   //   select: { commitSha: true },
   // }) → renvoyer .commitSha ?? null
   const last = await prisma.ingestionRun.findFirst({
-    where: { source: "punk-records", status: "success" },
-    orderBy: { finishedAt: "desc" },
-    select: { commitSha: true }
+    where: { source: 'punk-records', status: 'success' },
+    orderBy: { finishedAt: 'desc' },
+    select: { commitSha: true },
   });
 
   return last?.commitSha ?? null;

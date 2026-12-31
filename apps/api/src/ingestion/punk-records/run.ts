@@ -92,16 +92,28 @@ async function main(): Promise<void> {
             setIdsByCode.set(card.setCode, setId);
           }
 
-          await upsertCard(prisma, card, setIdsByCode, /* isPrimaryLanguage */ lang === 'en');
+          await upsertCard(
+            prisma,
+            card,
+            setIdsByCode,
+            /* isPrimaryLanguage */ lang === 'en',
+          );
 
           try {
             for (const v of card.variants) {
-              await downloadImage(v.sourceUrl, v.storageKey, process.env.IMAGE_STORAGE_PATH!)
+              await downloadImage(
+                v.sourceUrl,
+                v.storageKey,
+                process.env.IMAGE_STORAGE_PATH!,
+              );
             }
           } catch (error: any) {
-            log.error({ event: 'image_download_failed', code: card.code, error: String(error) })
+            log.error({
+              event: 'image_download_failed',
+              code: card.code,
+              error: String(error),
+            });
           }
-
 
           summary.filesProcessed++;
           summary.cardsUpserted++;

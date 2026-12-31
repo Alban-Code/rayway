@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next"
 import type { ParseKeys } from "i18next"
 import { authErrorKey } from "@/lib/authErrors"
-import { useForm } from "react-hook-form"
+import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useNavigate } from "react-router"
 import { signUp } from "@/lib/auth-client"
@@ -22,9 +22,9 @@ const LVL_LABEL = ["empty", "weak", "fair", "good", "strong"] as const;
 
 export function SignUpForm() {
     const { t } = useTranslation()
-    const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm<SignUpInput>({ resolver: zodResolver(signUpSchema) })
+    const { register, handleSubmit, control, formState: { errors, isSubmitting } } = useForm<SignUpInput>({ resolver: zodResolver(signUpSchema) })
 
-    const password = watch("password", "")
+    const password = useWatch({ control, name: "password", defaultValue: "" })
     const score = pwScore(password)
 
     const navigate = useNavigate()
