@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { loadErrorKey } from "@/lib/apiErrors"
 import { CardDetailView } from "@/components/cards/detail/CardDetailView"
 import { useCardDetail } from "@/lib/hooks/useCardDetail"
 import { useLocation, useNavigate, useParams } from "react-router"
@@ -30,7 +31,7 @@ export function CardDetailSheet() {
                 {/* Seul le contenu défile : le bouton de fermeture reste à l'écran. */}
                 <div className="flex-1 overflow-y-auto pt-8 xl:pt-0">
                 {isPending && !data && <CardDetailSkeleton />}
-                {error && <div className="p-6 text-destructive">{t("cards.detailError")}</div>}
+                {error && <div className="p-6 text-destructive">{t(loadErrorKey(error, "cards.detailError"))}</div>}
                 {data && (
                     <div key={data.code} className="mx-auto max-w-2xl animate-in fade-in-50 duration-200">
                         <CardDetailView card={data} requestedLang={lang} />

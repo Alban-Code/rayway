@@ -24,5 +24,9 @@ export function useSavedDeck(deckId: string) {
         setLoaded({ saved: savedDeckFrom(data, cards.map((card) => card.data!)), leaderCode: data.leader.code })
     }
 
-    return { loaded, isError: !loaded && ((!data && deck.isError) || cards.some((card) => card.isError)) }
+    return {
+        loaded,
+        isError: !loaded && ((!data && deck.isError) || cards.some((card) => card.isError)),
+        error: deck.error ?? cards.find((card) => card.error)?.error,
+    }
 }

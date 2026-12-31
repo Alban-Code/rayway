@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { loadErrorKey } from "@/lib/apiErrors"
 import { PageHeader } from "@/components/layouts/PageHeader"
 import { Button } from "@/components/ui/button"
 import { DeckGrid } from "@/components/decks/list/DeckGrid"
@@ -9,14 +10,14 @@ import { Link } from "react-router"
 
 export function DecksPage() {
     const { t } = useTranslation()
-    const { data, isError, isPending } = useDecks({})
+    const { data, isError, isPending, error } = useDecks({})
 
     // Sans aucun deck, la page vide porte le seul bouton de création.
     const hasNewButton = !isPending && data?.items.length !== 0
 
     function renderContent() {
         if (isPending) return <DecksSkeleton />
-        if (isError) return <p className="text-destructive text-center p-10">{t("decks.loadError")}</p>
+        if (isError) return <p className="text-destructive text-center p-10">{t(loadErrorKey(error, "decks.loadError"))}</p>
         if (data.items.length === 0) return <EmptyDecks />
         return <DeckGrid decks={data} />
     }

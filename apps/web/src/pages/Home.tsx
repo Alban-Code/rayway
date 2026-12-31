@@ -1,5 +1,6 @@
 import { Link } from "react-router"
 import { useTranslation } from "react-i18next"
+import { loadErrorKey } from "@/lib/apiErrors"
 import { PageHeader } from "@/components/layouts/PageHeader"
 import { Button } from "@/components/ui/button"
 import { DeckGrid } from "@/components/decks/list/DeckGrid"
@@ -39,11 +40,11 @@ export function Home() {
 
 function RecentDecks() {
     const { t } = useTranslation()
-    const { data, isError, isPending } = useDecks({ limit: RECENT_DECKS })
+    const { data, isError, isPending, error } = useDecks({ limit: RECENT_DECKS })
 
     function renderContent() {
         if (isPending) return <DecksSkeleton />
-        if (isError) return <p className="text-destructive">{t("decks.loadError")}</p>
+        if (isError) return <p className="text-destructive">{t(loadErrorKey(error, "decks.loadError"))}</p>
         if (data.items.length === 0) {
             return (
                 <div className="flex flex-col items-start gap-3">

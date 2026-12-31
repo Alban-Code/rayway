@@ -39,6 +39,7 @@ export function saveErrorKey(error: unknown): ParseKeys {
     // fetch ne lève qu'en cas de panne réseau : toute réponse de l'API arrive en ApiError.
     if (!(error instanceof ApiError)) return "errors.network"
     if (error.status === 401) return "errors.sessionExpired"
+    if (error.status === 429) return "errors.tooManyRequests"
     if (error.status >= 500) return "errors.server"
     const code = (error.body as { code?: string } | null | undefined)?.code
     return code && code in en.errors.deck ? `errors.deck.${code as keyof typeof en.errors.deck}` : "errors.requestRefused"

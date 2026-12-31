@@ -7,7 +7,11 @@ const REQUIRED = [
   'IMAGE_BASE_URL',
 ] as const;
 
-export type Env = Record<(typeof REQUIRED)[number], string>;
+type RequiredEnv = Record<(typeof REQUIRED)[number], string>;
+
+export type Env = RequiredEnv & {
+  TRUSTED_PROXY_HOPS: number;
+};
 
 function toOrigin(value: string): string {
   const url = URL.parse(value);
@@ -17,7 +21,17 @@ function toOrigin(value: string): string {
   return url.origin;
 }
 
-// Sans valeur par défaut : un oubli doit arrêter le démarrage, pas ouvrir l'API à une autre origine.
+// Facultative : à 0, l'en-tête X-Forwarded-For est ignoré et un client ne peut pas choisir son adresse.
+function toProxyHops(value = '0'): number {
+  if (!/^\d+$/.test(value)) {
+    throw new Error(
+      `TRUSTED_PROXY_HOPS doit être un entier positif : ${value}`,
+    );
+  }
+  return Number(value);
+}
+
+// Les variables obligatoires n'ont pas de valeur par défaut : un oubli doit arrêter le démarrage, pas ouvrir l'API à une autre origine.
 export function loadEnv(source: Record<string, string | undefined>): Env {
   const missing = REQUIRED.filter((name) => !source[name]);
   if (missing.length > 0) {
@@ -25,6 +39,12 @@ export function loadEnv(source: Record<string, string | undefined>): Env {
       `Variables d’environnement manquantes : ${missing.join(', ')}`,
     );
   }
-  const env = Object.fromEntries(REQUIRED.map((n) => [n, source[n]])) as Env;
-  return { ...env, WEB_ORIGIN: toOrigin(env.WEB_ORIGIN) };
+  const env = Object.fromEntries(
+    REQUIRED.map((n) => [n, source[n]]),
+  ) as RequiredEnv;
+  return {
+    ...env,
+    WEB_ORIGIN: toOrigin(env.WEB_ORIGIN),
+    TRUSTED_PROXY_HOPS: toProxyHops(source.TRUSTED_PROXY_HOPS),
+  };
 }

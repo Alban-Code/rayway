@@ -85,6 +85,10 @@ describe("saveErrorKey", () => {
         expect(saveErrorKey(new ApiError(401, "Unauthorized"))).toBe("errors.sessionExpired");
     });
 
+    it("annonce un trop grand nombre de requêtes", () => {
+        expect(saveErrorKey(new ApiError(429, "ThrottlerException: Too Many Requests"))).toBe("errors.tooManyRequests")
+    })
+
     it("ne montre pas le message brut d'une panne du serveur", () => {
         expect(saveErrorKey(new ApiError(500, "Internal server error"))).toBe("errors.server");
     });

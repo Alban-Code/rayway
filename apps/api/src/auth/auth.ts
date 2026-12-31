@@ -1,3 +1,4 @@
+import { CLIENT_IP_HEADER } from '../common/client-ip.js';
 import { env } from '../common/env.js';
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
@@ -18,5 +19,7 @@ export const auth = betterAuth({
   advanced: {
     // Déjà la valeur en prod. Explicite, car Better Auth coupe la vérification quand il détecte NODE_ENV=test.
     disableOriginCheck: false,
+    // La limite de débit se compte par adresse : jamais sur un en-tête que le client a pu écrire.
+    ipAddress: { ipAddressHeaders: [CLIENT_IP_HEADER] },
   },
 });

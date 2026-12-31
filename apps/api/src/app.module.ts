@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from './auth/auth.module.js';
+import { RateLimitModule } from './common/rate-limit.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from '../prisma/prisma.module.js';
@@ -12,6 +13,8 @@ import { DecksModule } from './decks/decks.module.js';
 
 @Module({
   imports: [
+    // Avant AuthModule : les gardes globaux suivent l'ordre des imports, et les refus 401 doivent compter.
+    RateLimitModule,
     AuthModule,
     PrismaModule,
     CardsModule,

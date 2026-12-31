@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { loadErrorKey } from "@/lib/apiErrors"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { useDeleteDeck } from "@/lib/hooks/useDeleteDeck"
@@ -16,7 +17,7 @@ type DeleteDeckButtonProps = {
 export function DeleteDeckButton({ deckId, deckName, onDeleted, className }: DeleteDeckButtonProps) {
     const { t } = useTranslation()
     const [open, setOpen] = useState(false)
-    const { mutate, reset, isPending, isError } = useDeleteDeck()
+    const { mutate, reset, isPending, isError, error } = useDeleteDeck()
 
     function handleOpenChange(next: boolean) {
         if (isPending) return
@@ -36,7 +37,7 @@ export function DeleteDeckButton({ deckId, deckName, onDeleted, className }: Del
                     <DialogTitle>{t("deck.deleteTitle")}</DialogTitle>
                     <DialogDescription>{t("deck.deleteDescription", { name: deckName })}</DialogDescription>
                 </DialogHeader>
-                {isError && <p role="alert" className="text-destructive">{t("deck.deleteError")}</p>}
+                {isError && <p role="alert" className="text-destructive">{t(loadErrorKey(error, "deck.deleteError"))}</p>}
                 <DialogFooter>
                     <DialogClose asChild>
                         <Button variant="outline" disabled={isPending}>{t("common.cancel")}</Button>

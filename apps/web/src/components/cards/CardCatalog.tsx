@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { loadErrorKey } from "@/lib/apiErrors"
 import { ActiveFilterChips } from "@/components/cards/filters/ActiveFilterChips";
 import { CardFilters, CardFiltersDrawer } from "@/components/cards/filters/CardFilters";
 import { PageHeader } from "@/components/layouts/PageHeader";
@@ -50,7 +51,7 @@ type CardCatalogProps = {
 export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbState, className, gridClassName, readingPreview }: CardCatalogProps) {
     const { t } = useTranslation()
     const filters = useCardsFilter(imposed)
-    const { data, isPending, isError } = useCards({ limit: filters.size, colors: filters.searched.colors, category: filters.searched.category, page: filters.page, q: filters.q, lang: filters.lang, attribute: filters.attribute, types: filters.types, costs: filters.costs, counters: filters.counters })
+    const { data, isPending, isError, error } = useCards({ limit: filters.size, colors: filters.searched.colors, category: filters.searched.category, page: filters.page, q: filters.q, lang: filters.lang, attribute: filters.attribute, types: filters.types, costs: filters.costs, counters: filters.counters })
     const totalPages = data ? Math.ceil(data.total / data.limit) : 0
     const isFirstPage = filters.page === 1
     const isLastPage = filters.page === totalPages
@@ -106,7 +107,7 @@ export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbSt
                     {isPending ? (
                         <CardsSkeleton className={gridClassName} />
                     ) : isError ? (
-                        <p className="text-destructive text-center p-10">{t("cards.loadError")}</p>
+                        <p className="text-destructive text-center p-10">{t(loadErrorKey(error, "cards.loadError"))}</p>
                     ) : (
                         <CardGrid cards={data} requestedLang={filters.lang} onCardClick={onCardClick} thumbState={thumbState} className={gridClassName} readingPreview={readingPreview} />
                     )}
