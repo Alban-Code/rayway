@@ -28,4 +28,14 @@ describe('configuration par variables d’environnement', () => {
 
     expect(loadEnv(source).WEB_ORIGIN).toBe('https://rayway.example');
   });
+
+  // Sans schéma, URL rend l'origine « null », que CORS autoriserait telle quelle.
+  it.each(['localhost:5173', 'rayway.example', 'ftp://rayway.example'])(
+    'refuse WEB_ORIGIN=%s en nommant la variable',
+    (value) => {
+      expect(() => loadEnv({ ...complet, WEB_ORIGIN: value })).toThrow(
+        'WEB_ORIGIN doit être une URL http ou https',
+      );
+    },
+  );
 });
