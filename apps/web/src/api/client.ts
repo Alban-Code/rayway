@@ -1,4 +1,5 @@
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000"
+// Vide en production : le front et l'API partagent la même adresse, l'image ne dépend pas du domaine.
+const API_URL = import.meta.env.VITE_API_URL ?? ""
 
 export class ApiError extends Error {
     status: number;

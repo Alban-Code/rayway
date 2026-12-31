@@ -1,0 +1,21 @@
+# Sert les fichiers du front, et rien d’autre : HTTPS, l’aiguillage vers l’API et la CSP reviennent au Caddy placé devant.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+
+	# Noms hachés : un fichier absent est une erreur, pas la page d’accueil.
+	handle /assets/* {
+		file_server
+	}
+
+	# Toute autre adresse est une route de l’application : index.html s’en charge.
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

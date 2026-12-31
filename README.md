@@ -89,6 +89,7 @@ Elles se construisent depuis la racine du dépôt :
 
 ```bash
 docker build -f apps/api/Dockerfile -t rayway-api .
+docker build -f apps/web/Dockerfile -t rayway-web .
 ```
 
 L'image de l'API attend les variables ci-dessus, sauf `IMAGE_STORAGE_PATH` (`/data/images`, à monter en volume). `NODE_ENV=production` y est déjà. La même image sert aux commandes ponctuelles :
@@ -97,3 +98,5 @@ L'image de l'API attend les variables ci-dessus, sauf `IMAGE_STORAGE_PATH` (`/da
 npm run migrate:prod       # applique les migrations
 npm run ingest:punk:prod   # ingestion des cartes, sur le build
 ```
+
+L'image du front sert les fichiers statiques sur le port 8080. Elle ne connaît pas le domaine : un proxy placé devant doit envoyer `/api` et `/images` vers l'API et le reste vers elle. L'API reçoit alors la même adresse dans `BETTER_AUTH_URL` et `WEB_ORIGIN`, et `IMAGE_BASE_URL=/images`.
