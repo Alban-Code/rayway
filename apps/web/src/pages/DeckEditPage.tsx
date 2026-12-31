@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { loadErrorKey } from "@/lib/apiErrors"
 import { withLanguage } from "@/lib/editorHistory"
 import { DeckEditor } from "@/components/decks/editor/DeckEditor";
 import { Loading } from "@/components/layouts/Loading";
@@ -25,22 +26,22 @@ function SavedDeckEditor({ saved, leaderCode }: { saved: SavedDeck, leaderCode: 
     const { t } = useTranslation()
     // La langue du deck est celle de l'adresse : à l'ouverture, on l'y met, même sur une adresse tapée à la main.
     const [opened, setOpened] = useState(false)
-    const { leader, isPending } = useLeaderCard(leaderCode, lang)
+    const { leader, isPending, error } = useLeaderCard(leaderCode, lang)
 
     if (!opened) {
         if (searchParams.get("lang") !== saved.languageCode) return <Navigate to={{ search: withLanguage(search, saved.languageCode) }} state={state} replace />
         setOpened(true)
     }
-    if (!leader) return isPending ? loading : loadError(t("decks.leaderError"))
+    if (!leader) return isPending ? loading : loadError(t(loadErrorKey(error, "decks.leaderError")))
 
     return <DeckEditor key={leader.code} leader={leader} existing={saved} />
 }
 
 function EditedDeck({ deckId }: { deckId: string }) {
-    const { loaded, isError } = useSavedDeck(deckId)
+    const { loaded, isError, error } = useSavedDeck(deckId)
     const { t } = useTranslation()
 
-    if (!loaded) return isError ? loadError(t("decks.deckError")) : loading
+    if (!loaded) return isError ? loadError(t(loadErrorKey(error, "decks.deckError"))) : loading
 
     return <SavedDeckEditor {...loaded} />
 }

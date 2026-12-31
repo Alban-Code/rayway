@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { loadErrorKey } from "@/lib/apiErrors"
 import { DeckEditor } from "@/components/decks/editor/DeckEditor";
 import { Loading } from "@/components/layouts/Loading";
 import { PageHeader } from "@/components/layouts/PageHeader";
@@ -15,7 +16,7 @@ export function DeckEditorPage() {
     const { leaderCode } = useParams<{ leaderCode: string }>()
     const { search, state } = useLocation()
     const { lang } = useCardsFilter()
-    const { leader, isPending } = useLeaderCard(leaderCode!, lang)
+    const { leader, isPending, error } = useLeaderCard(leaderCode!, lang)
 
     // Lu à l'arrivée seulement : enregistrer ne doit pas quitter l'éditeur.
     const [savedDeckId] = useState(() => (state as EditorHistoryState | null)?.savedDeckId)
@@ -26,7 +27,7 @@ export function DeckEditorPage() {
     function renderContent() {
         if (isPending && !leader) return <Loading className="p-6"><Skeleton className="h-96" /></Loading>
         // L'erreur ne compte que sans Leader : un rechargement raté ne doit pas effacer la saisie.
-        if (!leader) return <p role="alert" className="p-6 text-destructive">{t("decks.leaderError")}</p>
+        if (!leader) return <p role="alert" className="p-6 text-destructive">{t(loadErrorKey(error, "decks.leaderError"))}</p>
         if (leader.category !== "Leader") return <Navigate to={leaderPickerLocation} replace />
 
         return <DeckEditor key={leader.code} leader={leader} />

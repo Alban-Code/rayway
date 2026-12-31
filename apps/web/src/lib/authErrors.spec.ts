@@ -11,4 +11,9 @@ describe("authErrorKey", () => {
         expect(authErrorKey({ code: "SOMETHING_NEW" }, "errors.signUp")).toBe("errors.signUp")
         expect(authErrorKey({}, "errors.signIn")).toBe("errors.signIn")
     })
+
+    // La réponse 429 de Better Auth n'a pas de code, seulement un statut.
+    it("annonce un trop grand nombre d'essais", () => {
+        expect(authErrorKey({ status: 429 }, "errors.signIn")).toBe("errors.tooManyRequests")
+    })
 })

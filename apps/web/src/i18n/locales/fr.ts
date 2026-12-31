@@ -245,6 +245,7 @@ export const fr: Translations = {
         sessionExpired: "Votre session a expiré. Reconnectez-vous dans un autre onglet, puis réessayez.",
         server: "Le serveur a rencontré une erreur. Réessayez dans un instant.",
         requestRefused: "Le serveur a refusé la demande.",
+        tooManyRequests: "Trop de tentatives. Patientez quelques secondes, puis réessayez.",
         signIn: "La connexion a échoué",
         signUp: "L'inscription a échoué",
         auth: {

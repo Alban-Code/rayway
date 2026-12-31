@@ -11,7 +11,7 @@ const complet = {
 
 describe('configuration par variables d’environnement', () => {
   it('rend les valeurs quand tout est fourni', () => {
-    expect(loadEnv(complet)).toEqual(complet);
+    expect(loadEnv(complet)).toEqual({ ...complet, TRUSTED_PROXY_HOPS: 0 });
   });
 
   it('nomme toutes les variables absentes ou vides', () => {
@@ -35,6 +35,15 @@ describe('configuration par variables d’environnement', () => {
     (value) => {
       expect(() => loadEnv({ ...complet, WEB_ORIGIN: value })).toThrow(
         'WEB_ORIGIN doit être une URL http ou https',
+      );
+    },
+  );
+
+  it.each(['true', '-1', '1.5', ''])(
+    'refuse TRUSTED_PROXY_HOPS=%s en nommant la variable',
+    (value) => {
+      expect(() => loadEnv({ ...complet, TRUSTED_PROXY_HOPS: value })).toThrow(
+        'TRUSTED_PROXY_HOPS doit être un entier positif',
       );
     },
   );

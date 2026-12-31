@@ -12,6 +12,7 @@ export function useDeckCards(codes: string[], lang: string) {
             cards: new Map(results.flatMap(({ data }): [string, CardListItemDto][] => data ? [[data.code, data]] : [])),
             isPending: results.some((result) => result.isPending),
             isError: results.some((result) => result.isError && !result.data),
+            error: results.find((result) => result.error)?.error,
             retry: () => results.forEach((result) => { if (result.isError) void result.refetch() }),
         }),
     })

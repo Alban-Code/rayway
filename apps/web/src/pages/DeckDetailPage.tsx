@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { loadErrorKey } from "@/lib/apiErrors"
 import { Loading } from "@/components/layouts/Loading";
 import { DeckCardGrid } from "@/components/decks/detail/DeckCardGrid";
 import { DeckHeader } from "@/components/decks/detail/DeckHeader";
@@ -13,11 +14,11 @@ export function DeckDetailPage() {
 
     const { id } = useParams<{ id: string }>();
 
-    const { data, isPending, isError } = useDeckDetail(id!);
+    const { data, isPending, isError, error } = useDeckDetail(id!);
 
     if (isPending) return (<Loading className="deck-detail"><Skeleton className="h-60 w-full" /><div className="deck-detail__body"><Skeleton className="h-96" /><Skeleton className="h-96" /></div></Loading>);
 
-    if (isError) return (<p role="alert" className="text-destructive text-center p-10">{t("decks.deckError")}</p>)
+    if (isError) return (<p role="alert" className="text-destructive text-center p-10">{t(loadErrorKey(error, "decks.deckError"))}</p>)
 
     return (
         <div className="deck-detail" style={idColorStyle(data.leader.colors)}>

@@ -242,6 +242,7 @@ export const en = {
         sessionExpired: "Your session has expired. Sign in again in another tab, then try again.",
         server: "The server hit an error. Try again in a moment.",
         requestRefused: "The server refused the request.",
+        tooManyRequests: "Too many attempts. Wait a few seconds, then try again.",
         signIn: "Sign-in failed",
         signUp: "Sign-up failed",
         auth: {

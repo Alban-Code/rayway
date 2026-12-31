@@ -17,6 +17,7 @@ import { addCard, addCopy, canAddCard, changeIllustration, convertIllustration, 
 import { languageOnly, leaderPickerSearch, withLanguage, type EditorHistoryState, type SavedDeck } from "@/lib/editorHistory"
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
 import { useDeckCards } from "@/lib/hooks/useDeckCards"
+import { loadErrorKey } from "@/lib/apiErrors"
 import { useSaveDeck } from "@/lib/hooks/useSaveDeck"
 import { idColorStyle } from "@/lib/idStyle"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -230,7 +231,7 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
                     <div className="flex flex-col gap-2 p-4 border-t border-border">
                         {translated.isError && (
                             <p role="alert" className="text-sm text-destructive">
-                                {t("editor.translationError")}{" "}
+                                {t(loadErrorKey(translated.error, "editor.translationError"))}{" "}
                                 <Button type="button" variant="link" className="h-auto p-0" onClick={translated.retry}>{t("common.retry")}</Button>
                             </p>
                         )}
