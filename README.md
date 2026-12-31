@@ -38,7 +38,7 @@ IMAGE_BASE_URL="http://localhost:3000/images"
 | `IMAGE_STORAGE_PATH` | Dossier des images de cartes |
 | `IMAGE_BASE_URL` | URL publique sous laquelle ces images sont servies |
 
-Toutes sont obligatoires : l'API refuse de démarrer s'il en manque une. `PORT` est facultatif (3000 par défaut).
+Toutes sont obligatoires : l'API refuse de démarrer s'il en manque une. `PORT` est facultatif (3000 par défaut). En production, définir aussi `NODE_ENV=production` : sans elle, Swagger (`/api/docs`) reste exposé.
 
 Ce fichier est ignoré par git — ne jamais le committer.
 
