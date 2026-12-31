@@ -15,8 +15,13 @@ function openDecks({ refused = false } = {}) {
             return refused ? new HttpResponse(null, { status: 500 }) : new HttpResponse(null, { status: 204 })
         }),
     )
-    return { ...renderApp('/decks'), deleted }
+    // Espionné à l'appel : une suppression envoyée à tort se voit sans attendre qu'elle atteigne l'API simulée.
+    const fetched = vi.spyOn(globalThis, 'fetch')
+    const sentDeletes = () => fetched.mock.calls.filter(([, init]) => init?.method === 'DELETE')
+    return { ...renderApp('/decks'), deleted, sentDeletes }
 }
+
+afterEach(() => { vi.restoreAllMocks() })
 
 async function askToDelete(user: ReturnType<typeof renderApp>['user']) {
     await user.click(await screen.findByRole('button', { name: 'Delete deck Zoro rouge' }))
@@ -24,22 +29,22 @@ async function askToDelete(user: ReturnType<typeof renderApp>['user']) {
 }
 
 it('ne supprime rien tant que la suppression n’est pas confirmée', async () => {
-    const { user, deleted } = openDecks()
+    const { user, sentDeletes } = openDecks()
 
     await askToDelete(user)
 
-    expect(deleted).toEqual([])
+    expect(sentDeletes()).toEqual([])
 })
 
 it('garde le deck quand on annule', async () => {
-    const { user, deleted } = openDecks()
+    const { user, sentDeletes } = openDecks()
     const dialog = await askToDelete(user)
 
     await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Zoro rouge' })).toBeInTheDocument()
-    expect(deleted).toEqual([])
+    expect(sentDeletes()).toEqual([])
 })
 
 it('supprime le deck quand on confirme', async () => {

@@ -19,6 +19,7 @@ jobs:
   api:
     name: api
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:18 # la version du docker-compose.yml
@@ -42,9 +43,8 @@ jobs:
       # Le client Prisma est ignoré par git : sans lui, ni lint ni build.
       - run: npx prisma generate
         working-directory: apps/api
-      # Pas « npm run lint » : il corrige avec --fix au lieu d'échouer.
-      - run: npx eslint "{src,test}/**/*.ts"
-        working-directory: apps/api
+      # Pas « lint » : il corrige avec --fix au lieu d'échouer.
+      - run: npm run lint:check --workspace=apps/api
       - run: npm run build --workspace=apps/api
       - run: npm test --workspace=apps/api
       - run: npm run test:int --workspace=apps/api
@@ -52,6 +52,7 @@ jobs:
   web:
     name: web
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
