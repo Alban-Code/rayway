@@ -1,0 +1,4 @@
+# Faux positifs. Une ligne par empreinte, avec sa justification.
+
+# Jeton public du badge CircleCI de NestJS, dans le README généré par « nest new » (supprimé depuis).
+66f79ee064882090e8dd59a9a1ead520bc48d5f5:apps/api/README.md:generic-api-key:5

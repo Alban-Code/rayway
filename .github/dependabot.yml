@@ -1,0 +1,32 @@
+# Une PR groupée par écosystème pour les mineures et correctifs ; les majeures arrivent une par une.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: / # les workspaces apps/api et apps/web sont couverts par le verrou racine
+    schedule:
+      interval: weekly
+    groups:
+      npm-mineures:
+        update-types: [minor, patch]
+
+  - package-ecosystem: pip
+    directory: /apps/ai
+    schedule:
+      interval: weekly
+    groups:
+      pip-mineures:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    # Une version majeure de Postgres demande une migration des données, à faire à la main.
+    ignore:
+      - dependency-name: postgres
+        update-types: [version-update:semver-major]
