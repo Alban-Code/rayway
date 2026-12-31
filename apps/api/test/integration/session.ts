@@ -3,7 +3,7 @@ import request from 'supertest';
 import type { App } from 'supertest/types.js';
 
 // L'origine du front, celle que trustedOrigins autorise.
-export const WEB_ORIGIN = 'http://localhost:5173';
+export const WEB_ORIGIN = process.env.WEB_ORIGIN!;
 
 export type TestSession = {
   user: { id: string; name: string; email: string };
