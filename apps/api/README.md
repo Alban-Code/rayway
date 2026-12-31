@@ -13,13 +13,7 @@ All routes are prefixed with `/api/`. Swagger UI is exposed at `/api/docs`.
 
 ## Environment
 
-Create `apps/api/.env`:
-
-```env
-DATABASE_URL="postgresql://<user>:<password>@localhost:5432/onepiecetcg-db?schema=public"
-BETTER_AUTH_SECRET="<openssl rand -base64 32>"
-BETTER_AUTH_URL="http://localhost:3000"
-```
+Create `apps/api/.env`. The variables are listed in the [root README](../../README.md#configuration); the API refuses to start if a required one is missing.
 
 `.env` is gitignored.
 
