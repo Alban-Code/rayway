@@ -29,8 +29,10 @@ Sortie : une PR qui casse l'autorisation ou une migration est rouge.
 Premier passage de l'audit, couches application et dépendances, puis correction.
 
 - Configuration par variables d'environnement : origines CORS et `trustedOrigins`, URL publique, plus de `localhost` en dur.
-- `helmet` (dont une CSP qui autorise l'origine des images de cartes) et rate limiting, plus strict sur l'auth.
+- `helmet` sur les réponses de l'API.
+- Limitation de débit : celle de Better Auth (active en production) à tester et régler, à compléter hors auth.
 - Swagger désactivé en production.
+- Achat du nom de domaine, nécessaire à l'envoi d'e-mails.
 - Vérification d'e-mail et réinitialisation du mot de passe : service d'envoi transactionnel à palier gratuit, SPF et DKIM sur le domaine.
 - Suppression de compte et des données associées ; page de confidentialité minimale (RGPD).
 - Dependabot, `npm audit`, CodeQL et gitleaks en CI.
@@ -38,6 +40,7 @@ Premier passage de l'audit, couches application et dépendances, puis correction
 
 ## Phase 3 : conteneurisation, testée en local
 
+- CSP de la page du front, posée par Caddy, qui autorise l'origine des images de cartes.
 - Dockerfile de l'API (utilisateur non root, build multi-étapes) et du front (build statique, `VITE_API_URL` en argument de build).
 - `docker-compose` de production : Caddy, API, front, Postgres sur réseau interne, secrets par variables d'environnement.
 - Commande one-off pour les migrations et pour `npm run ingest:punk`.
@@ -48,7 +51,7 @@ Sortie : toute la stack démarre d'une commande en local, et la CI la teste de b
 
 ## Phase 4 : VPS, domaine, premier déploiement manuel
 
-- Achat du nom de domaine, DNS vers le VPS.
+- DNS du domaine vers le VPS.
 - VPS Ubuntu LTS (un seul, quelques euros par mois), Docker installé.
 - Durcissement serveur : SSH par clé uniquement, pas de connexion root, ufw (80, 443, SSH), fail2ban, mises à jour automatiques, Postgres jamais publié.
 - Utilisateur de déploiement limité.
