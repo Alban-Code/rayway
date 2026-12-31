@@ -7,7 +7,7 @@ Application One Piece TCG — monorepo npm workspaces avec :
 
 ## Prérequis
 
-- Node.js 20+
+- Node.js 22.22.1+ (la CI tourne en 24)
 - PostgreSQL en local
 
 ## Installation
