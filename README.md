@@ -82,3 +82,18 @@ npm run dev:api
 # Frontend (port 5173 par défaut)
 npm run dev:web
 ```
+
+## Images de production
+
+Elles se construisent depuis la racine du dépôt :
+
+```bash
+docker build -f apps/api/Dockerfile -t rayway-api .
+```
+
+L'image de l'API attend les variables ci-dessus, sauf `IMAGE_STORAGE_PATH` (`/data/images`, à monter en volume). `NODE_ENV=production` y est déjà. La même image sert aux commandes ponctuelles :
+
+```bash
+npm run migrate:prod       # applique les migrations
+npm run ingest:punk:prod   # ingestion des cartes, sur le build
+```

@@ -1,0 +1,15 @@
+# Contexte commun aux images de l'API et du front (construites depuis la racine).
+.git
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+
+# Secrets et réglages locaux. apps/web/.env.local, lu par Vite au build, y mettrait localhost.
+**/.env*
+
+# Images de cartes (environ 2 Go) et client Prisma, régénéré dans l'image.
+apps/api/storage
+apps/api/src/generated
+
+# Hors déploiement (ADR 0004).
+apps/ai
