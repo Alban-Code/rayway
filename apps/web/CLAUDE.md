@@ -15,6 +15,7 @@ src/pages/  src/lib/
 ## Why it works the way it does
 
 - The app runs on `localhost:5173` and the API on `localhost:3000`. Auth is a session cookie, so every API call must send it.
+- In production both share one address: `VITE_API_URL` is set only in `.env.development`, and left unset at build time the API is called by relative path. A `.env.local` defining it would leak into `npm run build`.
 - The wrapper in `src/api/` sets `credentials: 'include'` in one place so no call forgets it.
 
 ## How Claude should operate within it
