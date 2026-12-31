@@ -8,6 +8,10 @@ updates:
     groups:
       npm-mineures:
         update-types: [minor, patch]
+    ignore:
+      # Les types suivent la version de Node de la CI (24).
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: pip
     directory: /apps/ai
@@ -16,6 +20,8 @@ updates:
     groups:
       pip-mineures:
         update-types: [minor, patch]
+    # Sans verrou, relever un minimum n'apporte rien.
+    versioning-strategy: increase-if-necessary
 
   - package-ecosystem: github-actions
     directory: /
