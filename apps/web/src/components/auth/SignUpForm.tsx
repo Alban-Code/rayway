@@ -46,28 +46,29 @@ export function SignUpForm() {
     return (
         <form className="field-group" onSubmit={handleSubmit(onSubmit)} noValidate>
             <div className="field">
-                <div className="lbl">{t("auth.name")}</div>
+                <label className="lbl" htmlFor="signup-name">{t("auth.name")}</label>
                 <div className={`input ${errors.name ? "has-error" : ""}`}>
                     <User size={14} />
-                    <input type="text" autoComplete="name" placeholder={t("auth.namePlaceholder")} {...register("name")} />
+                    <input id="signup-name" type="text" autoComplete="name" placeholder={t("auth.namePlaceholder")} {...register("name")} />
                 </div>
                 {errors.name && <div className="help err">{t(errors.name.message as ParseKeys)}</div>}
             </div>
 
             <div className="field">
-                <div className="lbl">{t("auth.email")}</div>
+                <label className="lbl" htmlFor="signup-email">{t("auth.email")}</label>
                 <div className={`input ${errors.email ? "has-error" : ""}`}>
                     <Mail size={14} />
-                    <input type="email" autoComplete="email" placeholder={t("auth.emailPlaceholder")} {...register("email")} />
+                    <input id="signup-email" type="email" autoComplete="email" placeholder={t("auth.emailPlaceholder")} {...register("email")} />
                 </div>
                 {errors.email && <div className="help err">{t(errors.email.message as ParseKeys)}</div>}
             </div>
 
             <div className="field">
-                <div className="lbl">{t("auth.password")}</div>
+                <label className="lbl" htmlFor="signup-password">{t("auth.password")}</label>
                 <div className={`input ${errors.password ? "has-error" : ""}`}>
                     <Lock size={14} />
                     <input
+                        id="signup-password"
                         type="password"
                         autoComplete="new-password"
                         {...register("password")}
