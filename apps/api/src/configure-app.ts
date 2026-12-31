@@ -3,6 +3,7 @@ import {
   NestApplicationOptions,
   ValidationPipe,
 } from '@nestjs/common';
+import { env } from './common/env.js';
 
 // À passer à la création de l'app : Better Auth lit lui-même le corps brut des requêtes.
 export const appOptions: NestApplicationOptions = { bodyParser: false };
@@ -12,5 +13,5 @@ export function configureApp(app: INestApplication): void {
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
   app.enableShutdownHooks();
   app.setGlobalPrefix('api');
-  app.enableCors({ origin: 'http://localhost:5173', credentials: true });
+  app.enableCors({ origin: env.WEB_ORIGIN, credentials: true });
 }

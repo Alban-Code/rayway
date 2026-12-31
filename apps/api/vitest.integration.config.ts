@@ -19,6 +19,8 @@ export default defineConfig({
             DATABASE_URL: databaseUrl,
             BETTER_AUTH_SECRET: "secret-de-test-sans-aucune-valeur-reelle",
             BETTER_AUTH_URL: "http://localhost:3000",
+            // Volontairement différente du front de dev : une origine codée en dur ferait échouer les tests.
+            WEB_ORIGIN: "http://front.test",
             IMAGE_STORAGE_PATH: "test/integration/fixtures",
             IMAGE_BASE_URL: "http://localhost:3000/images",
         },

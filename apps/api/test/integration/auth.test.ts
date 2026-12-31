@@ -32,6 +32,16 @@ describe("vérification d'origine de Better Auth", () => {
     expect(res.status).toBe(200);
   });
 
+  it("n'ouvre CORS qu'à l'origine du front", async () => {
+    const res = await request(app.getHttpServer())
+      .options('/api/decks')
+      .set('Origin', 'https://site-pourri.example')
+      .set('Access-Control-Request-Method', 'GET');
+
+    // Le navigateur refuse la réponse : l'origine annoncée n'est pas celle de la page.
+    expect(res.headers['access-control-allow-origin']).toBe(WEB_ORIGIN);
+  });
+
   it('refuse la même connexion depuis une origine inconnue', async () => {
     const res = await signIn('https://site-pourri.example');
 

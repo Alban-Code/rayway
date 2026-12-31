@@ -24,7 +24,21 @@ Crée le fichier `apps/api/.env` avec le contenu suivant (adapte les identifiant
 DATABASE_URL="postgresql://<user>:<password>@localhost:5432/onepiecetcg-db?schema=public"
 BETTER_AUTH_SECRET="<openssl rand -base64 32>"
 BETTER_AUTH_URL="http://localhost:3000"
+WEB_ORIGIN="http://localhost:5173"
+IMAGE_STORAGE_PATH="storage"
+IMAGE_BASE_URL="http://localhost:3000/images"
 ```
+
+| Variable | Rôle |
+| --- | --- |
+| `DATABASE_URL` | Base PostgreSQL |
+| `BETTER_AUTH_SECRET` | Clé qui signe les sessions (32 caractères au moins) |
+| `BETTER_AUTH_URL` | URL publique de l'API |
+| `WEB_ORIGIN` | Origine du front, seule autorisée par CORS et Better Auth |
+| `IMAGE_STORAGE_PATH` | Dossier des images de cartes |
+| `IMAGE_BASE_URL` | URL publique sous laquelle ces images sont servies |
+
+Toutes sont obligatoires : l'API refuse de démarrer s'il en manque une. `PORT` est facultatif (3000 par défaut).
 
 Ce fichier est ignoré par git — ne jamais le committer.
 

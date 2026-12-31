@@ -1,0 +1,31 @@
+import { loadEnv } from './load-env.js';
+
+const complet = {
+  DATABASE_URL: 'postgresql://u:p@db:5432/rayway',
+  BETTER_AUTH_SECRET: 'un-secret-de-test-sans-aucune-valeur',
+  BETTER_AUTH_URL: 'https://rayway.example',
+  WEB_ORIGIN: 'https://rayway.example',
+  IMAGE_STORAGE_PATH: 'storage',
+  IMAGE_BASE_URL: 'https://rayway.example/images',
+};
+
+describe('configuration par variables d’environnement', () => {
+  it('rend les valeurs quand tout est fourni', () => {
+    expect(loadEnv(complet)).toEqual(complet);
+  });
+
+  it('nomme toutes les variables absentes ou vides', () => {
+    const source = { ...complet, WEB_ORIGIN: undefined, DATABASE_URL: '' };
+
+    expect(() => loadEnv(source)).toThrow(
+      'Variables d’environnement manquantes : DATABASE_URL, WEB_ORIGIN',
+    );
+  });
+
+  // Le navigateur envoie « https://hote », sans barre finale : la comparaison est exacte.
+  it("réduit WEB_ORIGIN à l'origine", () => {
+    const source = { ...complet, WEB_ORIGIN: 'https://rayway.example/' };
+
+    expect(loadEnv(source).WEB_ORIGIN).toBe('https://rayway.example');
+  });
+});

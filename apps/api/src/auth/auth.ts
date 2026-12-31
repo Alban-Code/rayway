@@ -1,3 +1,4 @@
+import { env } from '../common/env.js';
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { PrismaClient } from '../generated/prisma/client.js';
@@ -13,7 +14,7 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: false,
   },
-  trustedOrigins: ['http://localhost:5173'],
+  trustedOrigins: [env.WEB_ORIGIN],
   advanced: {
     // Déjà la valeur en prod. Explicite, car Better Auth coupe la vérification quand il détecte NODE_ENV=test.
     disableOriginCheck: false,

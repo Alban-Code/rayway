@@ -36,5 +36,5 @@ npm run ingest:punk                                    # idempotent, incremental
 
 - After any `schema.prisma` change, run `npx prisma generate` yourself. With the custom output path, `migrate dev` does not always regenerate the client, and the build then fails on stale types.
 - Read `docs/database.md` before touching the schema and `docs/punk-records.md` before touching ingestion.
-- `apps/api/.env` needs `DATABASE_URL`, `BETTER_AUTH_SECRET` (at least 32 chars) and `BETTER_AUTH_URL`.
+- The API refuses to start without the variables listed in `src/common/load-env.ts` (documented in the root `README.md`). Add new required ones there and in `vitest.integration.config.ts`.
 - Better Auth returns 403 `MISSING_OR_NULL_ORIGIN` without a trusted `Origin` header. In curl or `.http` files, send `Origin: http://localhost:5173`.
