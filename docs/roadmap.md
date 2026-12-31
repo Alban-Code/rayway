@@ -11,7 +11,7 @@ Décisions d'architecture : [docs/adr](adr/). Périmètre : `apps/api`, `apps/we
 - `main.ts` et `auth.ts` écrivent `http://localhost:5173` en dur (CORS, `trustedOrigins`).
 - Ni `helmet` ni rate limiting. Swagger est exposé sur `/api/docs`.
 - Auth e-mail + mot de passe, `requireEmailVerification: false`, aucun envoi de mail.
-- Le front lit `VITE_API_URL` au build. Les images de cartes sont des `sourceUrl` externes.
+- Le front lit `VITE_API_URL` au build. L'ingestion télécharge les images de cartes (environ 2 Go) et l'API les sert sur `/images`.
 
 ## Phase 1 : CI et filet de tests d'intégration
 
@@ -40,10 +40,12 @@ Premier passage de l'audit, couches application et dépendances, puis correction
 
 ## Phase 3 : conteneurisation, testée en local
 
-- CSP de la page du front, posée par Caddy, qui autorise l'origine des images de cartes.
-- Dockerfile de l'API (utilisateur non root, build multi-étapes) et du front (build statique, `VITE_API_URL` en argument de build).
+- Front et API sur la même adresse : Caddy envoie `/api` et `/images` vers l'API, le reste vers le front.
+- CSP de la page du front, posée par Caddy.
+- Volume dédié aux images de cartes.
+- Dockerfile de l'API (utilisateur non root, build multi-étapes) et du front (build statique qui appelle l'API en chemin relatif).
 - `docker-compose` de production : Caddy, API, front, Postgres sur réseau interne, secrets par variables d'environnement.
-- Commande one-off pour les migrations et pour `npm run ingest:punk`.
+- Commande one-off pour les migrations et pour l'ingestion, qu'on doit pouvoir forcer en entier (images perdues).
 - Trivy sur les images en CI.
 - Tests de bout en bout Playwright sur les parcours critiques (inscription, connexion, construction d'un deck) contre la stack Compose complète, en CI.
 
@@ -78,5 +80,5 @@ Sortie : le site répond en HTTPS sur le domaine. L'inscription reste fermée ou
 
 - Environnement de staging (ADR 0003).
 - Déploiement de `apps/ai` (ADR 0004).
-- Copie locale ou CDN pour les images de cartes.
+- CDN pour les images de cartes.
 - Mise à jour planifiée (cron) de l'ingestion des cartes.
