@@ -1,4 +1,4 @@
-# Une PR groupée par écosystème pour les mineures et correctifs ; les majeures arrivent une par une.
+# npm et pip : une PR groupée pour les mineures et correctifs. Le reste arrive une PR par mise à jour.
 version: 2
 updates:
   - package-ecosystem: npm
