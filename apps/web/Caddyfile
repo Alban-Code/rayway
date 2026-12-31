@@ -8,7 +8,7 @@
 :8080 {
 	root * /srv
 
-	# Noms hachés : un fichier absent est une erreur, pas la page d’accueil.
+	# Fichiers du build : un absent est une erreur, pas la page d’accueil.
 	handle /assets/* {
 		file_server
 	}
