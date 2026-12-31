@@ -4,6 +4,6 @@ import { CardsService } from './cards.service.js';
 
 @Module({
   controllers: [CardsController],
-  providers: [CardsService]
+  providers: [CardsService],
 })
-export class CardsModule { }
+export class CardsModule {}

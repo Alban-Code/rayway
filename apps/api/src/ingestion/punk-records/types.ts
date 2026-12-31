@@ -18,11 +18,20 @@
  *       Ne pas tout mapper "au cas où" — on ajoutera plus tard si besoin.
  */
 export interface PunkCard {
-  id: string;            // ex: "OP01-001"
+  id: string; // ex: "OP01-001"
   pack_id: string;
   name: string;
-  rarity: "Common" | "Uncommon" | "Rare" | "SuperRare" | "SecretRare" | "Leader" | "Special" | "TreasureRare" | "Promo";
-  category: "Leader" | "Character" | "Event" | "Stage" | "Don";
+  rarity:
+    | 'Common'
+    | 'Uncommon'
+    | 'Rare'
+    | 'SuperRare'
+    | 'SecretRare'
+    | 'Leader'
+    | 'Special'
+    | 'TreasureRare'
+    | 'Promo';
+  category: 'Leader' | 'Character' | 'Event' | 'Stage' | 'Don';
   img_full_url: string;
   colors: string[];
   cost: number | null;
@@ -32,7 +41,6 @@ export interface PunkCard {
   types: string[]; // Tous les types de la carte
   effect: string | null;
   trigger: string | null;
-
 }
 
 /**
