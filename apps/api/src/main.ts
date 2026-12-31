@@ -1,7 +1,6 @@
 import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ExpressAdapter } from '@nestjs/platform-express';
 import { appOptions, configureApp } from './configure-app.js';
 
@@ -12,15 +11,6 @@ async function bootstrap() {
     appOptions,
   );
   configureApp(app);
-  const documentBuilder = new DocumentBuilder();
-  const swaggerConfig = documentBuilder
-    .setTitle('Rayway API')
-    .setDescription('One Piece TCG companion API')
-    .setVersion('0.1.0')
-    .build();
-  const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, swaggerDocument);
-
   await app.listen(process.env.PORT ?? 3000);
 }
 void bootstrap();

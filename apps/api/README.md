@@ -2,7 +2,7 @@
 
 NestJS REST API for the Rayway One Piece TCG companion. Backed by PostgreSQL via Prisma 7, with authentication handled by Better Auth.
 
-All routes are prefixed with `/api/`. Swagger UI is exposed at `/api/docs`.
+All routes are prefixed with `/api/`. Swagger UI is exposed at `/api/docs`, except when `NODE_ENV=production`.
 
 ## Stack
 
