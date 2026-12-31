@@ -15,6 +15,13 @@ $root = Split-Path -Parent $PSScriptRoot
 $pidFile = Join-Path $PSScriptRoot '.dev-pids.json'
 Set-Location $root
 
+# docker écrit sa progression sur stderr : sous Windows PowerShell 5.1 avec 'Stop', ça lève une
+# erreur alors que la commande réussit. On se fie donc au code de sortie, pas à stderr.
+function Invoke-Docker {
+    $ErrorActionPreference = 'Continue'
+    & docker @args 2>&1 | ForEach-Object { Write-Host "$_" }
+}
+
 function Stop-App {
     if (Test-Path $pidFile) {
         foreach ($p in (Get-Content $pidFile -Raw | ConvertFrom-Json).PSObject.Properties) {
@@ -28,13 +35,13 @@ function Stop-App {
     }
     if ($Db) {
         Write-Host '>> Arrêt de Postgres...' -ForegroundColor Cyan
-        docker compose stop db
+        Invoke-Docker compose stop db
     }
 }
 
 function Start-App {
     Write-Host '>> Postgres (docker compose)...' -ForegroundColor Cyan
-    docker compose up -d --wait db
+    Invoke-Docker compose up -d --wait db
     if ($LASTEXITCODE -ne 0) { throw 'Docker a échoué : Docker Desktop est-il lancé ?' }
 
     $api = Start-Process powershell -PassThru -ArgumentList '-NoExit', '-Command', "`$Host.UI.RawUI.WindowTitle='rayway api'; Set-Location '$root'; npm run dev:api"
