@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Un nouveau commit sur une PR rend le run précédent inutile. Sur main, chaque run va au bout.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Les noms des jobs sont les vérifications qu'exige la protection de main.
+jobs:
+  api:
+    name: api
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18 # la version du docker-compose.yml
+        env:
+          POSTGRES_USER: rayway
+          POSTGRES_PASSWORD: rayway
+          POSTGRES_DB: rayway_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U rayway -d rayway_test"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Le client Prisma est ignoré par git : sans lui, ni lint ni build.
+      - run: npx prisma generate
+        working-directory: apps/api
+      # Pas « npm run lint » : il corrige avec --fix au lieu d'échouer.
+      - run: npx eslint "{src,test}/**/*.ts"
+        working-directory: apps/api
+      - run: npm run build --workspace=apps/api
+      - run: npm test --workspace=apps/api
+      - run: npm run test:int --workspace=apps/api
+
+  web:
+    name: web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint --workspace=apps/web
+      - run: npm run build --workspace=apps/web
+      # Unitaires et composants.
+      - run: npm test --workspace=apps/web -- --run

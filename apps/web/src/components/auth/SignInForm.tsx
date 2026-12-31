@@ -33,19 +33,20 @@ export function SignInForm() {
     return (
         <form className="field-group" onSubmit={handleSubmit(onSubmit)} noValidate>
             <div className="field">
-                <div className="lbl">{t("auth.email")}</div>
+                <label className="lbl" htmlFor="signin-email">{t("auth.email")}</label>
                 <div className={`input ${errors.email ? "has-error" : ""}`}>
                     <Mail size={14} />
-                    <input type="email" autoComplete="email" placeholder={t("auth.emailPlaceholder")} {...register("email")} />
+                    <input id="signin-email" type="email" autoComplete="email" placeholder={t("auth.emailPlaceholder")} {...register("email")} />
                 </div>
                 {errors.email && <div className="help err">{t(errors.email.message as ParseKeys)}</div>}
             </div>
 
             <div className="field">
-                <div className="lbl">{t("auth.password")}</div>
+                <label className="lbl" htmlFor="signin-password">{t("auth.password")}</label>
                 <div className={`input ${errors.password ? "has-error" : ""}`}>
                     <Lock size={14} />
                     <input
+                        id="signin-password"
                         type="password"
                         autoComplete="current-password"
                         {...register("password")}
