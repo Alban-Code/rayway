@@ -33,7 +33,7 @@ Le deck privé d'un autre répond 404, comme un deck inexistant : la réponse ne
 
 | Route | Accès | Règle |
 | --- | --- | --- |
-| `POST /sign-up/email` | Public | Même réponse si l'adresse a déjà un compte |
+| `POST /sign-up/email` | Public, adresses invitées seulement en production | 403 si l'adresse n'est pas invitée. Invitée, même réponse qu'elle ait déjà un compte ou non |
 | `POST /sign-in/email` | Public | Refusé tant que l'adresse n'est pas vérifiée |
 | `POST /sign-out` | Public | N'agit que sur la session du cookie |
 | `GET /get-session` | Public | Rend la session du cookie, ou rien |
@@ -46,6 +46,13 @@ Le deck privé d'un autre répond 404, comme un deck inexistant : la réponse ne
 | `GET /ok`, `GET /error` | Public | État et page d'erreur, sans donnée |
 
 Toutes les autres routes de Better Auth répondent 404 (`CLOSED_PATHS` dans `src/auth/auth.ts`), car le front ne les appelle pas. `verify-password`, par exemple, permettait d'essayer des mots de passe à volonté à qui tenait une session.
+
+### Qui peut créer un compte
+
+En production, seules les adresses de la liste d'invitation (`SIGNUP_MODE`, voir le README). La liste vit dans la table `Invitation` et ne se modifie que par la commande `invite`, lancée sur le serveur : aucune route de l'API ne la lit ni ne l'écrit. Sans réglage, la production est fermée, et une valeur inconnue arrête le démarrage (`load-env.spec.ts`). Le refus et l'acceptation sont vérifiés par `signup-invitations.test.ts`.
+
+- Accepté : le refus dit qu'une adresse n'est pas invitée. Il ne dit pas si elle a un compte, et l'inscription reste limitée en débit.
+- Retirer une adresse ne ferme ni le compte ni ses sessions.
 
 ### Front
 

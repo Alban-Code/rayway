@@ -1,5 +1,7 @@
 # Glossaire
 
+**Invitation** : Adresse e-mail autorisée à créer un compte tant que l'inscription n'est pas ouverte à tous. La retirer ne supprime pas le compte déjà créé.
+
 **Type** : Étiquette d'appartenance d'une carte (par exemple « Straw Hat Crew »). Une carte peut en avoir plusieurs. Dans le texte d'un effet, un type est cité entre accolades.
 
 **Mot-clé** : Terme de règle entre crochets dans un effet (par exemple [Jouée]). Il ne désigne aucune carte.

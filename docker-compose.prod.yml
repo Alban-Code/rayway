@@ -49,6 +49,8 @@ services:
       SMTP_URL: ${SMTP_URL:?}
       MAIL_FROM: ${MAIL_FROM:?}
       TRUSTED_PROXY_HOPS: 1 # Caddy
+      # invite : seules les adresses de la liste s'inscrivent ; open : tout le monde (README.md).
+      SIGNUP_MODE: ${SIGNUP_MODE:-invite}
     volumes:
       - card-images:/data/images
     networks: [default, database]

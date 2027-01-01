@@ -80,6 +80,22 @@ npx prisma migrate dev
 npx prisma generate
 ```
 
+## Inscription sur invitation
+
+En production, seules les adresses invitées peuvent créer un compte ; en développement, l'inscription est ouverte. `SIGNUP_MODE` (facultatif) permet de choisir : `invite` ou `open`. Absente, elle vaut `invite` quand `NODE_ENV=production`, `open` sinon ; toute autre valeur arrête le démarrage. Dans la stack Compose, elle se lit dans `.env.prod` : pour ouvrir l'inscription à tout le monde, y écrire `SIGNUP_MODE=open`, puis relancer la stack (`up -d`).
+
+La liste vit en base : un changement prend effet aussitôt, sans redémarrage. La casse et les espaces autour d'une adresse ne comptent pas. Une liste vide ne laisse entrer personne, la [stack complète en local](#stack-complète-en-local) comprise. Sur le serveur, après les [migrations](#migrations-et-ingestion) :
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run invite:prod -- add <adresse>
+docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run invite:prod -- remove <adresse>
+docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run invite:prod -- list
+```
+
+En développement, les mêmes commandes se lancent depuis `apps/api` avec `npm run invite -- …` ; la liste ne sert qu'avec `SIGNUP_MODE=invite` dans `apps/api/.env`.
+
+Retirer une adresse empêche une nouvelle inscription. Un compte déjà créé reste, et peut toujours se connecter.
+
 ## Lancer le projet
 
 Tout d'un coup (Windows, Docker Desktop lancé) : Postgres, puis l'API et le front, chacun dans sa fenêtre.

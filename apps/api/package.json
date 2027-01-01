@@ -21,6 +21,8 @@
     "seed": "tsx prisma/seed",
     "ingest:punk": "tsx src/ingestion/punk-records/run.ts",
     "ingest:punk:prod": "node dist/src/ingestion/punk-records/run",
+    "invite": "tsx src/invitations/run.ts",
+    "invite:prod": "node dist/src/invitations/run",
     "migrate:prod": "prisma migrate deploy",
     "test:int": "vitest run --config vitest.integration.config.ts"
   },

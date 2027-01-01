@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { compose } from './compose';
 import { linkSentTo } from './mail';
 
 // Les trois parcours se suivent avec le même compte : le premier le crée.
@@ -24,6 +25,11 @@ test("inscription : le lien reçu par e-mail ouvre le compte", async ({ page, re
   await page.getByLabel('Nom').fill(account.name);
   await page.getByLabel('E-mail').fill(account.email);
   await page.getByLabel('Mot de passe').fill(account.password);
+  // La stack de production réserve l'inscription aux invités : l'adresse est refusée, puis acceptée sans redémarrage.
+  await page.getByRole('button', { name: 'Créer le compte' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Les inscriptions sont sur invitation');
+  compose(`run --rm -T api npm run invite:prod -- add ${account.email}`);
+
   await page.getByRole('button', { name: 'Créer le compte' }).click();
   await expect(page.getByRole('heading', { name: 'Consultez vos e-mails' })).toBeVisible();
 

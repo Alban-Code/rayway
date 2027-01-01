@@ -7,10 +7,14 @@ const REQUIRED = [
   'IMAGE_BASE_URL',
 ] as const;
 
+// « invite » : seules les adresses de la liste peuvent créer un compte.
+type SignUpMode = 'invite' | 'open';
+
 type RequiredEnv = Record<(typeof REQUIRED)[number], string>;
 
 export type Env = RequiredEnv & {
   TRUSTED_PROXY_HOPS: number;
+  SIGNUP_MODE: SignUpMode;
   // Absente hors production quand rien n'est fourni : les e-mails sont alors écrits dans la console.
   mail?: { url: string; from: string };
 };
@@ -31,6 +35,16 @@ function toProxyHops(value = '0'): number {
     );
   }
   return Number(value);
+}
+
+// Facultative. Sans elle la production reste fermée, le développement ouvert.
+function toSignUpMode(source: Record<string, string | undefined>): SignUpMode {
+  const fallback = source.NODE_ENV === 'production' ? 'invite' : 'open';
+  const value = source.SIGNUP_MODE ?? fallback;
+  if (value !== 'invite' && value !== 'open') {
+    throw new Error(`SIGNUP_MODE doit valoir invite ou open : ${value}`);
+  }
+  return value;
 }
 
 function toMail(source: Record<string, string | undefined>): Env['mail'] {
@@ -58,6 +72,7 @@ export function loadEnv(source: Record<string, string | undefined>): Env {
     ...env,
     WEB_ORIGIN: toOrigin(env.WEB_ORIGIN),
     TRUSTED_PROXY_HOPS: toProxyHops(source.TRUSTED_PROXY_HOPS),
+    SIGNUP_MODE: toSignUpMode(source),
     mail: toMail(source),
   };
 }

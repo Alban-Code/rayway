@@ -1,6 +1,7 @@
 import { CLIENT_IP_HEADER } from '../common/client-ip.js';
 import { env } from '../common/env.js';
 import { MAX_EMAIL, MAX_USER_NAME } from '../common/limits.js';
+import { isInvited } from '../invitations/invitations.js';
 import { sendMail } from '../mail/mailer.js';
 import { writeMail } from '../mail/messages.js';
 import { betterAuth } from 'better-auth';
@@ -101,7 +102,7 @@ export const auth = betterAuth({
   user: { deleteUser: { enabled: true } },
   disabledPaths: CLOSED_PATHS,
   hooks: {
-    before: createAuthMiddleware((ctx) => {
+    before: createAuthMiddleware(async (ctx) => {
       const body = (ctx.body ?? {}) as Record<string, unknown>;
       // Sans mot de passe, Better Auth se contenterait d'une session de moins d'un jour.
       if (ctx.path === '/delete-user' && !body.password) {
@@ -110,13 +111,26 @@ export const auth = betterAuth({
           message: 'Invalid password',
         });
       }
-      if (ctx.path === '/sign-up/email' && !isSignUpAcceptable(body)) {
-        throw APIError.from('BAD_REQUEST', {
-          code: 'INVALID_PROFILE',
-          message: 'Invalid profile',
-        });
+      if (ctx.path === '/sign-up/email') {
+        if (!isSignUpAcceptable(body)) {
+          throw APIError.from('BAD_REQUEST', {
+            code: 'INVALID_PROFILE',
+            message: 'Invalid profile',
+          });
+        }
+        if (env.SIGNUP_MODE === 'invite') {
+          const email = body.email as string;
+          // Le refus dit si une adresse est invitée : c'est accepté (docs/securite.md).
+          if (!(await isInvited(prisma, email))) {
+            throw APIError.from('FORBIDDEN', {
+              code: 'SIGNUP_INVITE_ONLY',
+              message: 'Sign-ups are by invitation only',
+            });
+          }
+          // Better Auth rejetterait les espaces autour de l'adresse, dont la liste ne tient pas compte.
+          return { context: { body: { ...body, email: email.trim() } } };
+        }
       }
-      return Promise.resolve();
     }),
   },
   // Qui tient une session ouverte ne doit pas pouvoir essayer des mots de passe à volonté.

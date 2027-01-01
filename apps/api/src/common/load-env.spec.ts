@@ -11,7 +11,11 @@ const complet = {
 
 describe('configuration par variables d’environnement', () => {
   it('rend les valeurs quand tout est fourni', () => {
-    expect(loadEnv(complet)).toEqual({ ...complet, TRUSTED_PROXY_HOPS: 0 });
+    expect(loadEnv(complet)).toEqual({
+      ...complet,
+      TRUSTED_PROXY_HOPS: 0,
+      SIGNUP_MODE: 'open',
+    });
   });
 
   it('nomme toutes les variables absentes ou vides', () => {
@@ -76,6 +80,36 @@ describe('configuration par variables d’environnement', () => {
     (name) => {
       expect(() => loadEnv({ ...complet, [name]: smtp[name] })).toThrow(
         'Variables d’environnement manquantes',
+      );
+    },
+  );
+
+  it('réserve l’inscription aux adresses invitées en production', () => {
+    const source = { ...complet, ...smtp, NODE_ENV: 'production' };
+
+    expect(loadEnv(source).SIGNUP_MODE).toBe('invite');
+  });
+
+  it.each([
+    ['open', 'production'],
+    ['invite', 'development'],
+  ])('suit SIGNUP_MODE=%s quel que soit NODE_ENV (%s)', (mode, nodeEnv) => {
+    const source = {
+      ...complet,
+      ...smtp,
+      NODE_ENV: nodeEnv,
+      SIGNUP_MODE: mode,
+    };
+
+    expect(loadEnv(source).SIGNUP_MODE).toBe(mode);
+  });
+
+  // Une faute de frappe ne doit pas ouvrir l'inscription à tout le monde.
+  it.each(['', 'ouvert', 'OPEN', 'true'])(
+    'refuse SIGNUP_MODE=%s en nommant la variable',
+    (value) => {
+      expect(() => loadEnv({ ...complet, SIGNUP_MODE: value })).toThrow(
+        'SIGNUP_MODE doit valoir invite ou open',
       );
     },
   );

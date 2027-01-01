@@ -312,6 +312,7 @@ export const en = {
             INVALID_PASSWORD: "Incorrect password",
             PASSWORD_TOO_SHORT: "Password is too short",
             PASSWORD_TOO_LONG: "Password is too long",
+            SIGNUP_INVITE_ONLY: "Sign-ups are by invitation only",
         },
         deck: {
             DECK_LEADER_NOT_LEADER: "The deck's Leader must be a Leader card.",
