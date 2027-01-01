@@ -119,4 +119,27 @@ npm run migrate:prod       # applique les migrations
 npm run ingest:punk:prod   # ingestion des cartes, sur le build
 ```
 
+### Stack complète en local
+
+`docker-compose.prod.yml` lance Caddy, l'API, le front et Postgres. `docker-compose.local.yml` y ajoute Mailpit, qui reçoit les e-mails (http://localhost:8025). La base de développement n'est pas touchée.
+
+Copier `.env.prod.example` en `.env.prod`, remplir les deux secrets, puis :
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml up --build -d --wait
+```
+
+Le site répond sur http://localhost (les ports 80 et 443 doivent être libres). La première fois, créer les tables et charger les cartes (long : les images pèsent environ 2 Go) :
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.prod.yml exec api npm run migrate:prod
+docker compose --env-file .env.prod -f docker-compose.prod.yml exec api npm run ingest:punk:prod
+```
+
+Pour arrêter, reprendre les deux mêmes fichiers `-f` et remplacer `up …` par `down` : les données restent ; `down -v` les efface.
+
+La CSP de la page est dans `deploy/Caddyfile` : une nouvelle ressource externe (police, script, image) doit y être ajoutée, sinon le navigateur la bloque.
+
+### Les images seules
+
 L'image du front sert les fichiers statiques sur le port 8080. Elle ne connaît pas le domaine : un proxy placé devant doit envoyer `/api` et `/images` vers l'API et le reste vers elle. L'API reçoit alors la même adresse dans `BETTER_AUTH_URL` et `WEB_ORIGIN`, et `IMAGE_BASE_URL=/images`.

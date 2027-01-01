@@ -1,0 +1,31 @@
+# La porte d'entrée de la production : HTTPS, aiguillage entre l'API et le front, CSP de la page.
+{
+	admin off
+}
+
+# Le www ne sert rien : il renvoie vers l'adresse principale, seule connue de l'API.
+{$WWW_ORIGIN} {
+	redir {$APP_ORIGIN}{uri} permanent
+}
+
+# http://localhost en essai local ; avec une adresse https://, le certificat est automatique.
+{$APP_ORIGIN} {
+	encode zstd gzip
+
+	# L'API pose ses propres en-têtes (helmet). Caddy remplace tout X-Forwarded-For
+	# venu du client par l'adresse réelle, qui sert à limiter le débit.
+	@api path /api /api/* /images /images/*
+	handle @api {
+		reverse_proxy api:3000
+	}
+
+	handle {
+		header {
+			# Polices : Google Fonts (styles/tokens.css). Styles en ligne : posés par les composants.
+			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+			X-Content-Type-Options nosniff
+			Referrer-Policy strict-origin-when-cross-origin
+		}
+		reverse_proxy web:8080
+	}
+}
