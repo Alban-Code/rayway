@@ -145,14 +145,15 @@ All code lives in `apps/api/src/ingestion/punk-records/`. Invoked via `npm run i
 
 | File | Role |
 |---|---|
-| `run.ts` | Entrypoint. Orchestrates the flow (sync repo → diff vs last run → Pass 1 EN → Pass 2 FR → record `IngestionRun`). No business logic. |
+| `run.ts` | Entrypoint. Reads the arguments and opens the database. |
+| `ingest.ts` | Orchestrates the flow (sync repo → diff vs last run → Pass 1 EN → Pass 2 FR → record `IngestionRun`). No business logic. |
 | `repo.ts` | Git operations: `clone --depth 50`, `pull`, `diff --name-only` to identify changed files. |
 | `parser.ts` | Reads a JSON file and produces a `NormalizedCard`. Isolates **all** knowledge of the punk-records format. |
 | `types.ts` | TypeScript types reflecting the punk-records JSON shape. |
 | `upsert.ts` | Writes `NormalizedCard` to the DB (Card, CardTranslation, CardVariant, CardVariantImage, Type, TypeTranslation, CardType). The only file that imports `PrismaClient`. |
 | `logger.ts` | Structured JSON logs to stdout (one line = one event, machine-parseable for Cloud Logging). |
 
-Incremental state: `IngestionRun.commitSha` of the latest `success` row tells the next run what diff to compute. First run = full catalog. Subsequent runs = only files changed in the source repo since.
+Incremental state: `IngestionRun.commitSha` of the latest `success` row tells the next run what diff to compute. First run = full catalog. Subsequent runs = only files changed in the source repo since. `--force` ignores the state and reads the full catalog again, which downloads the missing images (lost volume, failed downloads: these do not mark the run as failed).
 
 ---
 
@@ -177,11 +178,11 @@ downloadImage(url: string, storageKey: string, storageRoot: string): Promise<'do
 ```
 
 - No Prisma import, no business logic — just HTTP + filesystem.
-- **Idempotent** via `fs.access(target)`: if the file exists locally, skip (returns `'skipped'`). v1 does NOT compare cache-busters — to force re-download, delete the local file. Good enough since Bandai rarely re-uploads.
+- **Idempotent** via `fs.access(target)`: if the file exists locally, skip (returns `'skipped'`). v1 does NOT compare cache-busters — to force re-download, delete the local file and run `npm run ingest:punk -- --force` (§6). Good enough since Bandai rarely re-uploads.
 - Streams the response via `Readable.fromWeb(res.body) → pipeline() → createWriteStream(target)`. Throws on non-2xx or missing body.
-- ⚠️ No atomic rename (`.tmp` → `target`): a `Ctrl+C` mid-download leaves a partial file that the next run treats as "already there". Acceptable for v1; add `rename()` later if needed.
+- Writes to `<target>.part`, then renames: a cut download never counts as "already there".
 
-### Wiring in `run.ts`
+### Wiring in `ingest.ts`
 
 After `upsertCard` returns (transaction committed), a serial loop downloads each variant's image:
 
@@ -250,7 +251,7 @@ punk-records' schema has been stable since launch but is not formally versioned.
 
 ## 10. Official rule pages (`ingestion/official/`)
 
-`run.ts` ends every run with `syncLegality`, whether or not punk-records changed.
+`ingest.ts` ends every run with `syncLegality`, whether or not punk-records changed.
 
 | Page | Section read | Stored as |
 |---|---|---|
