@@ -1,5 +1,5 @@
 import { dirname, join } from 'node:path';
-import { access, mkdir } from 'node:fs/promises';
+import { access, mkdir, rename, rm } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -31,10 +31,18 @@ export async function downloadImage(
       throw new Error(`HTTP ${res.status} for ${url}`);
     }
 
-    await pipeline(
-      Readable.fromWeb(res.body as NodeReadableStream), // Web stream → Node stream
-      createWriteStream(target), // écrit sur disque
-    );
+    // L'image ne prend son nom qu'une fois entière : un fichier tronqué passerait pour présent.
+    const partial = `${target}.part`;
+    try {
+      await pipeline(
+        Readable.fromWeb(res.body as NodeReadableStream), // Web stream → Node stream
+        createWriteStream(partial), // écrit sur disque
+      );
+      await rename(partial, target);
+    } catch (error) {
+      await rm(partial, { force: true });
+      throw error;
+    }
 
     return 'downloaded';
   }

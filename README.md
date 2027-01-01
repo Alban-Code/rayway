@@ -119,6 +119,8 @@ npm run migrate:prod       # applique les migrations
 npm run ingest:punk:prod   # ingestion des cartes, sur le build
 ```
 
+Depuis la stack Compose : voir [Migrations et ingestion](#migrations-et-ingestion).
+
 ### Stack complète en local
 
 `docker-compose.prod.yml` lance Caddy, l'API, le front et Postgres. `docker-compose.local.yml` y ajoute Mailpit, qui reçoit les e-mails (http://localhost:8025). La base de développement n'est pas touchée.
@@ -129,12 +131,26 @@ Copier `.env.prod.example` en `.env.prod`, remplir les deux secrets, puis :
 docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml up --build -d --wait
 ```
 
-Le site répond sur http://localhost (les ports 80 et 443 doivent être libres). La première fois, créer les tables et charger les cartes (long : les images pèsent environ 2 Go) :
+Le site répond sur http://localhost (les ports 80 et 443 doivent être libres).
+
+### Migrations et ingestion
+
+Ce sont des commandes ponctuelles : chacune tourne dans un conteneur `api` jetable (`run --rm`), qui démarre Postgres s'il est arrêté. La première fois, créer les tables puis charger les cartes (long : les images pèsent environ 2 Go) :
 
 ```bash
-docker compose --env-file .env.prod -f docker-compose.prod.yml exec api npm run migrate:prod
-docker compose --env-file .env.prod -f docker-compose.prod.yml exec api npm run ingest:punk:prod
+docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run migrate:prod
+docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run ingest:punk:prod
 ```
+
+Les relancer ensuite est sans risque : seules les migrations en attente et les cartes modifiées dans le dépôt source sont traitées.
+
+Si des images manquent (volume perdu, téléchargement échoué), forcer une ingestion complète : tout le catalogue est relu et les images absentes sont retéléchargées.
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run ingest:punk:prod -- --force
+```
+
+Les `--` sont nécessaires : sans eux, npm garde `--force` pour lui et l'ingestion reste ordinaire. Une image qui échoue n'arrête pas l'ingestion : elle est signalée dans la sortie par `image_download_failed`.
 
 Pour arrêter, reprendre les deux mêmes fichiers `-f` et remplacer `up …` par `down` : les données restent ; `down -v` les efface.
 

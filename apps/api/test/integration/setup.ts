@@ -2,7 +2,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../../src/generated/prisma/client.js';
 import type { Prisma } from '../../src/generated/prisma/client.js';
 import catalogJson from './fixtures/catalog.json' with { type: 'json' };
-import { assertTestDatabase } from './test-database.js';
+import { assertTestDatabase, truncateAllTables } from './test-database.js';
 import { outbox } from './outbox.js';
 
 // Aucun vrai e-mail : le transport SMTP est remplacé, les messages s'empilent dans outbox.
@@ -42,15 +42,6 @@ const prisma = new PrismaClient({
   }),
 });
 
-async function truncateAllTables() {
-  // La liste est lue dans Postgres : une nouvelle table du schéma sera vidée sans toucher à ce fichier.
-  const tables = await prisma.$queryRaw<{ tablename: string }[]>`
-        SELECT tablename FROM pg_tables
-        WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'`;
-  const list = tables.map((t) => `"${t.tablename}"`).join(', ');
-  await prisma.$executeRawUnsafe(`TRUNCATE TABLE ${list} CASCADE`);
-}
-
 // L'ordre compte : une ligne ne peut être insérée qu'après celles que ses clés étrangères désignent.
 async function insertCatalog() {
   await prisma.$transaction([
@@ -71,7 +62,7 @@ async function insertCatalog() {
 
 beforeEach(async () => {
   outbox.length = 0;
-  await truncateAllTables();
+  await truncateAllTables(prisma);
   await insertCatalog();
 });
 
