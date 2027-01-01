@@ -20,6 +20,7 @@ services:
         condition: service_healthy
 
   web:
+    # WEB_IMAGE et API_IMAGE : pour le serveur, qui tirera les images de GHCR (ADR 0002).
     image: ${WEB_IMAGE:-rayway-web}
     build:
       context: .

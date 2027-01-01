@@ -136,7 +136,7 @@ docker compose --env-file .env.prod -f docker-compose.prod.yml exec api npm run 
 docker compose --env-file .env.prod -f docker-compose.prod.yml exec api npm run ingest:punk:prod
 ```
 
-`down` à la place de `up …` arrête la stack et garde les données ; `down -v` les efface.
+Pour arrêter, reprendre les deux mêmes fichiers `-f` et remplacer `up …` par `down` : les données restent ; `down -v` les efface.
 
 La CSP de la page est dans `deploy/Caddyfile` : une nouvelle ressource externe (police, script, image) doit y être ajoutée, sinon le navigateur la bloque.
 
