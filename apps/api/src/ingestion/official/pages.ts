@@ -20,11 +20,11 @@ const codesIn = (html: string) => [
   ...new Set([...html.matchAll(CARD_LINK)].map((m) => m[1])),
 ];
 
+// Un « < » resté seul part aussi : le texte ne doit plus pouvoir contenir de début de balise.
+const TAG = /<[^<>]*>|</g;
+
 const text = (html: string) =>
-  html
-    .replace(/<[^>]*>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  html.replace(TAG, '').replace(/\s+/g, ' ').trim();
 
 // Les titres d'un niveau, chacun avec ce qui le suit jusqu'au titre suivant.
 function sections(html: string, tag: 'h3' | 'h4') {
@@ -49,7 +49,7 @@ function listedCodes(body: string, title: string): string[] {
   const codes = codesIn(body);
   // Les balises deviennent des espaces, pour ne pas coller un code au mot qui précède.
   const cited =
-    body.replace(/<[^>]*>/g, ' ').match(/\b[A-Z]{1,4}\d{0,2}-\d{3}\b/g) ?? [];
+    body.replace(TAG, ' ').match(/\b[A-Z]{1,4}\d{0,2}-\d{3}\b/g) ?? [];
   if (
     !codes.length ||
     lines.some((line) => !codesIn(line).length) ||
