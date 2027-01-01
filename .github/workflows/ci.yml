@@ -9,9 +9,10 @@ on:
 permissions:
   contents: read
 
-# Un nouveau commit sur une PR rend le run précédent inutile. Sur main, chaque run va au bout.
+# Un nouveau commit sur une PR rend le run précédent inutile. Sur main, un groupe par commit : chacun va au bout et a ses images.
 concurrency:
-  group: ci-${{ github.ref }}
+  # Dans un même groupe, un run en attente serait annulé par le suivant.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Les noms des jobs sont les vérifications qu'exige la protection de main.

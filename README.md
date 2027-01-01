@@ -38,7 +38,7 @@ IMAGE_BASE_URL="http://localhost:3000/images"
 | `IMAGE_STORAGE_PATH` | Dossier des images de cartes |
 | `IMAGE_BASE_URL` | URL publique sous laquelle ces images sont servies |
 
-Toutes sont obligatoires : l'API refuse de démarrer s'il en manque une. `PORT` est facultatif (3000 par défaut). En production, définir aussi `NODE_ENV=production` : sans elle, Swagger (`/api/docs`) reste exposé et la connexion n'est pas limitée en débit.
+Toutes sont obligatoires : l'API refuse de démarrer s'il en manque une. `PORT` est facultatif (3000 par défaut), comme `SIGNUP_MODE` (voir [Inscription sur invitation](#inscription-sur-invitation)). En production, définir aussi `NODE_ENV=production` : sans elle, Swagger (`/api/docs`) reste exposé et la connexion n'est pas limitée en débit.
 
 `TRUSTED_PROXY_HOPS` (facultatif, 0 par défaut) est le nombre de proxys inverses placés devant l'API : 1 derrière Caddy. La limitation de débit compte par adresse de client. Trop bas, tous les visiteurs partagent un même compteur ; trop haut, un en-tête `X-Forwarded-For` forgé contourne la limite. Derrière un proxy, le port de l'API ne doit pas être joignable directement.
 
