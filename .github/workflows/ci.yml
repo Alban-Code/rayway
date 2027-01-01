@@ -82,7 +82,7 @@ jobs:
       - run: npm run test:e2e
       - name: Journaux de la stack
         if: failure()
-        run: docker compose --project-name rayway-e2e --env-file e2e/stack.env -f docker-compose.prod.yml -f docker-compose.local.yml logs --no-color
+        run: npm run e2e:compose -- logs --no-color
       - name: Traces de Playwright
         if: failure()
         uses: actions/upload-artifact@v7

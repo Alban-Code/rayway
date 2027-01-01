@@ -10,6 +10,7 @@ const account = {
   password: 'mot-de-passe-de-test',
 };
 
+// Better Auth refuse la quatrième connexion en 10 secondes : un parcours de plus qui se connecte devra en tenir compte.
 async function signIn(page: Page) {
   await page.goto('/sign-in');
   await page.getByLabel('E-mail').fill(account.email);

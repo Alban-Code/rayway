@@ -174,4 +174,4 @@ La commande construit les images, monte une stack à part (projet `rayway-e2e`, 
 | Variable | Effet |
 | --- | --- |
 | `E2E_BROWSER_CHANNEL=chrome` | Prend le Chrome installé, sans télécharger de navigateur |
-| `E2E_KEEP_STACK=1` | Laisse la stack tourner après les tests, pour l'examiner sur http://localhost |
+| `E2E_KEEP_STACK=1` | Laisse la stack tourner après les tests, pour l'examiner sur http://localhost ; `npm run e2e:compose -- down --volumes` la supprime |

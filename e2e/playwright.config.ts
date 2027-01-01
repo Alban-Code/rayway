@@ -5,7 +5,7 @@ export default defineConfig({
   testDir: '.',
   globalSetup: './global-setup.ts',
   outputDir: './test-results',
-  // Un seul compte d'un parcours à l'autre, et une limite de débit comptée par adresse : un à la fois.
+  // Les parcours partagent un compte : un à la fois, dans l'ordre.
   workers: 1,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['list'], ['html', { outputFolder: './report', open: 'never' }]] : 'list',
