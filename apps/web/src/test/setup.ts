@@ -14,6 +14,9 @@ window.matchMedia ??= (query: string) => ({
 })
 globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} }
 Element.prototype.scrollTo ??= () => {}
+// Appelées par les listes déroulantes Radix.
+Element.prototype.scrollIntoView ??= () => {}
+Element.prototype.hasPointerCapture ??= () => false
 
 // L'erreur rendue à fetch peut être avalée par l'écran : on la retient pour faire échouer le test.
 const unhandled: string[] = []

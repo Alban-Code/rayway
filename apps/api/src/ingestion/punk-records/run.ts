@@ -8,6 +8,7 @@
 //   4. lister les fichiers à traiter
 //   5. itérer EN (pass 1), puis FR (pass 2)
 //   6. logger un IngestionRun et sortir avec un exit code propre
+//   7. dans tous les cas, lire les pages de règles officielles (../official/)
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'dotenv/config';
@@ -30,6 +31,7 @@ import {
 } from './upsert.js';
 import { LANG_TO_FOLDER, SupportedLang } from './types.js';
 import { downloadImage } from './images.js';
+import { syncLegality } from '../official/sync.js';
 
 const LANGS: SupportedLang[] = ['en', 'fr'];
 const LANG_NAMES: Record<SupportedLang, string> = {
@@ -145,6 +147,13 @@ async function main(): Promise<void> {
     await recordRun(prisma, summary).catch((err) =>
       log.error({ event: 'record_run_failed', error: String(err) }),
     );
+    // Même sans changement dans punk-records. Son échec ne compte pas dans le run ci-dessus,
+    // dont le statut décide des fichiers à relire.
+    const legalityOk = await syncLegality(prisma).catch((err) => {
+      log.error({ event: 'legality_failed', error: String(err) });
+      return false;
+    });
+    if (!legalityOk) process.exitCode = 1;
     await prisma.$disconnect();
     log.info({ event: 'ingest_finished', summary });
   }

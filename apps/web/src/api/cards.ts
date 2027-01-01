@@ -57,6 +57,19 @@ export function isCounter(value: number): value is Counter {
     return (COUNTERS as readonly number[]).includes(value)
 }
 
+// Le plus haut bloc en circulation avance chaque 1er avril : 5 en 2026-2027.
+export function blockNumbers(now = new Date()): number[] {
+    const season = now.getUTCFullYear() - (now.getUTCMonth() < 3 ? 1 : 0)
+    return Array.from({ length: season - 2021 }, (_, i) => i + 1)
+}
+
+export const LEGALITIES = ['standard', 'extra', 'banned'] as const
+export type Legality = typeof LEGALITIES[number]
+
+export function isLegality(value: string): value is Legality {
+    return (LEGALITIES as readonly string[]).includes(value)
+}
+
 export const PAGE_SIZES = [24, 30, 36, 48]
 export type PageSize = (typeof PAGE_SIZES)[number]
 export const DEFAULT_PAGE_SIZE = 30 satisfies PageSize
@@ -96,6 +109,10 @@ export type CardListItemDto = {
     variants: CardVariantDto[];
     setCode: string;
     language: string;
+    block: number | null;
+    banned: boolean;
+    // Cartes interdites dans un même deck que celle-ci.
+    bannedPairs: { code: string; name: string }[];
 
 }
 
@@ -120,6 +137,8 @@ export type CardListParams = {
     products?: string[],
     costs?: number[],
     counters?: number[]
+    blocks?: number[]
+    legality?: Legality
 }
 
 export async function fetchCards(params: CardListParams = {}): Promise<PaginatedCardsDto> {
@@ -154,6 +173,10 @@ export async function fetchCards(params: CardListParams = {}): Promise<Paginated
     if (params.counters !== undefined && params.counters.length > 0) {
         params.counters.forEach(c => queryString.append('counters', String(c)))
     }
+
+    params.blocks?.forEach((b) => queryString.append('blocks', String(b)))
+
+    if (params.legality !== undefined) queryString.set('legality', params.legality)
 
     const path = `/cards${queryString.toString() ? `?${queryString}` : ''}`
 

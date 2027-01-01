@@ -9,7 +9,7 @@ Reference for the [buhbbl/punk-records](https://github.com/buhbbl/punk-records) 
 - A public GitHub repository ([buhbbl/punk-records](https://github.com/buhbbl/punk-records)) containing the full One Piece TCG catalog as JSON.
 - Auto-generated weekly by a Rust scraper ([Coko7/vegapull](https://github.com/Coko7/vegapull)) that pulls from Bandai's official multi-language sites.
 - License: AGPL on the tooling; the data itself is Bandai copyright (do not redistribute as a competing dataset, but using it to power a client product is fine).
-- No prices, no banlist — pure catalog only.
+- No prices, no banlist — pure catalog only (bans come from the official site, §10).
 
 Languages currently published: `english`, `french`, `japanese`, `chinese-hongkong`, `chinese-taiwan`, `thai`, `english-asia`.
 
@@ -77,6 +77,7 @@ Every card file is a flat object with this shape:
 | `id` | string | `CardVariant.variantCode` | The actual variant code, with `_pN`/`_rN` suffix if any. Stable across languages. |
 | `id` (stripped) | string | `Card.code` | `id.replace(/_[pr]\d+$/, '')` gives the canonical card code. |
 | `pack_id` | string | `CardImageProduct` (via `packs.json`) | Bandai product ID. Different per language — products are matched by their `packs.json` label (`OP-01`…). |
+| `block_number` | int \| null | `CardVariantImage.block` | Number printed on the card. Null on Super Parallels (“X”). `Card.block` is derived from it (see §10). |
 | `name` | string | `CardTranslation.name` | Localized. |
 | `rarity` | string | `Card.rarity` (via `RARITY_MAP`) | See mapping below. Drives `CardVariant.isPromo` too. |
 | `category` | string | `Card.category` (via `CARD_CATEGORY_MAP`) | `"Leader"`/`"Character"`/`"Event"`/`"Stage"`/`"Don"`. |
@@ -244,3 +245,19 @@ punk-records' schema has been stable since launch but is not formally versioned.
 1. **Crash early.** The strict union types in `types.ts` (e.g. `rarity: "Common" | "Uncommon" | …`) will flag unknown values at TypeScript compile time *only after* the type definition is updated. At runtime, an unknown rarity becomes `undefined` after `RARITY_MAP[card.rarity]` — currently silently bad. TODO: add a runtime guard that throws on unknown enum lookup, so the issue surfaces immediately during a seed.
 2. **Update only `parser.ts` and `types.ts`.** No other file should need touching — the rest of the codebase consumes `NormalizedCard`, which is our internal contract.
 3. **Bump the `IngestionRun.source` string** if the source repo itself changes (e.g. fork or replacement). Old runs with the previous source remain in the audit log; the diff-incremental logic keys on `(source, status)`.
+
+---
+
+## 10. Official rule pages (`ingestion/official/`)
+
+`run.ts` ends every run with `syncLegality`, whether or not punk-records changed.
+
+| Page | Section read | Stored as |
+|---|---|---|
+| [/rules/restriction/](https://en.onepiece-cardgame.com/rules/restriction/) | “Cards with Active Restrictions” only | `FormatLegality` `Banned` (Standard and Extra), `CardBanPair` |
+| [/news/blockicon-card.html](https://en.onepiece-cardgame.com/news/blockicon-card.html) | “Generally Permitted” | `FormatLegality` `Legal` (Standard) |
+| same | “Eligible for Use Under Block Number ④” | `Card.eligibleBlock`, ignored from 1 April 2029 |
+
+`Card.block` is then recomputed: the highest of its images' blocks and `eligibleBlock`. The Standard window moves every 1 April (`cards/internal/standard-blocks.ts`, [rule](https://en.onepiece-cardgame.com/topics/013.php)).
+
+A page whose structure is no longer recognised changes nothing: the previous data stays, `legality_page_failed` is logged and the run exits with code 1. The “Restricted Cards” category (currently empty) is not read.

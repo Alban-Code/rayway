@@ -52,6 +52,17 @@ export function mapCard(
       ];
     }),
     setCode: card.set.code,
+    block: card.block,
+    banned: card.legalities.length > 0,
+    bannedPairs: [
+      ...card.banPairsAsA.map((p) => p.cardB),
+      ...card.banPairsAsB.map((p) => p.cardA),
+    ]
+      .map((other) => ({
+        code: other.code,
+        name: pickByLang(other.translations, resolvedLang)?.name ?? '',
+      }))
+      .sort((a, b) => a.code.localeCompare(b.code)),
     language: resolvedLang,
   };
 }

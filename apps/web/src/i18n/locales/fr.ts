@@ -116,6 +116,8 @@ export const fr: Translations = {
         loadError: "Impossible de charger les cartes",
         detailError: "Impossible de charger cette carte.",
         englishFallback: "Affichée en anglais",
+        banned: "Bannie",
+        bannedWith: "Interdite avec {{name}} ({{code}})",
         variants: "Illustrations ({{count}})",
         effect: "Effet",
         trigger: "Déclenchement",
@@ -156,6 +158,15 @@ export const fr: Translations = {
         showCount_other: "Voir les {{count}} résultats",
         cost: "Coût {{value}}",
         counter: "Contre {{value}}",
+        legality: "Légalité",
+        legalities: {
+            all: "Toutes",
+            standard: "Légales Standard",
+            extra: "Légales Extra",
+            banned: "Bannies",
+        },
+        blocks: "Bloc",
+        block: "Bloc {{value}}",
     },
     game: {
         colors: {

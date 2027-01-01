@@ -1,4 +1,4 @@
-import { DEFAULT_PAGE_SIZE, isAttribute, isCategory, isColor, isCost, isCounter, isPageSize, type Attribute, type Category, type Color, type Cost, type Counter, type LangCode, type PageSize } from "@/api/cards";
+import { DEFAULT_PAGE_SIZE, isAttribute, isCategory, isColor, isCost, isCounter, isLegality, isPageSize, type Attribute, type Category, type Color, type Cost, type Counter, type LangCode, type Legality, type PageSize } from "@/api/cards";
 import { catalogLanguage } from "@/i18n/language";
 import { useTranslation } from "react-i18next";
 import { applyImposedFilters, type ImposedFilters } from "@/lib/catalogFilters";
@@ -28,16 +28,39 @@ export function useCardsFilter(imposed?: ImposedFilters) {
     const products = searchParams.getAll('products')
     const costs = searchParams.getAll('costs').map(Number).filter(isCost)
     const counters = searchParams.getAll('counters').map(Number).filter(isCounter)
+    const blocks = searchParams.getAll('blocks').map(Number).filter((b) => Number.isInteger(b) && b > 0)
+    const legalityRaw = searchParams.get('legality')
+    const legality = legalityRaw && isLegality(legalityRaw) ? legalityRaw : undefined
     const sizeRaw = Number(searchParams.get('size'))
     const size = isPageSize(sizeRaw) ? sizeRaw : DEFAULT_PAGE_SIZE
 
-    const activeCount = colors.length + (category ? 1 : 0) + (q.length > 0 ? 1 : 0) + (attribute ? 1 : 0) + types.length + products.length + costs.length + counters.length
+    const activeCount = colors.length + (category ? 1 : 0) + (q.length > 0 ? 1 : 0) + (attribute ? 1 : 0) + types.length + products.length + costs.length + counters.length + blocks.length + (legality ? 1 : 0)
 
     function setCategoryFilter(value: Category | undefined) {
         setSearchParams((prev) => {
             prev.delete('page')
             if (!value) prev.delete('category')
             else prev.set('category', value)
+            return prev
+        })
+    }
+
+    function setLegalityFilter(value: Legality | undefined) {
+        setSearchParams((prev) => {
+            prev.delete('page')
+            if (!value) prev.delete('legality')
+            else prev.set('legality', value)
+            return prev
+        })
+    }
+
+    function setBlock(b: number) {
+        const active = blocks.includes(b)
+        setSearchParams((prev) => {
+            prev.delete('page')
+            prev.delete('blocks')
+            const next = active ? blocks.filter(x => x !== b) : [...blocks, b]
+            next.forEach(x => prev.append('blocks', String(x)))
             return prev
         })
     }
@@ -81,6 +104,8 @@ export function useCardsFilter(imposed?: ImposedFilters) {
             prev.delete('products')
             prev.delete('costs')
             prev.delete('counters')
+            prev.delete('blocks')
+            prev.delete('legality')
             return prev
         })
     }
@@ -153,5 +178,5 @@ export function useCardsFilter(imposed?: ImposedFilters) {
         })
     }
 
-    return { searched, colors, category, attribute, activeCount, page, q, lang, types, products, counters, costs, size, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setPage, setSearch, setLang, setTypes, setProducts, setCost, setCounter, setPageSize }
+    return { searched, colors, category, attribute, activeCount, page, q, lang, types, products, counters, costs, blocks, legality, size, setBlock, setLegalityFilter, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setPage, setSearch, setLang, setTypes, setProducts, setCost, setCounter, setPageSize }
 }

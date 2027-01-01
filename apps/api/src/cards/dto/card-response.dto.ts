@@ -44,6 +44,14 @@ export class CardVariantDto {
   language!: string;
 }
 
+export class BannedPairDto {
+  @ApiProperty({ type: String, example: 'OP11-067' })
+  code!: string;
+
+  @ApiProperty({ type: String, example: 'Charlotte Katakuri' })
+  name!: string;
+}
+
 export class CardListItemDto {
   @ApiProperty({ type: String, example: 'OP01-001' })
   code!: string;
@@ -89,6 +97,22 @@ export class CardListItemDto {
 
   @ApiProperty({ type: String, example: 'OP01' })
   setCode!: string;
+
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description: 'Plus haut bloc des illustrations, liste du bloc 4 comprise',
+  })
+  block!: number | null;
+
+  @ApiProperty({ type: Boolean })
+  banned!: boolean;
+
+  @ApiProperty({
+    type: [BannedPairDto],
+    description: 'Cartes interdites dans un même deck que celle-ci',
+  })
+  bannedPairs!: BannedPairDto[];
 
   @ApiProperty({
     description:

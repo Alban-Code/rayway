@@ -18,6 +18,16 @@
 
 **Extension** : Produit Bandai dans lequel une illustration est sortie (booster, deck de démarrage, promotion). Une carte peut appartenir à plusieurs extensions, qui ne sont pas toujours les mêmes d'une langue à l'autre. Elle ne se déduit pas du code de la carte.
 
+**Bloc** : Numéro imprimé sur une illustration, qui date la carte pour le format Standard. Le bloc d'une carte est le plus haut de ses illustrations, corrigé par la liste officielle du bloc 4.
+
+**Standard** : Format qui admet les cartes non bannies dont le bloc est dans la fenêtre en cours, avancée chaque 1er avril, et quelques cartes permises quel que soit leur bloc.
+
+**Extra** : Format qui admet toutes les cartes non bannies, de tous les blocs.
+
+**Bannie** : Carte qu'aucun deck ne peut contenir, en Standard comme en Extra.
+
+**Paire interdite** : Deux cartes qui ne peuvent pas figurer dans le même deck. Aucune des deux n'est bannie pour autant.
+
 **Langue de l'interface** : Langue des textes de l'application, choisie dans la barre du haut et mémorisée par le navigateur. Elle est la langue par défaut des cartes du catalogue et ne change celle d'aucun deck.
 
 **Langue d'un deck** : Langue choisie par l'utilisateur, deck par deck, pour ses cartes. Une carte qui n'existe pas dans cette langue y figure en anglais.

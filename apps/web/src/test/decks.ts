@@ -5,7 +5,7 @@ export const leader: CardListItemDto = {
     code: 'OP01-001', name: 'Roronoa Zoro', category: 'Leader', colors: ['Red'], cost: null, counterAmount: null,
     power: 5000, life: 5, attributes: ['Slash'], rarity: 'L', types: [], effect: null, triggerEffect: null,
     variants: [{ variantCode: 'OP01-001', variantType: 'Regular', isPromo: false, isStarter: false, imageUrl: null, language: 'en' }],
-    setCode: 'OP01', language: 'en',
+    setCode: 'OP01', language: 'en', block: 1, banned: false, bannedPairs: [],
 }
 
 export const nami: CardListItemDto = {

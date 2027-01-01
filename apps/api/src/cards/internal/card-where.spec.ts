@@ -1,5 +1,6 @@
 import { CardQueryDto } from '../dto/card-query.dto.js';
 import { buildCardWhere, servedTranslationWhere } from './card-where.js';
+import { standardBlocks } from './standard-blocks.js';
 
 // L'évaluateur parcourt des filtres Prisma de forme quelconque : le typer n'apporterait rien au test.
 /* eslint-disable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-return */
@@ -151,6 +152,15 @@ describe('buildCardWhere', () => {
     expect(deck.filter((c) => matches(c, where)).map((c) => c.code)).toEqual([
       'CHARACTER',
       'EVENT',
+    ]);
+  });
+
+  it('change la fenêtre Standard au 1er avril', () => {
+    expect(standardBlocks(new Date('2027-03-31T23:00:00Z'))).toEqual([
+      2, 3, 4, 5,
+    ]);
+    expect(standardBlocks(new Date('2027-04-01T00:00:00Z'))).toEqual([
+      3, 4, 5, 6,
     ]);
   });
 

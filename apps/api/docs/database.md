@@ -322,11 +322,13 @@ The canonical card definition (one row per printed card, regardless of variant o
 | `attributes` | `Attribute[]` | yes | Empty array for cards without attribute (Events, Stages, Don) |
 | `rarity` | `Rarity` | yes | |
 | `setId` | `String` FK | yes | → `CardSet.id` |
+| `block` | `Int?` | optional | Highest block of its images, or `eligibleBlock` if higher. Derived at every ingestion |
+| `eligibleBlock` | `Int?` | optional | Block imposed by the official list, whatever the images say |
 | `createdAt`, `updatedAt` | `DateTime` | auto | |
 
-Relations: `set`, `translations`, `variants`, `types`, `tags`, `legalities`.
+Relations: `set`, `translations`, `variants`, `types`, `tags`, `legalities`, `banPairsAsA`, `banPairsAsB`.
 
-Indexes: `(category)`, `(setId)`.
+Indexes: `(block)`, `(category)`, `(setId)`.
 
 **Why rarity is at the Card level, not Variant level**: technically a card can be printed at different rarities across variants (regular C → SR alt-art). punk-records doesn't expose this, so we treat the card's "base rarity" as authoritative. If this becomes a problem, move `rarity` to `CardVariant`.
 
@@ -390,6 +392,7 @@ One image URL per (variant, language). Bandai prints localized text *on the card
 | `variantId` | `String` FK | yes | → `CardVariant.id`, cascade |
 | `languageCode` | `String` FK | yes | → `Language.code` |
 | `imageUrl` | `String` | yes | Absolute URL to the card image |
+| `block` | `Int?` | optional | Block number printed on this image. Null on Super Parallels (“X”) |
 
 Constraints: `@@unique([variantId, languageCode])`.
 
@@ -531,6 +534,12 @@ A time-bounded legality rule. The banlist evolves: a card can be `Legal` from `2
 Constraints: `@@unique([formatId, cardId, effectiveAt])`. Index on `(cardId, formatId)`.
 
 **Current legality query**: to get the active legality of card X in format Y at time T, find the row where `formatId = Y AND cardId = X AND effectiveAt <= T AND (endsAt IS NULL OR endsAt > T)`.
+
+What is written today (`ingestion/official/`, see [punk-records.md §10](punk-records.md)): the formats `standard` and `extra`; a `Banned` row in both for a banned card; a `Legal` row in `standard` for a card permitted whatever its block. These rows are replaced at each run, so they hold no history: the API reads them without the date condition of the query above.
+
+#### `CardBanPair`
+
+Two cards that cannot be in the same deck, whatever the format. Fields `cardAId` and `cardBId` (primary key together, cascade). A card can be on either side.
 
 ---
 

@@ -35,6 +35,10 @@ function card(opts: {
     attributes: ['Slash'],
     rarity: 'SR',
     set: { code: 'OP01' },
+    block: 2,
+    legalities: [],
+    banPairsAsA: [],
+    banPairsAsB: [],
     translations: opts.translations.map((l) => ({
       languageCode: l,
       name: texts[l].name,
