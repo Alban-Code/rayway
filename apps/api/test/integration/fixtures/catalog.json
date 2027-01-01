@@ -26,8 +26,7 @@
             ],
             "rarity": "C",
             "category": "Stage",
-            "attributes": [
-            ],
+            "attributes": [],
             "counterAmount": null
         },
         {
@@ -297,8 +296,7 @@
             ],
             "rarity": "UC",
             "category": "Event",
-            "attributes": [
-            ],
+            "attributes": [],
             "counterAmount": null
         },
         {
@@ -313,8 +311,7 @@
             ],
             "rarity": "UC",
             "category": "Event",
-            "attributes": [
-            ],
+            "attributes": [],
             "counterAmount": null
         },
         {
@@ -465,8 +462,7 @@
             ],
             "rarity": "R",
             "category": "Event",
-            "attributes": [
-            ],
+            "attributes": [],
             "counterAmount": null
         },
         {
@@ -481,8 +477,7 @@
             ],
             "rarity": "C",
             "category": "Event",
-            "attributes": [
-            ],
+            "attributes": [],
             "counterAmount": null
         },
         {
@@ -3180,6 +3175,104 @@
             "typeId": "cmpl1tvzt062u2yvayvsij1xa",
             "overridden": false,
             "languageCode": "fr"
+        }
+    ],
+    "products": [
+        {
+            "id": "product-OP-01",
+            "code": "OP-01"
+        },
+        {
+            "id": "product-ST-01",
+            "code": "ST-01"
+        },
+        {
+            "id": "product-PRB-01",
+            "code": "PRB-01"
+        },
+        {
+            "id": "product-PROMO",
+            "code": "PROMO"
+        },
+        {
+            "id": "product-EB-01",
+            "code": "EB-01"
+        }
+    ],
+    "productTranslations": [
+        {
+            "id": "product-OP-01-en",
+            "productId": "product-OP-01",
+            "languageCode": "en",
+            "name": "ROMANCE DAWN"
+        },
+        {
+            "id": "product-ST-01-en",
+            "productId": "product-ST-01",
+            "languageCode": "en",
+            "name": "Straw Hat Crew"
+        },
+        {
+            "id": "product-PRB-01-en",
+            "productId": "product-PRB-01",
+            "languageCode": "en",
+            "name": "THE BEST"
+        },
+        {
+            "id": "product-PROMO-en",
+            "productId": "product-PROMO",
+            "languageCode": "en",
+            "name": "Promotion card"
+        },
+        {
+            "id": "product-PROMO-fr",
+            "productId": "product-PROMO",
+            "languageCode": "fr",
+            "name": "Carte promo"
+        },
+        {
+            "id": "product-EB-01-en",
+            "productId": "product-EB-01",
+            "languageCode": "en",
+            "name": "MEMORIAL COLLECTION"
+        }
+    ],
+    "imageProducts": [
+        {
+            "imageId": "cmpl21dro0a3b2yva5tv0upji",
+            "productId": "product-OP-01"
+        },
+        {
+            "imageId": "cmpl21dyg0a3e2yva6e072xzv",
+            "productId": "product-PRB-01"
+        },
+        {
+            "imageId": "cmpl21ew20a3v2yvazk2jppx8",
+            "productId": "product-OP-01"
+        },
+        {
+            "imageId": "cmpl21ew20a3v2yvazk2jppx8",
+            "productId": "product-PRB-01"
+        },
+        {
+            "imageId": "cmpl1kd1x00zr2yval8sjph22",
+            "productId": "product-PRB-01"
+        },
+        {
+            "imageId": "cmpl21f9h0a412yvaxn2ey0st",
+            "productId": "product-OP-01"
+        },
+        {
+            "imageId": "cmpl1kdm601022yvayvzak2l2",
+            "productId": "product-PRB-01"
+        },
+        {
+            "imageId": "cmpl271qv0csg2yva3eekix4n",
+            "productId": "product-PROMO"
+        },
+        {
+            "imageId": "cmpl21hi80a572yva1uc1c6q3",
+            "productId": "product-OP-01"
         }
     ]
 }

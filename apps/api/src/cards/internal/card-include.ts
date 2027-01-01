@@ -23,6 +23,7 @@ export const cardInclude = (lang: string) =>
       include: {
         images: {
           where: { languageCode: { in: [lang, DEFAULT_LANG] } },
+          include: { products: { include: { product: true } } },
         },
       },
       orderBy: [{ variantType: 'asc' }, { variantCode: 'asc' }],

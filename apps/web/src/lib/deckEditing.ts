@@ -25,10 +25,15 @@ export function canAddCard(lines: DeckLine[], card: CardListItemDto) {
     return card.variants.length > 0 && copiesOf(lines, card.code) < MAX_COPIES && deckSize(lines) < DECK_SIZE
 }
 
-// La première illustration est la normale ; sa langue vaut « en » quand elle est en repli.
-export function mainIllustration(card: CardListItemDto) {
-    const variant = card.variants[0]
+// L'illustration demandée, ou à défaut la première ; sa langue vaut « en » quand elle est en repli.
+export function chosenIllustration(card: CardListItemDto, variantCode?: string) {
+    const variant = card.variants.find((v) => v.variantCode === variantCode) ?? card.variants[0]
     return variant ? { variantCode: variant.variantCode, languageCode: variant.language } : null
+}
+
+// La première illustration : la normale, ou celle de l'extension filtrée au catalogue.
+export function mainIllustration(card: CardListItemDto) {
+    return chosenIllustration(card)
 }
 
 export function addCard(lines: DeckLine[], card: CardListItemDto): DeckLine[] {

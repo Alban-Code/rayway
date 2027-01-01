@@ -117,6 +117,7 @@ export type CardListParams = {
     excludeNames?: string[],
     attribute?: Attribute,
     types?: string[],
+    products?: string[],
     costs?: number[],
     counters?: number[]
 }
@@ -143,6 +144,8 @@ export async function fetchCards(params: CardListParams = {}): Promise<Paginated
     if (params.types !== undefined && params.types.length > 0) {
         params.types.forEach((type) => queryString.append('types', type))
     }
+
+    params.products?.forEach((p) => queryString.append('products', p))
 
     if (params.costs !== undefined && params.costs.length > 0) {
         params.costs.forEach(c => queryString.append('costs', String(c)))

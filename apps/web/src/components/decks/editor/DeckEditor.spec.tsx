@@ -1,8 +1,9 @@
 import { screen } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
-import { savedDeck } from '@/test/decks'
+import { leader, savedDeck } from '@/test/decks'
 import { addNami, openNewDeck } from '@/test/editor'
-import { apiUrl, server } from '@/test/server'
+import { renderApp } from '@/test/render'
+import { apiUrl, catalog, server, signedIn } from '@/test/server'
 
 it('envoie le Leader, les cartes et les quantités à l’enregistrement', async () => {
     const sent: unknown[] = []
@@ -41,4 +42,28 @@ it('explique le refus de l’API et garde le deck en cours', async () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('The deck was not saved. A deck cannot have more than 4 copies of a card.')
     expect(screen.getByLabelText('Name')).toHaveValue('Mon deck')
     expect(screen.getByRole('img', { name: 'Nami, ×1' })).toBeInTheDocument()
+})
+
+it('garde l’illustration du Leader choisie dans une extension', async () => {
+    const parallel = { ...leader.variants[0], variantCode: 'OP01-001_p1', variantType: 'Parallel' as const }
+    const sent: { leader: unknown }[] = []
+    server.use(
+        signedIn(),
+        // Filtré par extension, le catalogue sert d'abord la parallèle ; la fiche, la normale.
+        catalog([{ ...leader, variants: [parallel, ...leader.variants] }]),
+        http.get(apiUrl('/cards/:code'), () => HttpResponse.json({ ...leader, variants: [...leader.variants, parallel] })),
+        http.get(apiUrl('/types'), () => HttpResponse.json([])),
+        http.get(apiUrl('/products'), () => HttpResponse.json([])),
+        http.post(apiUrl('/decks'), async ({ request }) => {
+            sent.push(await request.json() as { leader: unknown })
+            return HttpResponse.json(savedDeck, { status: 201 })
+        }),
+    )
+    const { user } = renderApp('/decks/new?products=PRB-01&lang=en')
+
+    await user.click(await screen.findByRole('button', { name: 'Roronoa Zoro' }))
+    await user.click(await screen.findByRole('button', { name: 'Save' }))
+
+    expect(await screen.findByText('Deck saved.')).toBeInTheDocument()
+    expect(sent[0].leader).toEqual({ variantCode: 'OP01-001_p1', languageCode: 'en' })
 })

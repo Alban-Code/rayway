@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { buildDeckPayload, deckFieldsSchema, defaultDeckName, isSameDeck, saveErrorKey, type DeckFields } from "@/lib/deckDraft"
-import { addCard, addCopy, canAddCard, changeIllustration, convertIllustration, convertLines, copiesOf, DECK_SIZE, deckSize, isDeckComplete, leaderChange, mainIllustration, removeCard, toStatsCards, type DeckLine } from "@/lib/deckEditing"
+import { addCard, addCopy, canAddCard, changeIllustration, convertIllustration, convertLines, copiesOf, DECK_SIZE, deckSize, isDeckComplete, leaderChange, chosenIllustration, mainIllustration, removeCard, toStatsCards, type DeckLine } from "@/lib/deckEditing"
 import { languageOnly, leaderPickerSearch, withLanguage, type EditorHistoryState, type SavedDeck } from "@/lib/editorHistory"
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
 import { useDeckCards } from "@/lib/hooks/useDeckCards"
@@ -35,9 +35,11 @@ type DeckEditorProps = {
     leader: CardListItemDto
     // Le deck enregistré qu'on modifie ; absent pour un nouveau deck.
     existing?: SavedDeck
+    // Illustration du Leader d'un nouveau deck ; par défaut, la première.
+    leaderVariantCode?: string
 }
 
-export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
+export function DeckEditor({ leader: openedWith, existing, leaderVariantCode }: DeckEditorProps) {
     const { t } = useTranslation()
     const location = useLocation()
     const navigate = useNavigate()
@@ -58,7 +60,7 @@ export function DeckEditor({ leader: openedWith, existing }: DeckEditorProps) {
         deckId: existing?.deckId,
         fields: existing?.fields ?? { name: defaultDeckName(leaderCard.name), description: "" },
         languageCode: existing?.languageCode ?? lang,
-        leader: existing?.leader ?? mainIllustration(leaderCard),
+        leader: existing?.leader ?? chosenIllustration(leaderCard, leaderVariantCode),
         lines: existing?.lines ?? [],
     }))
     // Lignes telles qu'ajoutées ; `lines` les donne dans la langue actuelle du deck.

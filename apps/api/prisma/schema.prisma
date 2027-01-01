@@ -90,15 +90,16 @@ model Language {
   code String @id // ISO 639-1 : "en", "fr", "ja", "de"…
   name String
 
-  cardTranslations   CardTranslation[]
-  typeTranslations   TypeTranslation[]
-  tagTranslations    TagTranslation[]
-  formatTranslations FormatTranslation[]
-  variantImages      CardVariantImage[]
-  collectionItems    CollectionItem[]
-  deckCards          DeckCard[]
-  decks              Deck[]              @relation("DeckLanguage")
-  leaderDecks        Deck[]              @relation("DeckLeaderLanguage")
+  cardTranslations    CardTranslation[]
+  typeTranslations    TypeTranslation[]
+  tagTranslations     TagTranslation[]
+  formatTranslations  FormatTranslation[]
+  productTranslations ProductTranslation[]
+  variantImages       CardVariantImage[]
+  collectionItems     CollectionItem[]
+  deckCards           DeckCard[]
+  decks               Deck[]               @relation("DeckLanguage")
+  leaderDecks         Deck[]               @relation("DeckLeaderLanguage")
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -257,10 +258,48 @@ model CardVariantImage {
   sourceUrl    String
   storageKey   String
 
-  variant  CardVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
-  language Language    @relation(fields: [languageCode], references: [code])
+  variant  CardVariant        @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  language Language           @relation(fields: [languageCode], references: [code])
+  products CardImageProduct[]
 
   @@unique([variantId, languageCode])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Produits Bandai (booster, starter…) dans lesquels sortent les illustrations
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Product {
+  id   String @id @default(cuid())
+  code String @unique // "OP-01", "ST-10", "PROMO", "OTHER"
+
+  translations ProductTranslation[]
+  images       CardImageProduct[]
+}
+
+model ProductTranslation {
+  id           String @id @default(cuid())
+  productId    String
+  languageCode String
+  name         String
+
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  language Language @relation(fields: [languageCode], references: [code])
+
+  @@unique([productId, languageCode])
+}
+
+// Rattaché à l'image, donc à une langue : les éditions française et anglaise ne rangent pas
+// toujours la même illustration dans le même produit.
+model CardImageProduct {
+  imageId   String
+  productId String
+
+  image   CardVariantImage @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  product Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([imageId, productId])
+  @@index([productId])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

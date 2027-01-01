@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 REST API for the Rayway One Piece TCG companion. NestJS 11 (ESM, NodeNext), Prisma 7 on PostgreSQL, Better Auth via `@thallesp/nestjs-better-auth`, tests with Vitest 4.
 
 ```
-src/{cards,decks,types,users,auth}/   feature modules: controller, service, dto/, internal/
+src/{cards,decks,types,products,users,auth}/   feature modules: controller, service, dto/, internal/
 src/mail/                             SMTP transport and email texts
 src/ingestion/punk-records/           card import from the buhbbl/punk-records git repo
 src/generated/prisma/                 Prisma client (gitignored)

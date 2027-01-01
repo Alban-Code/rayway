@@ -15,6 +15,7 @@
 import { log } from './logger.js';
 import type { PrismaClient } from '../../generated/prisma/client.js';
 import type { NormalizedCard } from './parser.js';
+import type { NormalizedProduct } from './packs.js';
 
 /**
  * Upsert qui respecte le flag `overridden` (champ booléen sur la row).
@@ -84,6 +85,35 @@ export async function ensureSet(
   return set.id;
 }
 
+/**
+ * Enregistre les produits d'une langue.
+ * Retourne l'id de chaque produit, indexé par le `pack_id` de cette langue.
+ */
+export async function upsertProducts(
+  prisma: PrismaClient,
+  products: NormalizedProduct[],
+  languageCode: string,
+): Promise<Map<string, string>> {
+  const idsByPackId = new Map<string, string>();
+
+  for (const { packId, code, name } of products) {
+    const { id } = await prisma.product.upsert({
+      where: { code },
+      update: {},
+      create: { code },
+      select: { id: true },
+    });
+    await prisma.productTranslation.upsert({
+      where: { productId_languageCode: { productId: id, languageCode } },
+      update: { name },
+      create: { productId: id, languageCode, name },
+    });
+    idsByPackId.set(packId, id);
+  }
+
+  return idsByPackId;
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Cœur du métier : upsert d'une carte normalisée
 // ─────────────────────────────────────────────────────────────────────────────
@@ -99,6 +129,7 @@ export async function ensureSet(
  *  - CardType              (upsert sur `(cardId, typeId)`)
  *  - CardVariant           (upsert sur `variantCode`)
  *  - CardVariantImage      (upsert sur `(variantId, languageCode)`)
+ *  - CardImageProduct      (upsert sur `(imageId, productId)`)
  *
  * @param isPrimaryLanguage true si c'est la langue qui définit les codes
  *        canoniques (EN dans notre cas). Si false : on ne crée PAS de
@@ -108,6 +139,7 @@ export async function upsertCard(
   prisma: PrismaClient,
   card: NormalizedCard,
   setIdsByCode: Map<string, string>,
+  productIdsByPackId: Map<string, string>,
   isPrimaryLanguage: boolean,
 ): Promise<void> {
   await prisma.$transaction(async (tx) => {
@@ -325,7 +357,7 @@ export async function upsertCard(
         },
       });
 
-      await tx.cardVariantImage.upsert({
+      const image = await tx.cardVariantImage.upsert({
         where: {
           variantId_languageCode: {
             variantId: variantDb.id,
@@ -342,6 +374,18 @@ export async function upsertCard(
           sourceUrl: variant.sourceUrl,
           storageKey: variant.storageKey,
         },
+        select: { id: true },
+      });
+
+      const productId = productIdsByPackId.get(variant.packId);
+      if (productId === undefined) {
+        throw new Error(`Pack ${variant.packId} is missing from packs.json`);
+      }
+      const imageProduct = { imageId: image.id, productId };
+      await tx.cardImageProduct.upsert({
+        where: { imageId_productId: imageProduct },
+        create: imageProduct,
+        update: {},
       });
     }
   });
@@ -352,7 +396,7 @@ export async function upsertCard(
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface IngestionRunSummary {
-  source: 'punk-records';
+  source: typeof INGESTION_SOURCE;
   commitSha: string;
   startedAt: Date;
   finishedAt: Date;
@@ -362,6 +406,12 @@ export interface IngestionRunSummary {
   errors: number;
   status: 'success' | 'partial' | 'failed';
 }
+
+/**
+ * Nom des runs. Son numéro change quand l'ingestion lit de nouvelles données :
+ * le run suivant ne trouve aucun SHA et retraite tout le catalogue.
+ */
+export const INGESTION_SOURCE = 'punk-records:v2';
 
 /** Enregistre un run dans la table IngestionRun (audit + état pour le diff incrémental). */
 export async function recordRun(
@@ -378,12 +428,12 @@ export async function getLastSuccessfulSha(
   prisma: PrismaClient,
 ): Promise<string | null> {
   // TODO: prisma.ingestionRun.findFirst({
-  //   where: { source: 'punk-records', status: 'success' },
+  //   where: { source: INGESTION_SOURCE, status: 'success' },
   //   orderBy: { finishedAt: 'desc' },
   //   select: { commitSha: true },
   // }) → renvoyer .commitSha ?? null
   const last = await prisma.ingestionRun.findFirst({
-    where: { source: 'punk-records', status: 'success' },
+    where: { source: INGESTION_SOURCE, status: 'success' },
     orderBy: { finishedAt: 'desc' },
     select: { commitSha: true },
   });
