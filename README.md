@@ -62,7 +62,7 @@ Mise en service, à faire une fois :
 3. Attendre que le service les affiche comme validés.
 4. Renseigner `SMTP_URL` et `MAIL_FROM` dans les secrets de production.
 
-Les comptes inscrits avant la vérification ne sont pas marqués vérifiés : à leur prochaine connexion, ils reçoivent le lien comme un compte neuf.
+Les comptes inscrits avant la vérification ne sont pas marqués vérifiés : à leur prochaine connexion, ils reçoivent le lien comme un compte neuf. La migration `close_unverified_sessions` ferme leurs sessions ouvertes, pour que cette connexion ait lieu.
 
 Pour générer un `BETTER_AUTH_SECRET` valide (≥ 32 caractères) :
 
