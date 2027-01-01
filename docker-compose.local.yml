@@ -1,5 +1,18 @@
 # Ajouts pour essayer la stack de production sur sa machine, jamais sur le serveur.
 services:
+  # L'API et le front se construisent depuis les sources : rien n'est pris sur GHCR.
+  web:
+    image: rayway-web
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+
+  api:
+    image: rayway-api
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+
   # Fausse boîte aux lettres : les e-mails envoyés par l'API se lisent sur http://localhost:8025.
   mailpit:
     image: axllent/mailpit:v1.27

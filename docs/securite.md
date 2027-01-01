@@ -81,6 +81,7 @@ Référence : [top10.owasp.org/2025](https://top10.owasp.org/2025). « Reste » 
 ### A03 Chaîne d'approvisionnement logicielle
 
 - Versions figées par `package-lock.json`, installées avec `npm ci`.
+- Le serveur ne construit rien : il tire de GHCR les images construites par la CI (ADR 0002).
 - `npm audit`, CodeQL et gitleaks sur chaque PR et chaque semaine (`securite.yml`). Dependabot suit npm, pip, les actions, Compose et les Dockerfiles, et alerte sur les failles connues.
 - Trivy analyse les images de l'API et du front sur chaque PR et chaque semaine : une faille critique qui a un correctif fait échouer. Les exceptions sont écrites dans `.trivyignore.yaml`, avec leur raison.
 - Accepté : les failles critiques sans correctif et les failles élevées ne bloquent pas.
@@ -120,6 +121,8 @@ Référence : [top10.owasp.org/2025](https://top10.owasp.org/2025). « Reste » 
 ### A08 Défaillances d'intégrité des logiciels ou des données
 
 - `main` est protégée : rien n'y entre sans que les tests (`api`, `web`), les parcours de bout en bout (`e2e`) et les analyses de sécurité (`npm audit`, gitleaks, CodeQL, Trivy) soient verts.
+- Les images ne sont publiées que depuis `main`, après la réussite de `api`, `web` et `e2e`, et portent le hachage complet de leur commit. Seul le job de publication (`ci.yml`) peut écrire dans les paquets.
+- Accepté : l'image publiée est reconstruite à partir du même commit, ce n'est pas l'exemplaire qu'ont vu `e2e` et Trivy. La publication n'attend pas non plus les analyses de `securite.yml`, déjà exigées sur la PR.
 - Les cartes viennent d'un dépôt tiers. Un identifiant ou une adresse d'image inattendus font rejeter la carte : un fichier piégé ne peut pas écrire hors du dossier d'images (`parser.spec.ts`).
 - Accepté : les textes de ce dépôt ne sont pas vérifiés. Une valeur fausse s'afficherait, sans pouvoir s'exécuter.
 

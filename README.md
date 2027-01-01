@@ -121,7 +121,16 @@ npm run dev:web
 
 ## Images de production
 
-Elles se construisent depuis la racine du dépôt :
+Chaque commit de `main` dont les vérifications `api`, `web` et `e2e` réussissent donne deux images, publiées par la CI sur GHCR et étiquetées avec le hachage complet du commit :
+
+- `ghcr.io/alban-code/rayway-api:<commit>`
+- `ghcr.io/alban-code/rayway-web:<commit>`
+
+Le serveur ne construit rien (ADR 0002) : `docker-compose.prod.yml` tire les images du commit nommé par `IMAGE_TAG`, à renseigner dans `.env.prod`.
+
+À faire une fois, à la main, après la première publication : rendre les deux paquets publics. Sur GitHub, dans les réglages de [rayway-api](https://github.com/users/Alban-Code/packages/container/rayway-api/settings) puis de [rayway-web](https://github.com/users/Alban-Code/packages/container/rayway-web/settings) : « Change visibility », « Public ». Un `docker pull` sans connexion doit alors réussir.
+
+Pour les construire soi-même, depuis la racine du dépôt :
 
 ```bash
 docker build -f apps/api/Dockerfile -t rayway-api .
@@ -139,7 +148,7 @@ Depuis la stack Compose : voir [Migrations et ingestion](#migrations-et-ingestio
 
 ### Stack complète en local
 
-`docker-compose.prod.yml` lance Caddy, l'API, le front et Postgres. `docker-compose.local.yml` y ajoute Mailpit, qui reçoit les e-mails (http://localhost:8025). La base de développement n'est pas touchée.
+`docker-compose.prod.yml` lance Caddy, l'API, le front et Postgres. `docker-compose.local.yml` construit les images depuis les sources, à la place de celles de GHCR, et y ajoute Mailpit, qui reçoit les e-mails (http://localhost:8025). La base de développement n'est pas touchée.
 
 Copier `.env.prod.example` en `.env.prod`, remplir les deux secrets, puis :
 
@@ -154,16 +163,18 @@ Le site répond sur http://localhost (les ports 80 et 443 doivent être libres).
 Ce sont des commandes ponctuelles : chacune tourne dans un conteneur `api` jetable (`run --rm`), qui démarre Postgres s'il est arrêté. La première fois, créer les tables puis charger les cartes (long : les images pèsent environ 2 Go) :
 
 ```bash
-docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run migrate:prod
-docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run ingest:punk:prod
+docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml run --rm api npm run migrate:prod
+docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml run --rm api npm run ingest:punk:prod
 ```
+
+Ces commandes sont celles d'un essai en local. Sur le serveur, retirer `-f docker-compose.local.yml` : l'image est celle du commit `IMAGE_TAG`.
 
 Les relancer ensuite est sans risque : seules les migrations en attente et les cartes modifiées dans le dépôt source sont traitées.
 
 Si des images manquent (volume perdu, téléchargement échoué), forcer une ingestion complète : tout le catalogue est relu et les images absentes sont retéléchargées.
 
 ```bash
-docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run ingest:punk:prod -- --force
+docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml run --rm api npm run ingest:punk:prod -- --force
 ```
 
 Les `--` sont nécessaires : sans eux, npm garde `--force` pour lui et l'ingestion reste ordinaire. Une image qui échoue n'arrête pas l'ingestion : elle est signalée dans la sortie par `image_download_failed`.
