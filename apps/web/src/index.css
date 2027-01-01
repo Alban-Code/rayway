@@ -5,6 +5,7 @@
 @import "./styles/chrome.css";
 @import "./styles/pages/auth.css";
 @import "./styles/pages/account.css";
+@import "./styles/pages/privacy.css";
 @import "./styles/pages/cards.css";
 @import "./styles/pages/decks.css";
 @import "./styles/pages/deck-detail.css";

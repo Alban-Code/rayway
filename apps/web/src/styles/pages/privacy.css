@@ -1,0 +1,25 @@
+.privacy-page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    color: var(--color-ink);
+    font-size: var(--text-md);
+    line-height: 1.6;
+}
+
+.privacy-page h2 {
+    margin-top: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-lg);
+}
+
+.privacy-page ul {
+    padding-left: var(--space-lg);
+    list-style: disc;
+}
