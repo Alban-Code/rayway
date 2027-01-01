@@ -62,3 +62,30 @@ jobs:
       - uses: github/codeql-action/analyze@v4
         with:
           category: /language:${{ matrix.language }}
+
+  # Les images de production. Une faille critique qui a un correctif fait échouer ; les exceptions
+  # sont dans .trivyignore.yaml, avec leur raison.
+  trivy:
+    name: trivy (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, web]
+    steps:
+      - uses: actions/checkout@v7
+      # --pull : les images de base du jour.
+      - run: docker build --pull -f apps/${{ matrix.image }}/Dockerfile -t rayway-${{ matrix.image }} .
+      # Trivy lit une archive de l'image : il n'a pas accès au démon Docker de la machine.
+      - run: docker save rayway-${{ matrix.image }} -o "$RUNNER_TEMP/image.tar"
+      # Épinglé par empreinte : des images Trivy ont été piégées en mars 2026.
+      # Dependabot ne voit pas cette version : la monter à la main.
+      - run: >-
+          docker run --rm
+          -v "$RUNNER_TEMP/image.tar:/image.tar:ro"
+          -v "$PWD/.trivyignore.yaml:/trivyignore.yaml:ro"
+          ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+          image --input /image.tar --scanners vuln
+          --severity CRITICAL --ignore-unfixed --exit-code 1
+          --ignorefile /trivyignore.yaml

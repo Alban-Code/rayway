@@ -75,8 +75,10 @@ Référence : [top10.owasp.org/2025](https://top10.owasp.org/2025). « Reste » 
 
 - Versions figées par `package-lock.json`, installées avec `npm ci`.
 - `npm audit`, CodeQL et gitleaks sur chaque PR et chaque semaine (`securite.yml`). Dependabot suit npm, pip, les actions, Compose et les Dockerfiles, et alerte sur les failles connues.
+- Trivy analyse les images de l'API et du front sur chaque PR et chaque semaine : une faille critique qui a un correctif fait échouer. Les exceptions sont écrites dans `.trivyignore.yaml`, avec leur raison.
+- Accepté : les failles critiques sans correctif et les failles élevées ne bloquent pas.
 - Accepté : les actions GitHub sont désignées par version, pas par empreinte. Toutes viennent de GitHub.
-- Reste : failles modérées de `@nestjs/cli`, outil de développement absent de la production (#86) ; analyse des images (#83).
+- Reste : failles modérées de `@nestjs/cli`, outil de développement absent de la production (#86).
 
 ### A04 Défaillances cryptographiques
 

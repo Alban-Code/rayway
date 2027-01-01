@@ -1,0 +1,8 @@
+# Failles que l'analyse des images (job trivy de securite.yml) laisse passer, chacune avec sa raison.
+# Les failles sans correctif ne bloquent déjà pas : seules vont ici les critiques corrigeables
+# qu'on choisit de ne pas corriger tout de suite.
+#
+#   - id: CVE-AAAA-NNNNN
+#     statement: pourquoi elle est sans effet ici, ou ce qu'on attend pour la corriger
+#     expired_at: AAAA-MM-JJ   # passé ce jour, elle bloque de nouveau
+vulnerabilities: []
