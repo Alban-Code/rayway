@@ -3,6 +3,11 @@
 	admin off
 }
 
+# Le www ne sert rien : il renvoie vers l'adresse principale, seule connue de l'API.
+{$WWW_ORIGIN} {
+	redir {$APP_ORIGIN}{uri} permanent
+}
+
 # http://localhost en essai local ; avec une adresse https://, le certificat est automatique.
 {$APP_ORIGIN} {
 	encode zstd gzip
