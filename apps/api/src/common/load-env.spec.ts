@@ -47,4 +47,36 @@ describe('configuration par variables d’environnement', () => {
       );
     },
   );
+
+  const smtp = {
+    SMTP_URL: 'smtps://cle:secret@smtp.example:465',
+    MAIL_FROM: 'Rayway <ne-pas-repondre@rayway.example>',
+  };
+
+  it('rend la configuration d’envoi d’e-mails quand elle est fournie', () => {
+    expect(loadEnv({ ...complet, ...smtp }).mail).toEqual({
+      url: smtp.SMTP_URL,
+      from: smtp.MAIL_FROM,
+    });
+  });
+
+  it('se passe d’envoi d’e-mails hors production', () => {
+    expect(loadEnv(complet).mail).toBeUndefined();
+  });
+
+  // Sans envoi, plus personne ne pourrait vérifier son adresse, donc se connecter.
+  it('exige l’envoi d’e-mails en production', () => {
+    expect(() => loadEnv({ ...complet, NODE_ENV: 'production' })).toThrow(
+      'Variables d’environnement manquantes : SMTP_URL, MAIL_FROM',
+    );
+  });
+
+  it.each(['SMTP_URL', 'MAIL_FROM'] as const)(
+    'refuse une configuration d’envoi réduite à %s',
+    (name) => {
+      expect(() => loadEnv({ ...complet, [name]: smtp[name] })).toThrow(
+        'Variables d’environnement manquantes',
+      );
+    },
+  );
 });

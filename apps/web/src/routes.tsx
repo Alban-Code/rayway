@@ -1,5 +1,9 @@
 import { type RouteObject } from "react-router";
 import { AuthPage } from "@/pages/AuthPage";
+import { CheckEmailPage } from "@/pages/CheckEmailPage";
+import { VerifyEmailPage } from "@/pages/VerifyEmailPage";
+import { ForgotPasswordPage } from "@/pages/ForgotPasswordPage";
+import { ResetPasswordPage } from "@/pages/ResetPasswordPage";
 import { AccountPage } from '@/pages/AccountPage';
 import { RequireAuth } from "@/components/auth/RequireAuth";
 import { RedirectIfAuth } from "@/components/auth/RedirectIfAuth";
@@ -22,6 +26,11 @@ export const routes: RouteObject[] = [
       { path: "/sign-up", element: <AuthPage /> }
     ]
   },
+  // Hors des gardes : ces étapes se suivent avec ou sans session.
+  { path: "/check-email", element: <CheckEmailPage /> },
+  { path: "/verify-email", element: <VerifyEmailPage /> },
+  { path: "/forgot-password", element: <ForgotPasswordPage /> },
+  { path: "/reset-password", element: <ResetPasswordPage /> },
   {
     element: <AppLayout />,
     children: [

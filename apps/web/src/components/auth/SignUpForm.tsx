@@ -40,7 +40,8 @@ export function SignUpForm() {
             return;
         }
 
-        navigate("/account")
+        // Aucune session avant le clic sur le lien reçu.
+        navigate("/check-email", { state: { email: values.email } })
     }
 
     return (
@@ -91,7 +92,7 @@ export function SignUpForm() {
                 {errors.password && <div className="help err">{t(errors.password.message as ParseKeys)}</div>}
             </div>
 
-            {serverError && <div className="help err">{t(serverError)}</div>}
+            {serverError && <p className="auth-error" role="alert">{t(serverError)}</p>}
 
             <button type="submit" className="submit-btn" disabled={isSubmitting}>
                 {isSubmitting ? t("auth.creatingAccount") : <>{t("auth.createAccount")} <ArrowRight size={14} /></>}

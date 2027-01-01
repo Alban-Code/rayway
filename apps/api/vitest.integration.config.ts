@@ -23,6 +23,9 @@ export default defineConfig({
             WEB_ORIGIN: "http://front.test",
             IMAGE_STORAGE_PATH: "test/integration/fixtures",
             IMAGE_BASE_URL: "http://localhost:3000/images",
+            // Un hôte qui n'existe pas : nodemailer est remplacé dans setup.ts.
+            SMTP_URL: "smtp://mail.test:25",
+            MAIL_FROM: "Rayway <ne-pas-repondre@rayway.test>",
         },
     },
     plugins: [swc.vite()]

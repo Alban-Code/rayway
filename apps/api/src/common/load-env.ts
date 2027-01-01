@@ -11,6 +11,8 @@ type RequiredEnv = Record<(typeof REQUIRED)[number], string>;
 
 export type Env = RequiredEnv & {
   TRUSTED_PROXY_HOPS: number;
+  // Absente hors production quand rien n'est fourni : les e-mails sont alors écrits dans la console.
+  mail?: { url: string; from: string };
 };
 
 function toOrigin(value: string): string {
@@ -31,6 +33,16 @@ function toProxyHops(value = '0'): number {
   return Number(value);
 }
 
+function toMail(source: Record<string, string | undefined>): Env['mail'] {
+  const { SMTP_URL: url, MAIL_FROM: from, NODE_ENV } = source;
+  if (!url && !from && NODE_ENV !== 'production') return undefined;
+  if (url && from) return { url, from };
+  const missing = [!url && 'SMTP_URL', !from && 'MAIL_FROM'].filter(Boolean);
+  throw new Error(
+    `Variables d’environnement manquantes : ${missing.join(', ')}`,
+  );
+}
+
 // Les variables obligatoires n'ont pas de valeur par défaut : un oubli doit arrêter le démarrage, pas ouvrir l'API à une autre origine.
 export function loadEnv(source: Record<string, string | undefined>): Env {
   const missing = REQUIRED.filter((name) => !source[name]);
@@ -46,5 +58,6 @@ export function loadEnv(source: Record<string, string | undefined>): Env {
     ...env,
     WEB_ORIGIN: toOrigin(env.WEB_ORIGIN),
     TRUSTED_PROXY_HOPS: toProxyHops(source.TRUSTED_PROXY_HOPS),
+    mail: toMail(source),
   };
 }

@@ -3,6 +3,22 @@ import { PrismaClient } from '../../src/generated/prisma/client.js';
 import type { Prisma } from '../../src/generated/prisma/client.js';
 import catalogJson from './fixtures/catalog.json' with { type: 'json' };
 import { assertTestDatabase } from './test-database.js';
+import { outbox } from './outbox.js';
+
+// Aucun vrai e-mail : le transport SMTP est remplacé, les messages s'empilent dans outbox.
+vi.mock('nodemailer', async () => {
+  const { outbox } = await import('./outbox.js');
+  return {
+    default: {
+      createTransport: () => ({
+        sendMail: (mail: (typeof outbox)[number]) => {
+          outbox.push(mail);
+          return Promise.resolve();
+        },
+      }),
+    },
+  };
+});
 
 // Le JSON type les enums en `string` : on lui redonne les types Prisma.
 const catalog = catalogJson as unknown as {
@@ -48,6 +64,7 @@ async function insertCatalog() {
 }
 
 beforeEach(async () => {
+  outbox.length = 0;
   await truncateAllTables();
   await insertCatalog();
 });

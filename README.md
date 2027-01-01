@@ -44,6 +44,26 @@ Toutes sont obligatoires : l'API refuse de démarrer s'il en manque une. `PORT` 
 
 Ce fichier est ignoré par git — ne jamais le committer.
 
+### E-mails
+
+Un compte ne peut se connecter qu'après avoir ouvert le lien reçu à son adresse. Les e-mails (vérification, mot de passe oublié) partent en SMTP :
+
+| Variable | Rôle |
+| --- | --- |
+| `SMTP_URL` | Serveur d'envoi, identifiants compris : `smtps://<identifiant>:<clé>@<hôte>:465` |
+| `MAIL_FROM` | Expéditeur, par exemple `Rayway <ne-pas-repondre@rayway.fr>` |
+
+En local, les deux peuvent manquer : chaque e-mail, lien compris, s'écrit alors dans la console de l'API. En production (`NODE_ENV=production`), elles sont obligatoires.
+
+Mise en service, à faire une fois :
+
+1. Créer un compte chez un service d'envoi transactionnel à palier gratuit proposant le SMTP (Brevo, Resend…).
+2. Y déclarer le domaine d'envoi, puis poser chez le registraire les enregistrements DNS qu'il indique (SPF et DKIM).
+3. Attendre que le service les affiche comme validés.
+4. Renseigner `SMTP_URL` et `MAIL_FROM` dans les secrets de production.
+
+Les comptes inscrits avant la vérification ne sont pas marqués vérifiés : à leur prochaine connexion, ils reçoivent le lien comme un compte neuf.
+
 Pour générer un `BETTER_AUTH_SECRET` valide (≥ 32 caractères) :
 
 ```bash
