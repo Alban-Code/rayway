@@ -35,6 +35,33 @@ describe('limitation de débit, sans proxy', () => {
   });
 });
 
+describe('limitation de débit, suppression de compte', () => {
+  let app: INestApplication<App>;
+
+  beforeAll(async () => {
+    app = await createProductionApp();
+  }, 30_000);
+
+  afterAll(async () => {
+    vi.unstubAllEnvs();
+    await app?.close();
+  });
+
+  it('répond 429 à trop d’essais de mot de passe', async () => {
+    const attempt = () =>
+      request(app.getHttpServer())
+        .post('/api/auth/delete-user')
+        .set('Origin', 'http://front.test')
+        .send({ password: 'mauvais-mdp' });
+
+    for (let i = 1; i <= 3; i++) {
+      expect((await attempt()).status).toBe(401);
+    }
+
+    expect((await attempt()).status).toBe(429);
+  });
+});
+
 describe('limitation de débit, hors authentification', () => {
   let app: INestApplication<App>;
 

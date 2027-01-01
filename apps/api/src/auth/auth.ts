@@ -3,6 +3,7 @@ import { env } from '../common/env.js';
 import { sendMail } from '../mail/mailer.js';
 import { writeMail } from '../mail/messages.js';
 import { betterAuth } from 'better-auth';
+import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { PrismaClient } from '../generated/prisma/client.js';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -61,6 +62,23 @@ export const auth = betterAuth({
       return Promise.resolve();
     },
   },
+  // Les sessions et les decks partent avec le compte : les clés étrangères les effacent en cascade.
+  user: { deleteUser: { enabled: true } },
+  // Sans mot de passe, Better Auth se contenterait d'une session de moins d'un jour.
+  hooks: {
+    before: createAuthMiddleware((ctx) => {
+      const { password } = (ctx.body ?? {}) as { password?: unknown };
+      if (ctx.path === '/delete-user' && !password) {
+        throw APIError.from('BAD_REQUEST', {
+          code: 'INVALID_PASSWORD',
+          message: 'Invalid password',
+        });
+      }
+      return Promise.resolve();
+    }),
+  },
+  // Qui tient une session ouverte ne doit pas pouvoir essayer des mots de passe à volonté.
+  rateLimit: { customRules: { '/delete-user': { window: 10, max: 3 } } },
   trustedOrigins: [env.WEB_ORIGIN],
   advanced: {
     // Déjà la valeur en prod. Explicite, car Better Auth coupe la vérification quand il détecte NODE_ENV=test.

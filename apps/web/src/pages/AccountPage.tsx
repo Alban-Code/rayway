@@ -1,10 +1,11 @@
 import { useTranslation } from "react-i18next"
+import { DeleteAccountButton } from "@/components/account/DeleteAccountButton";
 import { Loading } from "@/components/layouts/Loading";
 import { PageHeader } from "@/components/layouts/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSession, signOut } from "@/lib/auth-client";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 
 export function AccountPage() {
@@ -53,10 +54,13 @@ export function AccountPage() {
                 </dl>
 
                 <div className="account-actions">
+                    <DeleteAccountButton className="max-sm:w-full" />
                     <Button type="button" variant="destructive" size="lg" className="max-sm:w-full" onClick={handleSignOut} disabled={isSigningOut}>
                         {isSigningOut ? t("account.signingOut") : t("nav.signOut")}
                     </Button>
                 </div>
+
+                <p className="account-privacy"><Link to="/privacy">{t("privacy.title")}</Link></p>
             </div>
         )
     }

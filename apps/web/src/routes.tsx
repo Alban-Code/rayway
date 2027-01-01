@@ -5,6 +5,7 @@ import { VerifyEmailPage } from "@/pages/VerifyEmailPage";
 import { ForgotPasswordPage } from "@/pages/ForgotPasswordPage";
 import { ResetPasswordPage } from "@/pages/ResetPasswordPage";
 import { AccountPage } from '@/pages/AccountPage';
+import { PrivacyPage } from "@/pages/PrivacyPage";
 import { RequireAuth } from "@/components/auth/RequireAuth";
 import { RedirectIfAuth } from "@/components/auth/RedirectIfAuth";
 import { CardsPage } from "@/pages/CardsPage";
@@ -35,6 +36,7 @@ export const routes: RouteObject[] = [
     element: <AppLayout />,
     children: [
       { path: "/", element: <Home /> },
+      { path: "/privacy", element: <PrivacyPage /> },
       {
         path: '/cards', element: <CardsPage />, children: [
           { path: '/cards/:code', element: <CardDetailSheet /> }
