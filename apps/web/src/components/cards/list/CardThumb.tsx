@@ -6,6 +6,7 @@ import { Link, useLocation } from "react-router"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { CardDetailPreview } from "@/components/cards/detail/CardDetailPreview"
 import { LangFallbackBadge } from "@/components/cards/LangFallbackBadge"
+import { BannedBadge } from "@/components/cards/BannedBadge"
 import { CardReadingPreview } from "./CardReadingPreview"
 import { hasEffectText } from "@/lib/renderEffects"
 
@@ -40,6 +41,7 @@ export function CardThumb({ card, requestedLang, onClick, label, badge, disabled
         <>
             <div className={imageUrl ? "art has-image" : "art"} />
             <LangFallbackBadge requested={requestedLang} served={shownLanguages(card)} className="absolute top-1 left-1" />
+            {card.banned && <BannedBadge className="absolute top-1 right-1" />}
             {badge}
         </>
     )

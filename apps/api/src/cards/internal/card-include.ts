@@ -1,9 +1,23 @@
 import { DEFAULT_LANG } from '../../common/constants.js';
 import { Prisma } from '../../generated/prisma/client.js';
 
+// L'autre carte d'une paire interdite : son code et son nom suffisent.
+const pairedCard = (lang: string) =>
+  ({
+    select: {
+      code: true,
+      translations: {
+        where: { languageCode: { in: [lang, DEFAULT_LANG] } },
+      },
+    },
+  }) satisfies Prisma.CardDefaultArgs;
+
 export const cardInclude = (lang: string) =>
   ({
     set: true,
+    legalities: { where: { status: 'Banned' } },
+    banPairsAsA: { include: { cardB: pairedCard(lang) } },
+    banPairsAsB: { include: { cardA: pairedCard(lang) } },
     translations: {
       where: { languageCode: { in: [lang, DEFAULT_LANG] } },
     },

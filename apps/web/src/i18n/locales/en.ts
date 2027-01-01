@@ -113,6 +113,8 @@ export const en = {
         loadError: "Could not load cards",
         detailError: "Could not load this card.",
         englishFallback: "Shown in English",
+        banned: "Banned",
+        bannedWith: "Banned with {{name}} ({{code}})",
         variants: "Variants ({{count}})",
         effect: "Effect",
         trigger: "Trigger",
@@ -153,6 +155,15 @@ export const en = {
         showCount_other: "Show {{count}} results",
         cost: "Cost {{value}}",
         counter: "Counter {{value}}",
+        legality: "Legality",
+        legalities: {
+            all: "All",
+            standard: "Standard legal",
+            extra: "Extra legal",
+            banned: "Banned cards",
+        },
+        blocks: "Block",
+        block: "Block {{value}}",
     },
     game: {
         colors: {

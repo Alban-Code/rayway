@@ -196,6 +196,10 @@ model Card {
   counterAmount Int?
   attributes    Attribute[]
   rarity        Rarity
+  // Plus haut bloc des illustrations, corrigé par `eligibleBlock`. Recalculé à chaque ingestion.
+  block         Int?
+  // Bloc imposé par la liste officielle, quelles que soient les illustrations.
+  eligibleBlock Int?
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
 
@@ -207,7 +211,10 @@ model Card {
   types        CardType[]
   tags         CardTag[]
   legalities   FormatLegality[]
+  banPairsAsA  CardBanPair[]     @relation("BanPairA")
+  banPairsAsB  CardBanPair[]     @relation("BanPairB")
 
+  @@index([block])
   @@index([category])
   @@index([setId])
 }
@@ -257,6 +264,7 @@ model CardVariantImage {
   languageCode String
   sourceUrl    String
   storageKey   String
+  block        Int? // numéro imprimé en bas à droite ; absent des Super Parallel (« X »)
 
   variant  CardVariant        @relation(fields: [variantId], references: [id], onDelete: Cascade)
   language Language           @relation(fields: [languageCode], references: [code])
@@ -427,6 +435,18 @@ model FormatLegality {
 
   @@unique([formatId, cardId, effectiveAt])
   @@index([cardId, formatId])
+}
+
+// Deux cartes interdites dans un même deck.
+model CardBanPair {
+  cardAId String
+  cardBId String
+
+  cardA Card @relation("BanPairA", fields: [cardAId], references: [id], onDelete: Cascade)
+  cardB Card @relation("BanPairB", fields: [cardBId], references: [id], onDelete: Cascade)
+
+  @@id([cardAId, cardBId])
+  @@index([cardBId])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

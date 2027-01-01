@@ -11,7 +11,7 @@ import type { ImposedFilters } from "@/lib/catalogFilters"
 
 export function ActiveFilterChips({ imposed }: { imposed?: ImposedFilters }) {
     const { t } = useTranslation()
-    const { q, setSearch, colors, category, attribute, types, products, lang, activeCount, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setTypes, setProducts, setCost, setCounter } = useCardsFilter(imposed)
+    const { q, setSearch, colors, category, attribute, types, products, lang, activeCount, costs, counters, blocks, legality, setBlock, setLegalityFilter, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setTypes, setProducts, setCost, setCounter } = useCardsFilter(imposed)
     const { data: typeOptions } = useTypes({ lang })
     const { data: productOptions } = useProducts(lang)
 
@@ -71,6 +71,20 @@ export function ActiveFilterChips({ imposed }: { imposed?: ImposedFilters }) {
                     </button>
                 </Badge>
             )}
+
+            {legality && (
+                <Badge variant="secondary" className="pr-1">
+                    {t(`filters.legalities.${legality}`)}
+                    <button type="button" aria-label={t("common.remove", { label: t(`filters.legalities.${legality}`) })} onClick={() => setLegalityFilter(undefined)} className="ml-1 hover:text-destructive">×</button>
+                </Badge>
+            )}
+
+            {blocks.map((b) => (
+                <Badge key={b} variant="secondary" className="gap-1.5 pr-1">
+                    {t("filters.block", { value: b })}
+                    <button type="button" aria-label={t("common.remove", { label: t("filters.block", { value: b }) })} onClick={() => setBlock(b)} className="ml-1 hover:text-destructive">×</button>
+                </Badge>
+            ))}
 
             {!productOptions
                 ? products.map((product) => <Skeleton key={product} className="h-6 w-20" />)

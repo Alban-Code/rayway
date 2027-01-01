@@ -1,6 +1,7 @@
 import { DEFAULT_LANG } from '../../common/constants.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { CardQueryDto } from '../dto/card-query.dto.js';
+import { standardBlocks } from './standard-blocks.js';
 
 const hasImageIn = (languageCode: string): Prisma.CardWhereInput => ({
   variants: { some: { images: { some: { languageCode } } } },
@@ -70,6 +71,32 @@ function variantInProducts(
   };
 }
 
+const banned: Prisma.FormatLegalityWhereInput = { status: 'Banned' };
+
+// Standard : non bannie, et bloc dans la fenêtre ou carte toujours permise.
+function whereLegality(
+  legality: NonNullable<CardQueryDto['legality']>,
+  now: Date,
+): Prisma.CardWhereInput {
+  if (legality === 'banned') return { legalities: { some: banned } };
+  const format = { code: legality };
+  const notBanned: Prisma.CardWhereInput = {
+    legalities: { none: { ...banned, format } },
+  };
+  if (legality === 'extra') return notBanned;
+  return {
+    AND: [
+      notBanned,
+      {
+        OR: [
+          { block: { in: standardBlocks(now) } },
+          { legalities: { some: { status: 'Legal', format } } },
+        ],
+      },
+    ],
+  };
+}
+
 export function buildCardWhere(query: CardQueryDto): Prisma.CardWhereInput {
   const {
     category,
@@ -84,6 +111,8 @@ export function buildCardWhere(query: CardQueryDto): Prisma.CardWhereInput {
     lang = DEFAULT_LANG,
     costs,
     counters,
+    blocks,
+    legality,
   } = query;
 
   // Plusieurs conditions ont besoin de `OR` : on les combine sous `AND` pour qu'elles ne s'écrasent pas.
@@ -126,7 +155,10 @@ export function buildCardWhere(query: CardQueryDto): Prisma.CardWhereInput {
     and.push({ variants: { some: variantInProducts(lang, products) } });
   }
 
+  if (legality) and.push(whereLegality(legality, new Date()));
+
   return {
+    ...(blocks?.length && { block: { in: blocks } }),
     ...(category?.length && { category: { in: category } }),
     ...(attribute && { attributes: { has: attribute } }),
     ...(colors?.length && { colors: { hasSome: colors } }),

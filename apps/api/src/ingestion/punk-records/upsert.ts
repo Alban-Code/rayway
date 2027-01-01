@@ -369,10 +369,12 @@ export async function upsertCard(
           languageCode: card.translation.languageCode,
           sourceUrl: variant.sourceUrl,
           storageKey: variant.storageKey,
+          block: variant.block,
         },
         update: {
           sourceUrl: variant.sourceUrl,
           storageKey: variant.storageKey,
+          block: variant.block,
         },
         select: { id: true },
       });
@@ -411,7 +413,7 @@ export interface IngestionRunSummary {
  * Nom des runs. Son numéro change quand l'ingestion lit de nouvelles données :
  * le run suivant ne trouve aucun SHA et retraite tout le catalogue.
  */
-export const INGESTION_SOURCE = 'punk-records:v2';
+export const INGESTION_SOURCE = 'punk-records:v3';
 
 /** Enregistre un run dans la table IngestionRun (audit + état pour le diff incrémental). */
 export async function recordRun(

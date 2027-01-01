@@ -20,6 +20,7 @@
 export interface PunkCard {
   id: string; // ex: "OP01-001"
   pack_id: string;
+  block_number?: number | null; // absent ou null : Super Parallel (« X »)
   name: string;
   rarity:
     | 'Common'

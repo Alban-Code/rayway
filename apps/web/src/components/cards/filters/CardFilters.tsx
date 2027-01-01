@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { COLORS, CATEGORIES, ATTRIBUTES, COSTS, COUNTERS } from "@/api/cards"
+import { COLORS, CATEGORIES, ATTRIBUTES, COSTS, COUNTERS, blockNumbers } from "@/api/cards"
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
 import type { ImposedFilters } from "@/lib/catalogFilters"
 import { useState } from "react"
@@ -10,6 +10,7 @@ import { FilterSection } from "./FilterSection"
 import { ToggleFilterGroups } from "./ToggleGroupFilter"
 import { TypeFilter } from "./TypeFilter"
 import { ProductFilter } from "./ProductFilter"
+import { LegalityFilter } from "./LegalityFilter"
 
 // Ordinateur et tablette : les filtres en colonne, à gauche de la grille.
 export function CardFilters({ imposed }: { imposed?: ImposedFilters }) {
@@ -63,7 +64,7 @@ export function CardFiltersDrawer({ imposed, total }: { imposed?: ImposedFilters
 
 function FilterFields({ imposed, popupContainer }: { imposed?: ImposedFilters, popupContainer?: HTMLElement | null }) {
     const { t } = useTranslation()
-    const { colors, category, attribute, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, setCost, setCounter } = useCardsFilter(imposed)
+    const { colors, category, attribute, costs, counters, blocks, handleColorClick, setCategoryFilter, setAttributeFilter, setCost, setCounter, setBlock } = useCardsFilter(imposed)
     // Un filtre imposé à une seule valeur ne laisse rien à choisir.
     const colorOptions = imposed?.colors ?? COLORS
     const categoryOptions = imposed?.categories ?? CATEGORIES
@@ -85,6 +86,14 @@ function FilterFields({ imposed, popupContainer }: { imposed?: ImposedFilters, p
                     <ToggleFilterGroups options={categoryOptions} isActive={(cat) => cat === category} onToggle={(c, on) => setCategoryFilter(on ? c : undefined)} renderItem={(c) => t(`game.categories.${c}`)} />
                 </FilterSection>
             )}
+
+            <FilterSection title={t("filters.legality")}>
+                <LegalityFilter />
+            </FilterSection>
+
+            <FilterSection title={t("filters.blocks")}>
+                <ToggleFilterGroups options={blockNumbers()} isActive={(b) => blocks.includes(b)} onToggle={(b) => setBlock(b)} renderItem={(b) => t("filters.block", { value: b })} />
+            </FilterSection>
 
             <FilterSection title={t("filters.products")}>
                 <ProductFilter popupContainer={popupContainer} />

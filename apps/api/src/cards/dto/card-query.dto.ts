@@ -8,11 +8,14 @@ import {
   IsString,
   Length,
   ArrayMaxSize,
+  IsIn,
 } from 'class-validator';
 import { Transform, Type } from 'class-transformer';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Attribute, Category, Color } from '../../generated/prisma/enums.js';
 import { DEFAULT_LANG } from '../../common/constants.js';
+
+export const LEGALITIES = ['standard', 'extra', 'banned'] as const;
 
 export class CardQueryDto {
   @IsOptional()
@@ -124,6 +127,21 @@ export class CardQueryDto {
   })
   @ApiPropertyOptional({ type: Number, isArray: true, example: [1000, 2000] })
   counters?: number[];
+
+  @IsOptional()
+  @IsArray()
+  @IsInt({ each: true })
+  @Transform(({ value }: { value: unknown }) => [value].flat().map(Number))
+  @ApiPropertyOptional({ type: Number, isArray: true, example: [3, 4] })
+  blocks?: number[];
+
+  @IsOptional()
+  @IsIn(LEGALITIES)
+  @ApiPropertyOptional({
+    enum: LEGALITIES,
+    description: 'Légales en Standard, légales en Extra ou bannies',
+  })
+  legality?: (typeof LEGALITIES)[number];
 
   @IsOptional()
   @IsString()
