@@ -150,7 +150,7 @@ All code lives in `apps/api/src/ingestion/punk-records/`. Invoked via `npm run i
 | `repo.ts` | Git operations: `clone --depth 50`, `pull`, `diff --name-only` to identify changed files. |
 | `parser.ts` | Reads a JSON file and produces a `NormalizedCard`. Isolates **all** knowledge of the punk-records format. |
 | `types.ts` | TypeScript types reflecting the punk-records JSON shape. |
-| `upsert.ts` | Writes `NormalizedCard` to the DB (Card, CardTranslation, CardVariant, CardVariantImage, Type, TypeTranslation, CardType). The only file that imports `PrismaClient`. |
+| `upsert.ts` | Writes `NormalizedCard` to the DB (Card, CardTranslation, CardVariant, CardVariantImage, Type, TypeTranslation, CardType). Receives the `PrismaClient` opened by `run.ts`. |
 | `logger.ts` | Structured JSON logs to stdout (one line = one event, machine-parseable for Cloud Logging). |
 
 Incremental state: `IngestionRun.commitSha` of the latest `success` row tells the next run what diff to compute. First run = full catalog. Subsequent runs = only files changed in the source repo since. `--force` ignores the state and reads the full catalog again, which downloads the missing images (lost volume, failed downloads: these do not mark the run as failed).

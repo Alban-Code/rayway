@@ -27,7 +27,7 @@ const serve = (url: string) =>
       : new Response('<main>Maintenance</main>'),
   );
 
-async function write(path: string, content: unknown) {
+async function writeJson(path: string, content: unknown) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(content));
 }
@@ -37,10 +37,10 @@ async function createCardRepo(repo: string) {
     ['english', 'en'],
     ['french', 'fr'],
   ]) {
-    await write(join(repo, folder, 'packs.json'), {
+    await writeJson(join(repo, folder, 'packs.json'), {
       '569001': { title_parts: { label: 'ST-01', title: 'Starter' } },
     });
-    await write(join(repo, folder, 'cards', '569001', 'ST01-001.json'), {
+    await writeJson(join(repo, folder, 'cards', '569001', 'ST01-001.json'), {
       id: 'ST01-001',
       pack_id: '569001',
       name: `Luffy (${lang})`,
