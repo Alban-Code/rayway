@@ -46,7 +46,7 @@ async function createCardRepo(repo: string) {
       name: `Luffy (${lang})`,
       rarity: 'Leader',
       category: 'Leader',
-      img_full_url: `https://images.test/${lang}/ST01-001.png`,
+      img_full_url: `https://${lang}.onepiece-cardgame.com/ST01-001.png`,
       colors: ['Red'],
       cost: 5,
       attributes: ['Strike'],

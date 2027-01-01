@@ -4,6 +4,7 @@ import {
   IsInt,
   Min,
   Max,
+  MaxLength,
   IsArray,
   IsString,
   Length,
@@ -14,12 +15,19 @@ import { Transform, Type } from 'class-transformer';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Attribute, Category, Color } from '../../generated/prisma/enums.js';
 import { DEFAULT_LANG } from '../../common/constants.js';
+import {
+  MAX_CARD_NUMBER,
+  MAX_FILTER_VALUES,
+  MAX_PAGE,
+  MAX_SEARCH,
+} from '../../common/limits.js';
 
 export const LEGALITIES = ['standard', 'extra', 'banned'] as const;
 
 export class CardQueryDto {
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(MAX_FILTER_VALUES)
   @IsEnum(Color, { each: true })
   @Transform(({ value }: { value: unknown }) => [value].flat())
   @ApiPropertyOptional({ enum: Color, isArray: true, example: ['Red', 'Blue'] })
@@ -27,6 +35,7 @@ export class CardQueryDto {
 
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(MAX_FILTER_VALUES)
   @IsEnum(Category, { each: true })
   @Transform(({ value }: { value: unknown }) => [value].flat())
   @ApiPropertyOptional({
@@ -43,6 +52,7 @@ export class CardQueryDto {
 
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(MAX_FILTER_VALUES)
   @IsString({ each: true })
   @Transform(({ value }: { value: unknown }) => [value].flat())
   @ApiPropertyOptional({
@@ -54,6 +64,7 @@ export class CardQueryDto {
 
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(MAX_FILTER_VALUES)
   @IsString({ each: true })
   @Transform(({ value }: { value: unknown }) => [value].flat())
   @ApiPropertyOptional({
@@ -65,7 +76,7 @@ export class CardQueryDto {
 
   @IsOptional()
   @IsArray()
-  @ArrayMaxSize(100)
+  @ArrayMaxSize(MAX_FILTER_VALUES)
   @IsString({ each: true })
   @Transform(({ value }: { value: unknown }) => [value].flat())
   @ApiPropertyOptional({
@@ -103,6 +114,7 @@ export class CardQueryDto {
 
   @IsOptional()
   @IsString()
+  @MaxLength(MAX_SEARCH)
   @ApiPropertyOptional({
     description: "Recherche full-text sur le nom et l'effet",
   })
@@ -110,7 +122,10 @@ export class CardQueryDto {
 
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(MAX_FILTER_VALUES)
   @IsInt({ each: true })
+  @Min(0, { each: true })
+  @Max(MAX_CARD_NUMBER, { each: true })
   @Transform(({ value }: { value: unknown }) => {
     const arr = Array.isArray(value) ? value : [value];
     return arr.map(Number);
@@ -120,7 +135,10 @@ export class CardQueryDto {
 
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(MAX_FILTER_VALUES)
   @IsInt({ each: true })
+  @Min(0, { each: true })
+  @Max(MAX_CARD_NUMBER, { each: true })
   @Transform(({ value }: { value: unknown }) => {
     const arr = Array.isArray(value) ? value : [value];
     return arr.map(Number);
@@ -130,7 +148,10 @@ export class CardQueryDto {
 
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(MAX_FILTER_VALUES)
   @IsInt({ each: true })
+  @Min(0, { each: true })
+  @Max(MAX_CARD_NUMBER, { each: true })
   @Transform(({ value }: { value: unknown }) => [value].flat().map(Number))
   @ApiPropertyOptional({ type: Number, isArray: true, example: [3, 4] })
   blocks?: number[];
@@ -153,7 +174,8 @@ export class CardQueryDto {
   @Type(() => Number)
   @IsInt()
   @Min(1)
-  @ApiPropertyOptional({ minimum: 1, default: 1 })
+  @Max(MAX_PAGE)
+  @ApiPropertyOptional({ minimum: 1, maximum: MAX_PAGE, default: 1 })
   page?: number = 1;
 
   @IsOptional()

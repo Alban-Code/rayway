@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
   IsArray,
   IsBoolean,
   IsInt,
@@ -8,9 +9,15 @@ import {
   IsOptional,
   IsString,
   Max,
+  MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
+import {
+  MAX_DECK_DESCRIPTION,
+  MAX_DECK_LINES,
+  MAX_DECK_NAME,
+} from '../../common/limits.js';
 
 class DeckLeaderInputDto {
   @IsString()
@@ -45,12 +52,14 @@ class DeckCardInputDto {
 export class CreateDeckDto {
   @IsString()
   @IsNotEmpty()
-  @ApiProperty({ example: 'Red Luffy Aggro' })
+  @MaxLength(MAX_DECK_NAME)
+  @ApiProperty({ example: 'Red Luffy Aggro', maxLength: MAX_DECK_NAME })
   name!: string;
 
   @IsOptional()
   @IsString()
-  @ApiPropertyOptional()
+  @MaxLength(MAX_DECK_DESCRIPTION)
+  @ApiPropertyOptional({ maxLength: MAX_DECK_DESCRIPTION })
   description?: string;
 
   @IsOptional()
@@ -69,6 +78,7 @@ export class CreateDeckDto {
   leader!: DeckLeaderInputDto;
 
   @IsArray()
+  @ArrayMaxSize(MAX_DECK_LINES)
   @ValidateNested({ each: true })
   @Type(() => DeckCardInputDto)
   @ApiProperty({ type: [DeckCardInputDto] })

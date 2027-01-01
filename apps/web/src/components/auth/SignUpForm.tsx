@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useNavigate } from "react-router"
 import { signUp } from "@/lib/auth-client"
 import { signUpSchema, type SignUpInput } from "@/lib/auth-schemas"
+import { MAX_EMAIL, MAX_USER_NAME } from "@/lib/limits"
 import { useState } from "react"
 import { Mail, Lock, ArrowRight, User } from "lucide-react"
 
@@ -50,7 +51,7 @@ export function SignUpForm() {
                 <label className="lbl" htmlFor="signup-name">{t("auth.name")}</label>
                 <div className={`input ${errors.name ? "has-error" : ""}`}>
                     <User size={14} />
-                    <input id="signup-name" type="text" autoComplete="name" placeholder={t("auth.namePlaceholder")} {...register("name")} />
+                    <input id="signup-name" type="text" maxLength={MAX_USER_NAME} autoComplete="name" placeholder={t("auth.namePlaceholder")} {...register("name")} />
                 </div>
                 {errors.name && <div className="help err">{t(errors.name.message as ParseKeys)}</div>}
             </div>
@@ -59,7 +60,7 @@ export function SignUpForm() {
                 <label className="lbl" htmlFor="signup-email">{t("auth.email")}</label>
                 <div className={`input ${errors.email ? "has-error" : ""}`}>
                     <Mail size={14} />
-                    <input id="signup-email" type="email" autoComplete="email" placeholder={t("auth.emailPlaceholder")} {...register("email")} />
+                    <input id="signup-email" type="email" maxLength={MAX_EMAIL} autoComplete="email" placeholder={t("auth.emailPlaceholder")} {...register("email")} />
                 </div>
                 {errors.email && <div className="help err">{t(errors.email.message as ParseKeys)}</div>}
             </div>

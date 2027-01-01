@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { createElement, Fragment } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { hasEffectText, renderEffect } from "./renderEffects"
@@ -23,7 +24,8 @@ describe("renderEffect", () => {
         expect(html(`[${label}]`)).toContain(`class="fx-kw fx-kw--${kind}"`)
     })
 
-    const lines = (raw: string) => html(raw).replace(/<[^>]+>/g, "").split("\n").map((l) => l.trim())
+    const textOf = (markup: string) => new DOMParser().parseFromString(markup, "text/html").body.textContent
+    const lines = (raw: string) => textOf(html(raw)).split("\n").map((l) => l.trim())
 
     it("ouvre une ligne à chaque nouvelle capacité", () => {
         expect(lines("Selon les règles. [DON!! x1] [En attaquant] Piochez.")).toEqual(["Selon les règles.", "DON!! x1 En attaquant Piochez."])
