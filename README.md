@@ -92,6 +92,8 @@ docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm 
 docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run invite:prod -- list
 ```
 
+Sur un essai en local de la stack, ajouter `-f docker-compose.local.yml`, comme pour les migrations.
+
 En développement, les mêmes commandes se lancent depuis `apps/api` avec `npm run invite -- …` ; la liste ne sert qu'avec `SIGNUP_MODE=invite` dans `apps/api/.env`.
 
 Retirer une adresse empêche une nouvelle inscription. Un compte déjà créé reste, et peut toujours se connecter.
@@ -156,7 +158,7 @@ Copier `.env.prod.example` en `.env.prod`, remplir les deux secrets, puis :
 docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml up --build -d --wait
 ```
 
-Le site répond sur http://localhost (les ports 80 et 443 doivent être libres).
+Le site répond sur http://localhost (les ports 80 et 443 doivent être libres). Comme en production, l'inscription y est [sur invitation](#inscription-sur-invitation).
 
 ### Migrations et ingestion
 
