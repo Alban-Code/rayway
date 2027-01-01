@@ -110,7 +110,7 @@ Référence : [top10.owasp.org/2025](https://top10.owasp.org/2025). « Reste » 
 
 ### A08 Défaillances d'intégrité des logiciels ou des données
 
-- `main` est protégée : rien n'y entre sans que les tests (`api`, `web`) et les analyses de sécurité (`npm audit`, gitleaks, CodeQL) soient verts.
+- `main` est protégée : rien n'y entre sans que les tests (`api`, `web`), les parcours de bout en bout (`e2e`) et les analyses de sécurité (`npm audit`, gitleaks, CodeQL) soient verts.
 - Les cartes viennent d'un dépôt tiers. Un identifiant ou une adresse d'image inattendus font rejeter la carte : un fichier piégé ne peut pas écrire hors du dossier d'images (`parser.spec.ts`).
 - Accepté : les textes de ce dépôt ne sont pas vérifiés. Une valeur fausse s'afficherait, sans pouvoir s'exécuter.
 

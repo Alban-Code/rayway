@@ -159,3 +159,19 @@ La CSP de la page est dans `deploy/Caddyfile` : une nouvelle ressource externe (
 ### Les images seules
 
 L'image du front sert les fichiers statiques sur le port 8080. Elle ne connaît pas le domaine : un proxy placé devant doit envoyer `/api` et `/images` vers l'API et le reste vers elle. L'API reçoit alors la même adresse dans `BETTER_AUTH_URL` et `WEB_ORIGIN`, et `IMAGE_BASE_URL=/images`.
+
+## Tests de bout en bout
+
+Playwright rejoue les parcours critiques (inscription, connexion, construction d'un deck) dans un navigateur, contre la stack de production. Docker doit tourner et les ports 80, 443 et 8025 être libres : arrêter d'abord un essai de la [stack complète](#stack-complète-en-local).
+
+```bash
+npx playwright install chromium   # une fois
+npm run test:e2e
+```
+
+La commande construit les images, monte une stack à part (projet `rayway-e2e`, sa propre base, un petit jeu de cartes inventées) puis la supprime. Ni punk-records ni les sites d'images ne sont sollicités.
+
+| Variable | Effet |
+| --- | --- |
+| `E2E_BROWSER_CHANNEL=chrome` | Prend le Chrome installé, sans télécharger de navigateur |
+| `E2E_KEEP_STACK=1` | Laisse la stack tourner après les tests, pour l'examiner sur http://localhost ; `npm run e2e:compose -- down --volumes` la supprime |

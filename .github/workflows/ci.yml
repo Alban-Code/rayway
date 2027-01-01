@@ -64,3 +64,31 @@ jobs:
       - run: npm run build --workspace=apps/web
       # Unitaires et composants.
       - run: npm test --workspace=apps/web -- --run
+
+  # Les parcours critiques dans un navigateur, contre la stack de production (docker-compose.prod.yml).
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck:e2e
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Journaux de la stack
+        if: failure()
+        run: npm run e2e:compose -- logs --no-color
+      - name: Traces de Playwright
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright
+          path: |
+            e2e/report
+            e2e/test-results
+          retention-days: 7

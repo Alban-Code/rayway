@@ -29,6 +29,7 @@ npm test
 
 - Screen tests are `*.spec.tsx` (jsdom, Testing Library). `renderApp` in `src/test/` opens the real routes and MSW stands in for the API: declare every request the screen makes, an undeclared one fails the test.
 - In production Caddy sends a CSP (`deploy/Caddyfile`) that `npm run dev` does not: add any new external origin there. It forbids `eval`, hence `src/lib/zodConfig.ts`.
+- The Playwright journeys in `e2e/` (repo root, `npm run test:e2e`) find elements by their French labels: run them after changing a label on a screen they cross (navbar, sign-up, sign-in, account, deck list, editor and detail).
 - Call the API through the wrapper in `src/api/`. A raw `fetch` without `credentials: 'include'` loses the session and the API answers as if logged out.
 - No user-facing text in components: add the key to `src/i18n/locales/en.ts` and `fr.ts`, then use `t()`. Functions outside React return keys. French game terms are the ones printed on French cards.
 - A new interface language is a file in `src/i18n/locales/` declared in `src/i18n/language.ts` and `resources.ts`.

@@ -38,3 +38,7 @@ apps/ai/data/
 
 # Secrets de la stack de production
 .env.prod
+
+# Tests de bout en bout
+e2e/test-results/
+e2e/report/
