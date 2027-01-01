@@ -62,6 +62,20 @@ export class CardQueryDto {
 
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(100)
+  @IsString({ each: true })
+  @Transform(({ value }: { value: unknown }) => [value].flat())
+  @ApiPropertyOptional({
+    type: String,
+    isArray: true,
+    example: ['OP-01', 'PRB-01'],
+    description:
+      "Cartes sorties dans un de ces produits ; l'illustration du produit est servie en premier",
+  })
+  products?: string[];
+
+  @IsOptional()
+  @IsArray()
   @ArrayMaxSize(50)
   @IsString({ each: true })
   @Transform(({ value }: { value: unknown }) => [value].flat())

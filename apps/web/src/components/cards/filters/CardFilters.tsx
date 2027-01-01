@@ -9,6 +9,7 @@ import { CardSearch } from "@/components/cards/filters/CardSearch"
 import { FilterSection } from "./FilterSection"
 import { ToggleFilterGroups } from "./ToggleGroupFilter"
 import { TypeFilter } from "./TypeFilter"
+import { ProductFilter } from "./ProductFilter"
 
 // Ordinateur et tablette : les filtres en colonne, à gauche de la grille.
 export function CardFilters({ imposed }: { imposed?: ImposedFilters }) {
@@ -84,6 +85,10 @@ function FilterFields({ imposed, popupContainer }: { imposed?: ImposedFilters, p
                     <ToggleFilterGroups options={categoryOptions} isActive={(cat) => cat === category} onToggle={(c, on) => setCategoryFilter(on ? c : undefined)} renderItem={(c) => t(`game.categories.${c}`)} />
                 </FilterSection>
             )}
+
+            <FilterSection title={t("filters.products")}>
+                <ProductFilter popupContainer={popupContainer} />
+            </FilterSection>
 
             <FilterSection title={t("filters.types")}>
                 <TypeFilter popupContainer={popupContainer} />

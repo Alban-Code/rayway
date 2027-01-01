@@ -54,6 +54,7 @@ export interface NormalizedVariant {
   isStarter: boolean;
   sourceUrl: string;
   storageKey: string;
+  packId: string; // produit Bandai, propre à la langue du fichier
   // Pas de marketPrice/inventoryPrice : punk-records ne les fournit pas.
 }
 
@@ -113,6 +114,7 @@ function normalize(card: PunkCard, languageCode: string): NormalizedCard {
         isStarter: setCode.startsWith('ST'),
         sourceUrl: card.img_full_url,
         storageKey: `${languageCode}/${card.id}.png`,
+        packId: card.pack_id,
       },
     ],
   };

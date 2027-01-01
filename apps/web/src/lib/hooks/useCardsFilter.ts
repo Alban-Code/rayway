@@ -25,12 +25,13 @@ export function useCardsFilter(imposed?: ImposedFilters) {
     const { i18n } = useTranslation()
     const lang = catalogLanguage(searchParams.get('lang'), i18n.language)
     const types = searchParams.getAll('types')
+    const products = searchParams.getAll('products')
     const costs = searchParams.getAll('costs').map(Number).filter(isCost)
     const counters = searchParams.getAll('counters').map(Number).filter(isCounter)
     const sizeRaw = Number(searchParams.get('size'))
     const size = isPageSize(sizeRaw) ? sizeRaw : DEFAULT_PAGE_SIZE
 
-    const activeCount = colors.length + (category ? 1 : 0) + (q.length > 0 ? 1 : 0) + (attribute ? 1 : 0) + types.length + costs.length + counters.length
+    const activeCount = colors.length + (category ? 1 : 0) + (q.length > 0 ? 1 : 0) + (attribute ? 1 : 0) + types.length + products.length + costs.length + counters.length
 
     function setCategoryFilter(value: Category | undefined) {
         setSearchParams((prev) => {
@@ -77,6 +78,7 @@ export function useCardsFilter(imposed?: ImposedFilters) {
             prev.delete('q')
             prev.delete('attribute')
             prev.delete('types')
+            prev.delete('products')
             prev.delete('costs')
             prev.delete('counters')
             return prev
@@ -111,6 +113,15 @@ export function useCardsFilter(imposed?: ImposedFilters) {
 
     }
 
+    function setProducts(products: string[]) {
+        setSearchParams((prev) => {
+            prev.delete('page')
+            prev.delete('products')
+            products.forEach((product) => prev.append('products', product))
+            return prev
+        })
+    }
+
     function setCounter(c: Counter) {
         const active = counters.includes(c)
         setSearchParams((prev) => {
@@ -142,5 +153,5 @@ export function useCardsFilter(imposed?: ImposedFilters) {
         })
     }
 
-    return { searched, colors, category, attribute, activeCount, page, q, lang, types, counters, costs, size, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setPage, setSearch, setLang, setTypes, setCost, setCounter, setPageSize }
+    return { searched, colors, category, attribute, activeCount, page, q, lang, types, products, counters, costs, size, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setPage, setSearch, setLang, setTypes, setProducts, setCost, setCounter, setPageSize }
 }

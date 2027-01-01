@@ -15,13 +15,16 @@ import { PrismaClient } from '../../generated/prisma/client.js';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 import { log } from './logger.js';
-import { syncRepo, listChangedCardFiles } from './repo.js';
+import { syncRepo, listChangedCardFiles, packsFilePath } from './repo.js';
+import { readPacksFile } from './packs.js';
 import { parseCardFile } from './parser.js';
 import {
   ensureLanguage,
   ensureSet,
   upsertCard,
+  upsertProducts,
   recordRun,
+  INGESTION_SOURCE,
   getLastSuccessfulSha,
   IngestionRunSummary,
 } from './upsert.js';
@@ -40,7 +43,7 @@ async function main(): Promise<void> {
   const prisma = new PrismaClient({ adapter });
 
   const summary: IngestionRunSummary = {
-    source: 'punk-records',
+    source: INGESTION_SOURCE,
     commitSha: '',
     startedAt,
     finishedAt: startedAt,
@@ -77,8 +80,14 @@ async function main(): Promise<void> {
     //    Pass 2 : FR (n'ajoute QUE les traductions et les images localisées)
     const setIdsByCode = new Map<string, string>();
 
+    const productIdsByPackId = new Map<string, string>();
+
     for (const lang of LANGS) {
       const folder = LANG_TO_FOLDER[lang];
+      const products = await readPacksFile(packsFilePath(folder));
+      for (const entry of await upsertProducts(prisma, products, lang)) {
+        productIdsByPackId.set(...entry);
+      }
       const files = await listChangedCardFiles(folder, lastSha);
       log.info({ event: 'pass_started', lang, fileCount: files.length });
 
@@ -96,6 +105,7 @@ async function main(): Promise<void> {
             prisma,
             card,
             setIdsByCode,
+            productIdsByPackId,
             /* isPrimaryLanguage */ lang === 'en',
           );
 

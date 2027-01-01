@@ -42,6 +42,34 @@ function whereServedTranslation(
   };
 }
 
+// Illustrations dont l'image servie en `lang` est rangée dans un de ces produits.
+function variantInProducts(
+  lang: string,
+  codes: string[],
+): Prisma.CardVariantWhereInput {
+  const imageIn = (languageCode: string): Prisma.CardVariantWhereInput => ({
+    images: {
+      some: {
+        languageCode,
+        products: { some: { product: { code: { in: codes } } } },
+      },
+    },
+  });
+
+  if (lang === DEFAULT_LANG) return imageIn(DEFAULT_LANG);
+  return {
+    OR: [
+      imageIn(lang),
+      {
+        AND: [
+          { images: { none: { languageCode: lang } } },
+          imageIn(DEFAULT_LANG),
+        ],
+      },
+    ],
+  };
+}
+
 export function buildCardWhere(query: CardQueryDto): Prisma.CardWhereInput {
   const {
     category,
@@ -52,6 +80,7 @@ export function buildCardWhere(query: CardQueryDto): Prisma.CardWhereInput {
     excludeNames,
     tags,
     types,
+    products,
     lang = DEFAULT_LANG,
     costs,
     counters,
@@ -91,6 +120,10 @@ export function buildCardWhere(query: CardQueryDto): Prisma.CardWhereInput {
         ...(counters.includes(0) ? [{ counterAmount: null }] : []),
       ],
     });
+  }
+
+  if (products?.length) {
+    and.push({ variants: { some: variantInProducts(lang, products) } });
   }
 
   return {

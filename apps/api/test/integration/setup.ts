@@ -31,6 +31,9 @@ const catalog = catalogJson as unknown as {
   types: Prisma.TypeCreateManyInput[];
   typeTranslations: Prisma.TypeTranslationCreateManyInput[];
   cardTypes: Prisma.CardTypeCreateManyInput[];
+  products: Prisma.ProductCreateManyInput[];
+  productTranslations: Prisma.ProductTranslationCreateManyInput[];
+  imageProducts: Prisma.CardImageProductCreateManyInput[];
 };
 
 const prisma = new PrismaClient({
@@ -60,6 +63,9 @@ async function insertCatalog() {
     prisma.type.createMany({ data: catalog.types }),
     prisma.typeTranslation.createMany({ data: catalog.typeTranslations }),
     prisma.cardType.createMany({ data: catalog.cardTypes }),
+    prisma.product.createMany({ data: catalog.products }),
+    prisma.productTranslation.createMany({ data: catalog.productTranslations }),
+    prisma.cardImageProduct.createMany({ data: catalog.imageProducts }),
   ]);
 }
 

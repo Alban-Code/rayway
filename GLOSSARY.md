@@ -16,6 +16,8 @@
 
 **Illustration** : Version visuelle d'une carte (normale, parallèle ou réimpression). Toutes les illustrations d'une carte comptent ensemble dans la limite de 4 exemplaires.
 
+**Extension** : Produit Bandai dans lequel une illustration est sortie (booster, deck de démarrage, promotion). Une carte peut appartenir à plusieurs extensions, qui ne sont pas toujours les mêmes d'une langue à l'autre. Elle ne se déduit pas du code de la carte.
+
 **Langue de l'interface** : Langue des textes de l'application, choisie dans la barre du haut et mémorisée par le navigateur. Elle est la langue par défaut des cartes du catalogue et ne change celle d'aucun deck.
 
 **Langue d'un deck** : Langue choisie par l'utilisateur, deck par deck, pour ses cartes. Une carte qui n'existe pas dans cette langue y figure en anglais.

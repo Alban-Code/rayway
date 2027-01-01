@@ -76,7 +76,7 @@ Every card file is a flat object with this shape:
 |---|---|---|---|
 | `id` | string | `CardVariant.variantCode` | The actual variant code, with `_pN`/`_rN` suffix if any. Stable across languages. |
 | `id` (stripped) | string | `Card.code` | `id.replace(/_[pr]\d+$/, '')` gives the canonical card code. |
-| `pack_id` | string | (not stored) | Bandai product ID. Different per language — do not use for cross-language matching. |
+| `pack_id` | string | `CardImageProduct` (via `packs.json`) | Bandai product ID. Different per language — products are matched by their `packs.json` label (`OP-01`…). |
 | `name` | string | `CardTranslation.name` | Localized. |
 | `rarity` | string | `Card.rarity` (via `RARITY_MAP`) | See mapping below. Drives `CardVariant.isPromo` too. |
 | `category` | string | `Card.category` (via `CARD_CATEGORY_MAP`) | `"Leader"`/`"Character"`/`"Event"`/`"Stage"`/`"Don"`. |
@@ -123,7 +123,8 @@ punk-records organizes files by **pack** (Bandai product, numeric `pack_id`). Ou
 
 - A pack can contain cards from multiple sets (a starter "Best-Of" pack often reprints OP cards).
 - The same set can be sold in multiple packs (regular release + reprint).
-- **We don't store packs.** If we ever need pack metadata (e.g. to refine `isStarter`), the file `english/packs.json` exposes `{ pack_id, name, card_ids[] }`.
+- **Packs are stored as `Product`.** `packs.ts` reads `<lang>/packs.json` (an object keyed by `pack_id`) and codes each product by its Bandai label (`OP-01`, `ST-10`, `OP14-EB04`). The two unlabelled packs are coded `OTHER` (`pack_id` ending in `801`) and `PROMO` (`901`). `CardImageProduct` links the image of a variant in a language to every product of that edition that contains it: the French and English editions do not always number alternate arts the same way.
+- **Reading new data from the source** means bumping `INGESTION_SOURCE` in `upsert.ts`, so the next run processes the whole catalog again.
 
 ---
 

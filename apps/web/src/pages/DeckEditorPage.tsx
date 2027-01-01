@@ -30,7 +30,7 @@ export function DeckEditorPage() {
         if (!leader) return <p role="alert" className="p-6 text-destructive">{t(loadErrorKey(error, "decks.leaderError"))}</p>
         if (leader.category !== "Leader") return <Navigate to={leaderPickerLocation} replace />
 
-        return <DeckEditor key={leader.code} leader={leader} />
+        return <DeckEditor key={leader.code} leader={leader} leaderVariantCode={(state as EditorHistoryState | null)?.leaderVariantCode} />
     }
 
     if (savedDeckId) return <Navigate to={`/decks/${savedDeckId}/edit`} replace />

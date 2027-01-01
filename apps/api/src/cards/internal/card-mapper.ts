@@ -1,12 +1,14 @@
 import { DEFAULT_LANG } from '../../common/constants.js';
 import { buildImageUrl } from '../../common/image-url.js';
 import { pickByLang } from '../../common/lang/pick-by-lang.js';
+import { compareProductCodes } from '../../common/product-order.js';
 import { CardListItemDto } from '../dto/card-response.dto.js';
 import { CardWithRelations } from './card-include.js';
 
 export function mapCard(
   card: CardWithRelations,
   lang: string,
+  products: string[] = [],
 ): CardListItemDto {
   // Une carte sans image ou sans texte dans la langue demandée est servie entièrement en anglais.
   const hasImage = card.variants.some((v) =>
@@ -35,7 +37,7 @@ export function mapCard(
     })),
     effect: translation?.effect ?? null,
     triggerEffect: translation?.triggerEffect ?? null,
-    variants: card.variants.flatMap((v) => {
+    variants: byProduct(card.variants, lang, products).flatMap((v) => {
       const image = pickByLang(v.images, lang);
       if (!image) return [];
       return [
@@ -52,4 +54,22 @@ export function mapCard(
     setCode: card.set.code,
     language: resolvedLang,
   };
+}
+
+// Les illustrations du premier produit demandé passent devant ; le tri garde l'ordre entre elles.
+function byProduct(
+  variants: CardWithRelations['variants'],
+  lang: string,
+  products: string[],
+): CardWithRelations['variants'] {
+  if (!products.length) return variants;
+  const wanted = [...products].sort(compareProductCodes);
+  const rank = (variant: CardWithRelations['variants'][number]) => {
+    const codes = pickByLang(variant.images, lang)?.products.map(
+      (p) => p.product.code,
+    );
+    const index = wanted.findIndex((code) => codes?.includes(code));
+    return index === -1 ? wanted.length : index;
+  };
+  return [...variants].sort((a, b) => rank(a) - rank(b));
 }

@@ -18,7 +18,7 @@ export function NewDeckPage() {
             onCardClick={(card) => navigate(
                 // Seule la langue suit : les autres filtres valent pour les Leaders, l'éditeur les garde pour le retour.
                 { pathname: `/decks/new/${card.code}`, search: languageOnly(search) },
-                { state: { pickerSearch: search } satisfies EditorHistoryState },
+                { state: { pickerSearch: search, leaderVariantCode: card.variants[0]?.variantCode } satisfies EditorHistoryState },
             )}
         />
     )

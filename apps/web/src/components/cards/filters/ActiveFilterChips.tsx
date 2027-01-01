@@ -3,18 +3,22 @@ import { Badge } from "@/components/ui/badge"
 import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
 import type { CSSProperties } from "react"
 import { useTypes } from "@/lib/hooks/useTypes"
+import { useProducts } from "@/lib/hooks/useProducts"
+import { productLabel } from "@/api/products"
 import { Skeleton } from "@/components/ui/skeleton"
 import { COLOR_VARS } from "@/lib/cardColors"
 import type { ImposedFilters } from "@/lib/catalogFilters"
 
 export function ActiveFilterChips({ imposed }: { imposed?: ImposedFilters }) {
     const { t } = useTranslation()
-    const { q, setSearch, colors, category, attribute, types, lang, activeCount, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setTypes, setCost, setCounter } = useCardsFilter(imposed)
+    const { q, setSearch, colors, category, attribute, types, products, lang, activeCount, costs, counters, handleColorClick, setCategoryFilter, setAttributeFilter, clearAll, setTypes, setProducts, setCost, setCounter } = useCardsFilter(imposed)
     const { data: typeOptions } = useTypes({ lang })
+    const { data: productOptions } = useProducts(lang)
 
     if (activeCount === 0) return null
 
     const labelByCode = new Map(typeOptions?.map((t) => [t.code, t.label]))
+    const productLabelByCode = new Map(productOptions?.map((p) => [p.code, productLabel(p)]))
 
     return (
         <div className="flex flex-wrap items-center gap-1.5 px-4 md:px-7 py-3 border-b border-border bg-muted/40">
@@ -67,6 +71,16 @@ export function ActiveFilterChips({ imposed }: { imposed?: ImposedFilters }) {
                     </button>
                 </Badge>
             )}
+
+            {!productOptions
+                ? products.map((product) => <Skeleton key={product} className="h-6 w-20" />)
+                : products.map((product) => (
+                    <Badge key={product} variant="secondary" className="max-w-full gap-1.5 pr-1">
+                        <span className="truncate">{productLabelByCode.get(product) ?? product}</span>
+                        <button type="button" aria-label={t("common.remove", { label: productLabelByCode.get(product) ?? product })} onClick={() => setProducts(products.filter((p) => p !== product))} className="ml-1 hover:text-destructive">×</button>
+                    </Badge>
+                ))
+            }
 
             {!typeOptions
                 ? types.map((type) => <Skeleton key={type} className="h-6 w-20" />)

@@ -15,6 +15,8 @@ export type SavedDeck = {
 export type EditorHistoryState = {
     // Filtres de la grille des Leaders, pour les retrouver au retour.
     pickerSearch?: string
+    // L'illustration montrée par la vignette du Leader : un filtre par extension peut en choisir une autre que la normale.
+    leaderVariantCode?: string
     // Revenir sur l'éditeur d'un nouveau deck déjà enregistré le rouvre depuis le serveur, au lieu d'en créer un second.
     savedDeckId?: string
 }

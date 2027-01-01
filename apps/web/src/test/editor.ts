@@ -10,6 +10,7 @@ export function openNewDeck() {
         signedIn(),
         catalog([nami]),
         http.get(apiUrl('/types'), () => HttpResponse.json([])), // le filtre par type du catalogue
+        http.get(apiUrl('/products'), () => HttpResponse.json([])), // le filtre par extension
         http.get(apiUrl('/cards/:code'), ({ params }) => HttpResponse.json([leader, nami].find((card) => card.code === params.code))),
     )
     return renderApp('/decks/new/OP01-001?lang=en')

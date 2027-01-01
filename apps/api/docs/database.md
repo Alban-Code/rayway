@@ -12,6 +12,7 @@ Rayway is a One Piece TCG companion / mentor app. The database stores:
 
 - **Card catalog** — every printed card and every printed *variant* (alt-art, parallel, reprint), in every language Bandai has released.
 - **Semantic enrichment** — tags applied to cards (officially printed keywords + custom semantic categories like `searcher`, `drawer`, …) used by the chatbot's RAG retrieval.
+- **Products** — the Bandai releases (`Product`, coded `OP-01`, `ST-10`, `PROMO`…). `CardImageProduct` links the image of a variant in one language to the products of that edition containing it. Not to be confused with `CardSet`, derived from the card code.
 - **Types** — the in-game tribal/category tags ("Straw Hat Crew", "Supernova", "Wano Country"), normalized with multi-language labels. Bandai calls them "types"; the join table is named `CardType` (do not confuse with `Card.category` which is the Leader/Character/Event/Stage/Don kind).
 - **Formats and banlist** — competitive formats (Standard, World, Limited) and their time-bounded card legality rules.
 - **User content** — user accounts, decks they build, and physical collections they own.

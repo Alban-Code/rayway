@@ -128,6 +128,8 @@ export async function listChangedCardFiles(
     'diff',
     '--name-only',
     '--diff-filter=AM',
+    // Une carte déplacée d'un produit à l'autre compte comme ajoutée, et non comme renommée.
+    '--no-renames',
     `${fromSha}..HEAD`,
     '--',
     `${lang}/cards/`,
@@ -140,6 +142,11 @@ export async function listChangedCardFiles(
 
   log.info({ event: 'list_files_diff', lang, fromSha, count: files.length });
   return files;
+}
+
+/** Fichier qui nomme les produits d'un dossier de langue. */
+export function packsFilePath(lang: string): string {
+  return join(CLONE_DIR, lang, 'packs.json');
 }
 
 /** Pour debug uniquement. */

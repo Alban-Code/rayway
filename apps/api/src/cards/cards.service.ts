@@ -35,7 +35,12 @@ export class CardsService {
       this.prisma.card.count({ where }),
     ]);
 
-    return { items: cards.map((c) => mapCard(c, lang)), total, page, limit };
+    return {
+      items: cards.map((c) => mapCard(c, lang, query.products)),
+      total,
+      page,
+      limit,
+    };
   }
 
   async findOne(

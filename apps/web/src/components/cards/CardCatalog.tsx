@@ -51,7 +51,7 @@ type CardCatalogProps = {
 export function CardCatalog({ title, imposed, hideLanguage, onCardClick, thumbState, className, gridClassName, readingPreview }: CardCatalogProps) {
     const { t } = useTranslation()
     const filters = useCardsFilter(imposed)
-    const { data, isPending, isError, error } = useCards({ limit: filters.size, colors: filters.searched.colors, category: filters.searched.category, page: filters.page, q: filters.q, lang: filters.lang, attribute: filters.attribute, types: filters.types, costs: filters.costs, counters: filters.counters })
+    const { data, isPending, isError, error } = useCards({ limit: filters.size, colors: filters.searched.colors, category: filters.searched.category, page: filters.page, q: filters.q, lang: filters.lang, attribute: filters.attribute, types: filters.types, products: filters.products, costs: filters.costs, counters: filters.counters })
     const totalPages = data ? Math.ceil(data.total / data.limit) : 0
     const isFirstPage = filters.page === 1
     const isLastPage = filters.page === totalPages
