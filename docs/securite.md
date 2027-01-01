@@ -74,15 +74,15 @@ Référence : [top10.owasp.org/2025](https://top10.owasp.org/2025). « Reste » 
 ### A03 Chaîne d'approvisionnement logicielle
 
 - Versions figées par `package-lock.json`, installées avec `npm ci`.
-- `npm audit`, CodeQL et gitleaks sur chaque PR et chaque semaine (`securite.yml`). Dependabot suit npm, pip, les actions, Compose et les Dockerfiles.
+- `npm audit`, CodeQL et gitleaks sur chaque PR et chaque semaine (`securite.yml`). Dependabot suit npm, pip, les actions, Compose et les Dockerfiles, et alerte sur les failles connues.
 - Accepté : les actions GitHub sont désignées par version, pas par empreinte. Toutes viennent de GitHub.
-- Reste : failles modérées de `@nestjs/cli`, outil de développement absent de la production (#86) ; analyse des images (#83) ; alertes Dependabot, détection de secrets et analyses obligatoires avant un merge, à activer sur GitHub (#122).
+- Reste : failles modérées de `@nestjs/cli`, outil de développement absent de la production (#86) ; analyse des images (#83).
 
 ### A04 Défaillances cryptographiques
 
 - HTTPS par Caddy, certificat automatique, HSTS d'un an.
 - Mots de passe hachés avec scrypt par Better Auth. Cookie de session signé, `HttpOnly`, et `Secure` dès que `BETTER_AUTH_URL` est en HTTPS.
-- Secrets hors du dépôt, historique compris (gitleaks).
+- Secrets hors du dépôt, historique compris (gitleaks). GitHub refuse un envoi qui contient un secret reconnu.
 - Accepté : les jetons de session sont en clair en base. Qui lit la base lit déjà tout le reste.
 - Reste : sauvegardes chiffrées (#46).
 
@@ -110,7 +110,7 @@ Référence : [top10.owasp.org/2025](https://top10.owasp.org/2025). « Reste » 
 
 ### A08 Défaillances d'intégrité des logiciels ou des données
 
-- `main` est protégée : rien n'y entre sans que les vérifications `api` et `web` soient vertes.
+- `main` est protégée : rien n'y entre sans que les tests (`api`, `web`) et les analyses de sécurité (`npm audit`, gitleaks, CodeQL) soient verts.
 - Les cartes viennent d'un dépôt tiers. Un identifiant ou une adresse d'image inattendus font rejeter la carte : un fichier piégé ne peut pas écrire hors du dossier d'images (`parser.spec.ts`).
 - Accepté : les textes de ce dépôt ne sont pas vérifiés. Une valeur fausse s'afficherait, sans pouvoir s'exécuter.
 
