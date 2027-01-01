@@ -14,6 +14,8 @@ Bodies isolés pour Postman : **`decks/*.json`**.
 2. **Connecte-toi d'abord** (auth par cookie de session) : `POST /api/auth/sign-in/email` avec `{ email, password }`. Le cookie posé sert ensuite automatiquement (cookie jar Postman / REST Client).
 3. Envoie chaque body.
 
+Un compte neuf doit ouvrir le lien reçu avant de pouvoir se connecter : sans `SMTP_URL`, il s'écrit dans la console de l'API.
+
 > ⚠️ **Piège `Origin`.** Better Auth rejette les requêtes d'auth sans header `Origin` de confiance → **403 `MISSING_OR_NULL_ORIGIN`**. REST Client / curl n'en envoient **pas** par défaut. Les `.http` posent donc `Origin: http://localhost:5173` sur les requêtes `sign-up`/`sign-in`. En curl : `-H "Origin: http://localhost:5173"`.
 
 ## Scénarios `POST` (`decks.http`) — résultats attendus

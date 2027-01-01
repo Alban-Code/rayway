@@ -1,9 +1,18 @@
 import { CLIENT_IP_HEADER } from '../common/client-ip.js';
 import { env } from '../common/env.js';
+import { sendMail } from '../mail/mailer.js';
+import { writeMail } from '../mail/messages.js';
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { PrismaClient } from '../generated/prisma/client.js';
 import { PrismaPg } from '@prisma/adapter-pg';
+
+// La page d'arrivée du lien est fixée ici, quel que soit l'appel qui a déclenché l'envoi.
+function landingOnWeb(url: string): string {
+  const link = new URL(url);
+  link.searchParams.set('callbackURL', `${env.WEB_ORIGIN}/verify-email`);
+  return link.href;
+}
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
@@ -11,9 +20,46 @@ const prisma = new PrismaClient({
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: 'postgresql' }),
+  // Aucun envoi n'est attendu : le temps de réponse dirait si l'adresse a un compte.
   emailAndPassword: {
     enabled: true,
-    requireEmailVerification: false,
+    requireEmailVerification: true,
+    // Qui a dû changer son mot de passe ne veut plus des sessions ouvertes avec l'ancien.
+    revokeSessionsOnPasswordReset: true,
+    // Le lien de réinitialisation prouve l'adresse autant que celui de vérification.
+    onPasswordReset: async ({ user }) => {
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { emailVerified: true },
+      });
+    },
+    sendResetPassword: ({ user, url }, request) => {
+      sendMail(writeMail('resetPassword', user.email, url, request));
+      return Promise.resolve();
+    },
+    // L'inscription répond comme pour un compte neuf : seul le titulaire apprend que le compte existe.
+    onExistingUserSignUp: ({ user }, request) => {
+      sendMail(
+        writeMail(
+          'accountExists',
+          user.email,
+          `${env.WEB_ORIGIN}/sign-in`,
+          request,
+        ),
+      );
+      return Promise.resolve();
+    },
+  },
+  emailVerification: {
+    sendOnSignUp: true,
+    sendOnSignIn: true,
+    autoSignInAfterVerification: true,
+    sendVerificationEmail: ({ user, url }, request) => {
+      sendMail(
+        writeMail('verification', user.email, landingOnWeb(url), request),
+      );
+      return Promise.resolve();
+    },
   },
   trustedOrigins: [env.WEB_ORIGIN],
   advanced: {

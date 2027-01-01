@@ -96,6 +96,7 @@
 }
 
 .auth-sub a,
+.auth-error a,
 .check-row a {
     color: var(--color-ink);
     text-decoration: underline;
@@ -107,6 +108,11 @@
 .auth-sub a:hover,
 .check-row a:hover {
     color: var(--color-accent);
+}
+
+.auth-error {
+    font-size: var(--text-sm);
+    color: var(--color-error);
 }
 
 .field-group {

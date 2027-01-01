@@ -8,6 +8,7 @@ REST API for the Rayway One Piece TCG companion. NestJS 11 (ESM, NodeNext), Pris
 
 ```
 src/{cards,decks,types,users,auth}/   feature modules: controller, service, dto/, internal/
+src/mail/                             SMTP transport and email texts
 src/ingestion/punk-records/           card import from the buhbbl/punk-records git repo
 src/generated/prisma/                 Prisma client (gitignored)
 prisma/  docs/  http/                 schema + migrations, reference docs, manual .http scenarios
@@ -20,6 +21,7 @@ prisma/  docs/  http/                 schema + migrations, reference docs, manua
 - **Multi-language data.** Each entity is a language-neutral core plus `<Entity>Translation` rows, with English as fallback (`pickByLang`). Adding a language is an `INSERT`, not a migration. `CardType` is the join table for in-game types, unrelated to `Card.category` (Leader, Character, Event, Stage, Don).
 - **Deck rules** (`decks/internal/assertDeckRules`): leader, color intersection, at most 4 copies per `Card.code`, at most 50 cards, no DON!! or Leader in the main deck.
 - **Auth guard is global.** Routes are protected unless they opt out with `@AllowAnonymous()`, as the cards routes do.
+- **Email verification is required.** `sign-up` opens no session; the link is followed first. Emails go through `src/mail/` over SMTP, are never awaited (response time would reveal whether an address exists), and are logged to the console when `SMTP_URL` is unset. Integration tests replace `nodemailer` and read `test/integration/outbox.ts`.
 - **`internal/`** holds each module's Prisma `include` objects, `mapX` row-to-DTO functions and `buildXWhere` builders.
 - **App-wide settings** (global pipes, prefix, CORS) go in `src/configure-app.ts`, shared by `main.ts` and the integration tests. Set in `main.ts`, they would not be tested.
 

@@ -3,7 +3,7 @@ import type { ParseKeys } from "i18next"
 import { authErrorKey } from "@/lib/authErrors"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useNavigate } from "react-router"
+import { Link, useNavigate } from "react-router"
 import { Mail, Lock, ArrowRight } from "lucide-react"
 import { useState } from "react"
 import { signIn } from "@/lib/auth-client"
@@ -21,6 +21,12 @@ export function SignInForm() {
         setServerError(null);
 
         const { error } = await signIn.email({ email: values.email, password: values.password });
+
+        // L'API vient de renvoyer le lien de vérification.
+        if (error?.code === "EMAIL_NOT_VERIFIED") {
+            navigate("/check-email", { state: { email: values.email } })
+            return
+        }
 
         if (error) {
             setServerError(authErrorKey(error, "errors.signIn"));
@@ -55,7 +61,9 @@ export function SignInForm() {
                 {errors.password && <div className="help err">{t(errors.password.message as ParseKeys)}</div>}
             </div>
 
-            {serverError && <div className="help err">{t(serverError)}</div>}
+            <p className="auth-sub"><Link to="/forgot-password">{t("auth.forgotPassword")}</Link></p>
+
+            {serverError && <p className="auth-error" role="alert">{t(serverError)}</p>}
 
             <button type="submit" className="submit-btn" disabled={isSubmitting}>
                 {isSubmitting ? t("auth.signingIn") : <>{t("auth.signIn")} <ArrowRight size={14} /></>}
