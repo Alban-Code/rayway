@@ -26,6 +26,8 @@ import { DecksModule } from './decks/decks.module.js';
     ServeStaticModule.forRoot({
       rootPath: resolve(process.env.IMAGE_STORAGE_PATH!),
       serveRoot: '/images',
+      // Sinon une image absente renvoie vers un index.html, dont l'erreur donne le chemin sur le serveur.
+      exclude: ['/images{/*path}'],
     }),
   ],
   controllers: [AppController],

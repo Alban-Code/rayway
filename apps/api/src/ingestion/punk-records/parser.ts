@@ -82,7 +82,23 @@ export async function parseCardFile(
 // Normalisation : punk-records → nos types
 // ─────────────────────────────────────────────────────────────────────────────
 
+const CARD_ID = /^[A-Za-z0-9_-]+$/;
+const IMAGE_HOST = /(^|\.)onepiece-cardgame\.com$/;
+
+// Le dépôt source n'est pas à nous : `id` devient un chemin de fichier et `img_full_url` une requête
+// partie du serveur. Un fichier piégé ne doit ni sortir du dossier d'images, ni viser le réseau interne.
+function assertTrustworthy(card: PunkCard): void {
+  if (!CARD_ID.test(card.id)) {
+    throw new Error(`Unexpected card id "${card.id}"`);
+  }
+  const url = URL.parse(card.img_full_url);
+  if (url?.protocol !== 'https:' || !IMAGE_HOST.test(url.hostname)) {
+    throw new Error(`Unexpected image URL "${card.img_full_url}"`);
+  }
+}
+
 function normalize(card: PunkCard, languageCode: string): NormalizedCard {
+  assertTrustworthy(card);
   const isLeader = card.category === 'Leader';
   const setCode = card.id.split('-')[0];
 

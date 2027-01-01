@@ -1,6 +1,10 @@
 import type { INestApplication } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { ExpressAdapter } from '@nestjs/platform-express';
 import type { App } from 'supertest/types.js';
 import request from 'supertest';
+import { AppModule } from '../../src/app.module.js';
+import { appOptions, configureApp } from '../../src/configure-app.js';
 import { createTestApp } from './app.js';
 
 describe('en-têtes de sécurité', () => {
@@ -38,6 +42,41 @@ describe('en-têtes de sécurité', () => {
 
     expect(res.headers['cross-origin-resource-policy']).toBe('same-site');
   });
+});
+
+describe('images de cartes', () => {
+  let app: INestApplication<App>;
+
+  // NestFactory, comme main.ts : ServeStaticModule ne monte rien dans une app de test.
+  beforeAll(async () => {
+    app = await NestFactory.create(AppModule, new ExpressAdapter(), {
+      ...appOptions,
+      logger: false,
+    });
+    configureApp(app);
+    await app.init();
+  });
+
+  afterAll(async () => {
+    await app?.close();
+  });
+
+  it('sont servies sans session', async () => {
+    // Le dossier d'images des tests est celui des fixtures.
+    const res = await request(app.getHttpServer()).get('/images/catalog.json');
+
+    expect(res.status).toBe(200);
+  });
+
+  it.each(['/images/', '/images/en/absente.png', '/images/%00'])(
+    'ne donnent pas le chemin du serveur sur %s',
+    async (path) => {
+      const res = await request(app.getHttpServer()).get(path);
+
+      expect(res.status).toBe(404);
+      expect(res.text).not.toMatch(/ENOENT|fixtures/);
+    },
+  );
 });
 
 const SWAGGER_PATHS = ['/api/docs', '/api/docs-json', '/api/docs-yaml'];

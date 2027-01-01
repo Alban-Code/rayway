@@ -1,5 +1,6 @@
 import { CLIENT_IP_HEADER } from '../common/client-ip.js';
 import { env } from '../common/env.js';
+import { MAX_EMAIL, MAX_USER_NAME } from '../common/limits.js';
 import { sendMail } from '../mail/mailer.js';
 import { writeMail } from '../mail/messages.js';
 import { betterAuth } from 'better-auth';
@@ -13,6 +14,40 @@ function landingOnWeb(url: string): string {
   const link = new URL(url);
   link.searchParams.set('callbackURL', `${env.WEB_ORIGIN}/verify-email`);
   return link.href;
+}
+
+// Better Auth ouvre toutes ses routes. Celles que le front n'appelle pas sont fermées : la plupart
+// serviraient surtout à qui a volé une session (essayer des mots de passe, lister les appareils).
+// Une page qui en a besoin la retire d'ici ; test/integration/access.test.ts tient la liste ouverte.
+const CLOSED_PATHS = [
+  '/account-info',
+  '/change-email',
+  '/change-password',
+  '/delete-user/callback',
+  '/get-access-token',
+  '/link-social',
+  '/list-accounts',
+  '/list-sessions',
+  '/refresh-token',
+  '/revoke-other-sessions',
+  '/revoke-session',
+  '/revoke-sessions',
+  '/sign-in/social',
+  '/unlink-account',
+  '/update-session',
+  '/update-user',
+  '/verify-password',
+];
+
+// Better Auth ne borne ni le nom ni l'adresse, et prend n'importe quel texte pour `image`, inutilisé ici.
+function isSignUpAcceptable(body: Record<string, unknown>): boolean {
+  const fits = (value: unknown, max: number) =>
+    typeof value === 'string' && value.length <= max && !value.includes('\0');
+  return (
+    fits(body.name, MAX_USER_NAME) &&
+    fits(body.email, MAX_EMAIL) &&
+    body.image === undefined
+  );
 }
 
 const prisma = new PrismaClient({
@@ -64,14 +99,21 @@ export const auth = betterAuth({
   },
   // Les sessions et les decks partent avec le compte : les clés étrangères les effacent en cascade.
   user: { deleteUser: { enabled: true } },
-  // Sans mot de passe, Better Auth se contenterait d'une session de moins d'un jour.
+  disabledPaths: CLOSED_PATHS,
   hooks: {
     before: createAuthMiddleware((ctx) => {
-      const { password } = (ctx.body ?? {}) as { password?: unknown };
-      if (ctx.path === '/delete-user' && !password) {
+      const body = (ctx.body ?? {}) as Record<string, unknown>;
+      // Sans mot de passe, Better Auth se contenterait d'une session de moins d'un jour.
+      if (ctx.path === '/delete-user' && !body.password) {
         throw APIError.from('BAD_REQUEST', {
           code: 'INVALID_PASSWORD',
           message: 'Invalid password',
+        });
+      }
+      if (ctx.path === '/sign-up/email' && !isSignUpAcceptable(body)) {
+        throw APIError.from('BAD_REQUEST', {
+          code: 'INVALID_PROFILE',
+          message: 'Invalid profile',
         });
       }
       return Promise.resolve();

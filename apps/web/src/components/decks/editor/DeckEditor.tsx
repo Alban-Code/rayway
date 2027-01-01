@@ -19,6 +19,7 @@ import { useCardsFilter } from "@/lib/hooks/useCardsFilter"
 import { useDeckCards } from "@/lib/hooks/useDeckCards"
 import { loadErrorKey } from "@/lib/apiErrors"
 import { useSaveDeck } from "@/lib/hooks/useSaveDeck"
+import { MAX_DECK_DESCRIPTION, MAX_DECK_NAME } from "@/lib/limits"
 import { idColorStyle } from "@/lib/idStyle"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect, useState } from "react"
@@ -192,12 +193,12 @@ export function DeckEditor({ leader: openedWith, existing, leaderVariantCode }: 
                             </div>
                             <div className="flex flex-col gap-1">
                                 <label htmlFor="deck-name" className="text-sm font-medium">{t("editor.name")}</label>
-                                <Input id="deck-name" aria-invalid={!!errors.name} {...register("name")} />
+                                <Input id="deck-name" maxLength={MAX_DECK_NAME} aria-invalid={!!errors.name} {...register("name")} />
                                 {errors.name && <p role="alert" className="text-sm text-destructive">{t(errors.name.message as ParseKeys)}</p>}
                             </div>
                             <div className="flex flex-col gap-1">
                                 <label htmlFor="deck-description" className="text-sm font-medium">{t("editor.description")} <span className="text-muted-foreground">{t("editor.optional")}</span></label>
-                                <Textarea id="deck-description" className="min-h-9 max-h-20" {...register("description")} />
+                                <Textarea id="deck-description" maxLength={MAX_DECK_DESCRIPTION} className="min-h-9 max-h-20" {...register("description")} />
                             </div>
                             <DeckLanguageSelect value={lang} onChange={setLang} />
                         </div>

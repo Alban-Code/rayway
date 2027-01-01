@@ -3,6 +3,7 @@ import { useCardsFilter } from "@/lib/hooks/useCardsFilter";
 import { useDebounce } from "@/lib/hooks/useDebounce";
 import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
+import { MAX_SEARCH } from "@/lib/limits";
 
 export function CardSearch() {
     const { t } = useTranslation()
@@ -26,6 +27,6 @@ export function CardSearch() {
     useEffect(() => { search(debounced) }, [debounced])
 
     return (
-        <Input aria-label={t("filters.search")} value={text} onChange={(e) => setText(e.target.value)} onBlur={() => search(text)} />
+        <Input aria-label={t("filters.search")} maxLength={MAX_SEARCH} value={text} onChange={(e) => setText(e.target.value)} onBlur={() => search(text)} />
     )
 }
