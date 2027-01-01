@@ -1,0 +1,7 @@
+# Ajouts pour essayer la stack de production sur sa machine, jamais sur le serveur.
+services:
+  # Fausse boîte aux lettres : les e-mails envoyés par l'API se lisent sur http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports: ["127.0.0.1:8025:8025"]

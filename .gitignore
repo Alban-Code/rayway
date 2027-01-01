@@ -35,3 +35,6 @@ __pycache__/
 *.egg-info/
 # AI service: copyrighted rule PDFs and unknown-content SIM logs
 apps/ai/data/
+
+# Secrets de la stack de production
+.env.prod

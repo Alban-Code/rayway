@@ -1,0 +1,85 @@
+# Stack de production : Caddy devant, l'API, le front et Postgres derrière.
+# Variables attendues : voir .env.prod.example. Lancement : voir README.md.
+name: rayway-prod # distinct de « rayway » : la base de développement n'est jamais touchée
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data # certificats HTTPS
+      - caddy-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+
+  web:
+    image: ${WEB_IMAGE:-rayway-web}
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    image: ${API_IMAGE:-rayway-api}
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://rayway:${POSTGRES_PASSWORD:?}@db:5432/onepiecetcg-db?schema=public
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+      # Front et API partagent la même adresse.
+      BETTER_AUTH_URL: ${APP_ORIGIN:?}
+      WEB_ORIGIN: ${APP_ORIGIN:?}
+      IMAGE_BASE_URL: /images
+      SMTP_URL: ${SMTP_URL:?}
+      MAIL_FROM: ${MAIL_FROM:?}
+      TRUSTED_PROXY_HOPS: 1 # Caddy
+    volumes:
+      - card-images:/data/images
+    networks: [default, database]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck: # toute réponse, même 401, prouve que l'API écoute
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api').catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rayway
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: onepiecetcg-db
+    volumes: [pgdata18:/var/lib/postgresql]
+    networks: [database] # aucun port publié, et seule l'API partage ce réseau
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rayway -d onepiecetcg-db"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+networks:
+  database:
+    internal: true
+
+volumes:
+  pgdata18:
+  card-images: # environ 2 Go
+  caddy-data:
+  caddy-config:
