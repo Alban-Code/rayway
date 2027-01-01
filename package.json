@@ -7,9 +7,12 @@
   ],
   "scripts": {
     "dev:api": "npm run start:dev --workspace=apps/api",
-    "dev:web": "npm run dev --workspace=apps/web"
+    "dev:web": "npm run dev --workspace=apps/web",
+    "test:e2e": "playwright test --config e2e/playwright.config.ts",
+    "typecheck:e2e": "tsc --project e2e"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^25.6.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3"
