@@ -54,17 +54,19 @@ Sortie : toute la stack démarre d'une commande en local, et la CI la teste de b
 ## Phase 4 : VPS, domaine, premier déploiement manuel
 
 - DNS du domaine vers le VPS.
-- VPS Ubuntu LTS (un seul, quelques euros par mois), Docker installé.
+- VPS Debian 13 (un seul, quelques euros par mois), Docker installé.
 - Durcissement serveur : SSH par clé uniquement, pas de connexion root, ufw (80, 443, SSH), fail2ban, mises à jour automatiques, Postgres jamais publié.
-- Utilisateur de déploiement limité.
-- Premier déploiement à la main, HTTPS via Caddy, ingestion initiale des cartes.
+- Inscription sur invitation : liste d'adresses en base, gérée par une commande sur le serveur.
+- Publication des images sur GHCR depuis `main` ; le serveur les télécharge (ADR 0002).
+- Utilisateur de déploiement limité à un script `deploy <étiquette>`.
+- Premier déploiement à la main, HTTPS via Caddy, ingestion initiale des cartes, procédure écrite.
 
-Sortie : le site répond en HTTPS sur le domaine. L'inscription reste fermée ou limitée tant que la phase 6 n'est pas faite.
+Sortie : le site répond en HTTPS sur le domaine. L'inscription reste sur invitation tant que la phase 6 n'est pas faite.
 
-## Phase 5 : déploiement continu, sauvegardes, supervision
+## Phase 5 : mise en production par release, sauvegardes, supervision
 
-- Publication des images sur GHCR depuis `main` ; déploiement par SSH quand la CI est verte (ADR 0002).
-- Bouton manuel de retour à l'image précédente.
+- Publier une release déploie par SSH l'image de son commit (ADR 0005).
+- Retour arrière : redéployer la version précédente.
 - Sauvegarde quotidienne chiffrée de Postgres, envoyée hors du VPS, rétention de 7 à 14 jours.
 - Test de restauration réel, documenté. Livrable de la phase, pas une option.
 - Supervision basique : contrôle de disponibilité externe, alerte si le site ou le disque sature, rotation des logs.
