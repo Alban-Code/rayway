@@ -23,6 +23,14 @@ it('se lit en français', async () => {
     expect(await screen.findByRole('heading', { name: 'Confidentialité' })).toBeInTheDocument()
 })
 
+it('dit ce que devient l’adresse d’une personne invitée', async () => {
+    setUiLanguage('fr')
+    renderApp('/privacy')
+
+    expect(await screen.findByText(/^Votre invitation :/)).toBeInTheDocument()
+    expect(screen.getByText(/vos decks et votre invitation/)).toBeInTheDocument()
+})
+
 it('est proposée depuis la page de connexion', async () => {
     const { user, router } = renderApp('/sign-in')
 

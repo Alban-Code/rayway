@@ -16,6 +16,16 @@ export async function isInvited(
   return (await prisma.invitation.findUnique({ where: { email } })) !== null;
 }
 
+// Rend faux quand l'adresse n'était pas invitée.
+export async function removeInvitation(
+  prisma: PrismaClient,
+  address: string,
+): Promise<boolean> {
+  const email = normalizeEmail(address);
+  const { count } = await prisma.invitation.deleteMany({ where: { email } });
+  return count > 0;
+}
+
 async function add(prisma: PrismaClient, email: string): Promise<string> {
   // Une faute de frappe inviterait une adresse qui ne pourra jamais s'inscrire.
   if (email.length > MAX_EMAIL || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -30,8 +40,9 @@ async function add(prisma: PrismaClient, email: string): Promise<string> {
 }
 
 async function remove(prisma: PrismaClient, email: string): Promise<string> {
-  const { count } = await prisma.invitation.deleteMany({ where: { email } });
-  return count ? `${email} n’est plus invitée` : `${email} n’était pas invitée`;
+  return (await removeInvitation(prisma, email))
+    ? `${email} n’est plus invitée`
+    : `${email} n’était pas invitée`;
 }
 
 async function list(prisma: PrismaClient): Promise<string> {

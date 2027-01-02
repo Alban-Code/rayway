@@ -41,7 +41,7 @@ Le deck privé d'un autre répond 404, comme un deck inexistant : la réponse ne
 | `GET /verify-email` | Jeton reçu par e-mail | Valable une heure |
 | `POST /request-password-reset` | Public | Même réponse que l'adresse existe ou non |
 | `GET /reset-password/:token`, `POST /reset-password` | Jeton reçu par e-mail | Valable une heure ; ferme toutes les sessions |
-| `POST /delete-user` | Session et mot de passe | Efface aussi ses sessions et ses decks |
+| `POST /delete-user` | Session et mot de passe | Efface aussi ses sessions, ses decks et son invitation |
 | `GET /callback/:id` | Public | Sans effet : aucun fournisseur externe n'est configuré |
 | `GET /ok`, `GET /error` | Public | État et page d'erreur, sans donnée |
 
@@ -53,6 +53,7 @@ En production, seules les adresses de la liste d'invitation (`SIGNUP_MODE`, voir
 
 - Accepté : le refus dit qu'une adresse n'est pas invitée. Il ne dit pas si elle a un compte, et l'inscription reste limitée en débit.
 - Retirer une adresse ne ferme ni le compte ni ses sessions.
+- Supprimer son compte retire son adresse de la liste (`signup-invitations.test.ts`).
 
 ### Front
 
