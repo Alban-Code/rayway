@@ -33,7 +33,7 @@ Le deck privé d'un autre répond 404, comme un deck inexistant : la réponse ne
 
 | Route | Accès | Règle |
 | --- | --- | --- |
-| `POST /sign-up/email` | Public | Même réponse si l'adresse a déjà un compte |
+| `POST /sign-up/email` | Public, adresses invitées seulement en production | 403 si l'adresse n'est pas invitée. Invitée, même réponse qu'elle ait déjà un compte ou non |
 | `POST /sign-in/email` | Public | Refusé tant que l'adresse n'est pas vérifiée |
 | `POST /sign-out` | Public | N'agit que sur la session du cookie |
 | `GET /get-session` | Public | Rend la session du cookie, ou rien |
@@ -46,6 +46,13 @@ Le deck privé d'un autre répond 404, comme un deck inexistant : la réponse ne
 | `GET /ok`, `GET /error` | Public | État et page d'erreur, sans donnée |
 
 Toutes les autres routes de Better Auth répondent 404 (`CLOSED_PATHS` dans `src/auth/auth.ts`), car le front ne les appelle pas. `verify-password`, par exemple, permettait d'essayer des mots de passe à volonté à qui tenait une session.
+
+### Qui peut créer un compte
+
+En production, seules les adresses de la liste d'invitation (`SIGNUP_MODE`, voir le README). La liste vit dans la table `Invitation` et ne se modifie que par la commande `invite`, lancée sur le serveur : aucune route de l'API ne la lit ni ne l'écrit. Sans réglage, la production est fermée, et une valeur inconnue arrête le démarrage (`load-env.spec.ts`). Le refus et l'acceptation sont vérifiés par `signup-invitations.test.ts`.
+
+- Accepté : le refus dit qu'une adresse n'est pas invitée. Il ne dit pas si elle a un compte, et l'inscription reste limitée en débit.
+- Retirer une adresse ne ferme ni le compte ni ses sessions.
 
 ### Front
 
@@ -74,6 +81,7 @@ Référence : [top10.owasp.org/2025](https://top10.owasp.org/2025). « Reste » 
 ### A03 Chaîne d'approvisionnement logicielle
 
 - Versions figées par `package-lock.json`, installées avec `npm ci`.
+- Le serveur ne construit rien : il tire de GHCR les images construites par la CI (ADR 0002).
 - `npm audit`, CodeQL et gitleaks sur chaque PR et chaque semaine (`securite.yml`). Dependabot suit npm, pip, les actions, Compose et les Dockerfiles, et alerte sur les failles connues.
 - Trivy analyse les images de l'API et du front sur chaque PR et chaque semaine : une faille critique qui a un correctif fait échouer. Les exceptions sont écrites dans `.trivyignore.yaml`, avec leur raison.
 - Accepté : les failles critiques sans correctif et les failles élevées ne bloquent pas.
@@ -113,6 +121,8 @@ Référence : [top10.owasp.org/2025](https://top10.owasp.org/2025). « Reste » 
 ### A08 Défaillances d'intégrité des logiciels ou des données
 
 - `main` est protégée : rien n'y entre sans que les tests (`api`, `web`), les parcours de bout en bout (`e2e`) et les analyses de sécurité (`npm audit`, gitleaks, CodeQL, Trivy) soient verts.
+- Les images ne sont publiées que depuis `main`, après la réussite de `api`, `web` et `e2e`, et portent le hachage complet de leur commit. Seul le job de publication (`ci.yml`) peut écrire dans les paquets.
+- Accepté : l'image publiée est reconstruite à partir du même commit, ce n'est pas l'exemplaire qu'ont vu `e2e` et Trivy. La publication n'attend pas non plus les analyses de `securite.yml`, déjà exigées sur la PR.
 - Les cartes viennent d'un dépôt tiers. Un identifiant ou une adresse d'image inattendus font rejeter la carte : un fichier piégé ne peut pas écrire hors du dossier d'images (`parser.spec.ts`).
 - Accepté : les textes de ce dépôt ne sont pas vérifiés. Une valeur fausse s'afficherait, sans pouvoir s'exécuter.
 

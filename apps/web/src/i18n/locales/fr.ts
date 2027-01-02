@@ -315,6 +315,7 @@ export const fr: Translations = {
             INVALID_PASSWORD: "Mot de passe incorrect",
             PASSWORD_TOO_SHORT: "Mot de passe trop court",
             PASSWORD_TOO_LONG: "Mot de passe trop long",
+            SIGNUP_INVITE_ONLY: "Les inscriptions sont sur invitation",
         },
         deck: {
             DECK_LEADER_NOT_LEADER: "Le Leader du deck doit être une carte Leader.",

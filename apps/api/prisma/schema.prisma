@@ -167,6 +167,13 @@ model Verification {
   @@index([identifier])
 }
 
+// Adresses autorisées à créer un compte quand l'inscription est sur invitation, toujours en
+// minuscules et sans espaces autour. Sans lien avec User : retirer une adresse ne touche pas au compte.
+model Invitation {
+  email     String   @id
+  createdAt DateTime @default(now())
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Card sets (OP01, ST01, EB01…)
 // ─────────────────────────────────────────────────────────────────────────────

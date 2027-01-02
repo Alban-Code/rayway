@@ -38,6 +38,7 @@ npm run test           # vitest unit tests (single run)
 npm run test:watch     # vitest watch mode
 npm run test:cov       # vitest with coverage
 npm run ingest:punk    # ingest cards from buhbbl/punk-records (idempotent, incremental)
+npm run invite -- list # sign-up invitation list: add|remove <address>, list (root README)
 ```
 
 ## Tests d'intégration

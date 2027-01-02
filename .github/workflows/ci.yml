@@ -9,9 +9,10 @@ on:
 permissions:
   contents: read
 
-# Un nouveau commit sur une PR rend le run précédent inutile. Sur main, chaque run va au bout.
+# Un nouveau commit sur une PR rend le run précédent inutile. Sur main, un groupe par commit : chacun va au bout et a ses images.
 concurrency:
-  group: ci-${{ github.ref }}
+  # Dans un même groupe, un run en attente serait annulé par le suivant.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Les noms des jobs sont les vérifications qu'exige la protection de main.
@@ -92,3 +93,33 @@ jobs:
             e2e/report
             e2e/test-results
           retention-days: 7
+
+  # Les images que le serveur télécharge (ADR 0002), depuis main seulement et une fois le reste vert.
+  # Pas une vérification requise : ce job ne tourne pas sur les PR.
+  publier:
+    name: publier (${{ matrix.image }})
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [api, web, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write # seul job à pouvoir écrire dans GHCR
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, web]
+    env:
+      # Le nom du compte est écrit ici : GHCR le veut en minuscules.
+      IMAGE: ghcr.io/alban-code/rayway-${{ matrix.image }}:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      # --pull : les images de base du jour. L'étiquette « source » rattache le paquet à ce dépôt.
+      - run: >-
+          docker build --pull -f apps/${{ matrix.image }}/Dockerfile
+          --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          -t "$IMAGE" .
+      - run: echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: docker push "$IMAGE"

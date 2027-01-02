@@ -285,6 +285,15 @@ Time-bounded tokens for email verification, password reset, etc. Managed entirel
 
 ⚠️ The Prisma `@@map(...)` lowercase mappings added by Better Auth's CLI have been **removed** — table names stay PascalCase, consistent with the rest of the schema.
 
+#### `Invitation`
+
+Addresses allowed to sign up while sign-ups are by invitation (`SIGNUP_MODE=invite`). Managed only by the `invite` command (`src/invitations/`). No link to `User`: removing an address leaves the account untouched.
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `email` | `String` PK | | stored trimmed and lowercase |
+| `createdAt` | `DateTime` | auto | |
+
 ---
 
 ### 6.3 Card catalog

@@ -38,7 +38,7 @@ IMAGE_BASE_URL="http://localhost:3000/images"
 | `IMAGE_STORAGE_PATH` | Dossier des images de cartes |
 | `IMAGE_BASE_URL` | URL publique sous laquelle ces images sont servies |
 
-Toutes sont obligatoires : l'API refuse de démarrer s'il en manque une. `PORT` est facultatif (3000 par défaut). En production, définir aussi `NODE_ENV=production` : sans elle, Swagger (`/api/docs`) reste exposé et la connexion n'est pas limitée en débit.
+Toutes sont obligatoires : l'API refuse de démarrer s'il en manque une. `PORT` est facultatif (3000 par défaut), comme `SIGNUP_MODE` (voir [Inscription sur invitation](#inscription-sur-invitation)). En production, définir aussi `NODE_ENV=production` : sans elle, Swagger (`/api/docs`) reste exposé et la connexion n'est pas limitée en débit.
 
 `TRUSTED_PROXY_HOPS` (facultatif, 0 par défaut) est le nombre de proxys inverses placés devant l'API : 1 derrière Caddy. La limitation de débit compte par adresse de client. Trop bas, tous les visiteurs partagent un même compteur ; trop haut, un en-tête `X-Forwarded-For` forgé contourne la limite. Derrière un proxy, le port de l'API ne doit pas être joignable directement.
 
@@ -80,6 +80,24 @@ npx prisma migrate dev
 npx prisma generate
 ```
 
+## Inscription sur invitation
+
+En production, seules les adresses invitées peuvent créer un compte ; en développement, l'inscription est ouverte. `SIGNUP_MODE` (facultatif) permet de choisir : `invite` ou `open`. Absente, elle vaut `invite` quand `NODE_ENV=production`, `open` sinon ; toute autre valeur arrête le démarrage. Dans la stack Compose, elle se lit dans `.env.prod` : pour ouvrir l'inscription à tout le monde, y écrire `SIGNUP_MODE=open`, puis relancer la stack (`up -d`).
+
+La liste vit en base : un changement prend effet aussitôt, sans redémarrage. La casse et les espaces autour d'une adresse ne comptent pas. Une liste vide ne laisse entrer personne, la [stack complète en local](#stack-complète-en-local) comprise. Sur le serveur, après les [migrations](#migrations-et-ingestion) :
+
+```bash
+docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run invite:prod -- add <adresse>
+docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run invite:prod -- remove <adresse>
+docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run invite:prod -- list
+```
+
+Sur un essai en local de la stack, ajouter `-f docker-compose.local.yml`, comme pour les migrations.
+
+En développement, les mêmes commandes se lancent depuis `apps/api` avec `npm run invite -- …` ; la liste ne sert qu'avec `SIGNUP_MODE=invite` dans `apps/api/.env`.
+
+Retirer une adresse empêche une nouvelle inscription. Un compte déjà créé reste, et peut toujours se connecter.
+
 ## Lancer le projet
 
 Tout d'un coup (Windows, Docker Desktop lancé) : Postgres, puis l'API et le front, chacun dans sa fenêtre.
@@ -105,7 +123,16 @@ npm run dev:web
 
 ## Images de production
 
-Elles se construisent depuis la racine du dépôt :
+Chaque commit de `main` dont les vérifications `api`, `web` et `e2e` réussissent donne deux images, publiées par la CI sur GHCR et étiquetées avec le hachage complet du commit :
+
+- `ghcr.io/alban-code/rayway-api:<commit>`
+- `ghcr.io/alban-code/rayway-web:<commit>`
+
+Le serveur ne construit rien (ADR 0002) : `docker-compose.prod.yml` tire les images du commit nommé par `IMAGE_TAG`, à renseigner dans `.env.prod`.
+
+À faire une fois, à la main, après la première publication : rendre les deux paquets publics. Sur GitHub, dans les réglages de [rayway-api](https://github.com/users/Alban-Code/packages/container/rayway-api/settings) puis de [rayway-web](https://github.com/users/Alban-Code/packages/container/rayway-web/settings) : « Change visibility », « Public ». Un `docker pull` sans connexion doit alors réussir.
+
+Pour les construire soi-même, depuis la racine du dépôt :
 
 ```bash
 docker build -f apps/api/Dockerfile -t rayway-api .
@@ -123,7 +150,7 @@ Depuis la stack Compose : voir [Migrations et ingestion](#migrations-et-ingestio
 
 ### Stack complète en local
 
-`docker-compose.prod.yml` lance Caddy, l'API, le front et Postgres. `docker-compose.local.yml` y ajoute Mailpit, qui reçoit les e-mails (http://localhost:8025). La base de développement n'est pas touchée.
+`docker-compose.prod.yml` lance Caddy, l'API, le front et Postgres. `docker-compose.local.yml` construit les images depuis les sources, à la place de celles de GHCR, et y ajoute Mailpit, qui reçoit les e-mails (http://localhost:8025). La base de développement n'est pas touchée.
 
 Copier `.env.prod.example` en `.env.prod`, remplir les deux secrets, puis :
 
@@ -131,23 +158,25 @@ Copier `.env.prod.example` en `.env.prod`, remplir les deux secrets, puis :
 docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml up --build -d --wait
 ```
 
-Le site répond sur http://localhost (les ports 80 et 443 doivent être libres).
+Le site répond sur http://localhost (les ports 80 et 443 doivent être libres). Comme en production, l'inscription y est [sur invitation](#inscription-sur-invitation).
 
 ### Migrations et ingestion
 
 Ce sont des commandes ponctuelles : chacune tourne dans un conteneur `api` jetable (`run --rm`), qui démarre Postgres s'il est arrêté. La première fois, créer les tables puis charger les cartes (long : les images pèsent environ 2 Go) :
 
 ```bash
-docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run migrate:prod
-docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run ingest:punk:prod
+docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml run --rm api npm run migrate:prod
+docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml run --rm api npm run ingest:punk:prod
 ```
+
+Ces commandes sont celles d'un essai en local. Sur le serveur, retirer `-f docker-compose.local.yml` : l'image est celle du commit `IMAGE_TAG`.
 
 Les relancer ensuite est sans risque : seules les migrations en attente et les cartes modifiées dans le dépôt source sont traitées.
 
 Si des images manquent (volume perdu, téléchargement échoué), forcer une ingestion complète : tout le catalogue est relu et les images absentes sont retéléchargées.
 
 ```bash
-docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run ingest:punk:prod -- --force
+docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml run --rm api npm run ingest:punk:prod -- --force
 ```
 
 Les `--` sont nécessaires : sans eux, npm garde `--force` pour lui et l'ingestion reste ordinaire. Une image qui échoue n'arrête pas l'ingestion : elle est signalée dans la sortie par `image_download_failed`.
