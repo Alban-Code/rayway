@@ -8,6 +8,7 @@
   "scripts": {
     "dev:api": "npm run start:dev --workspace=apps/api",
     "dev:web": "npm run dev --workspace=apps/web",
+    "test:deploy": "docker run --rm --volume ./deploy:/src:ro debian:trixie-slim bash /src/test.sh",
     "test:e2e": "playwright test --config e2e/playwright.config.ts",
     "typecheck:e2e": "tsc --project e2e",
     "e2e:compose": "docker compose --project-name rayway-e2e --env-file e2e/stack.env --file docker-compose.prod.yml --file docker-compose.local.yml"

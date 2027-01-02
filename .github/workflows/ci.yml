@@ -77,6 +77,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # Les scripts du serveur : refus des étiquettes, relance, droits de l'utilisateur deploy.
+      - run: npm run test:deploy
       - run: npm ci
       - run: npm run typecheck:e2e
       - run: npx playwright install --with-deps chromium

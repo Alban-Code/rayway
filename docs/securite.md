@@ -49,11 +49,22 @@ Toutes les autres routes de Better Auth répondent 404 (`CLOSED_PATHS` dans `src
 
 ### Qui peut créer un compte
 
-En production, seules les adresses de la liste d'invitation (`SIGNUP_MODE`, voir le README). La liste vit dans la table `Invitation` et ne se modifie que par la commande `invite`, lancée sur le serveur : aucune route de l'API ne la lit ni ne l'écrit. Sans réglage, la production est fermée, et une valeur inconnue arrête le démarrage (`load-env.spec.ts`). Le refus et l'acceptation sont vérifiés par `signup-invitations.test.ts`.
+En production, seules les adresses de la liste d'invitation (`SIGNUP_MODE`, voir le README). La liste vit dans la table `Invitation` et ne se modifie que par la commande `invite`, lancée sur le serveur (`sudo rayway invite`) : aucune route de l'API ne la lit ni ne l'écrit. Sans réglage, la production est fermée, et une valeur inconnue arrête le démarrage (`load-env.spec.ts`). Le refus et l'acceptation sont vérifiés par `signup-invitations.test.ts`.
 
 - Accepté : le refus dit qu'une adresse n'est pas invitée. Il ne dit pas si elle a un compte, et l'inscription reste limitée en débit.
 - Retirer une adresse ne ferme ni le compte ni ses sessions.
 - Supprimer son compte retire son adresse de la liste (`signup-invitations.test.ts`).
+
+### Sur le serveur
+
+| Qui | Peut |
+| --- | --- |
+| Compte d'administration (`sudo`) | Tout |
+| Compte `deploy` | Lancer en root `/usr/local/sbin/deploy <commit>`, rien d'autre (`deploy/sudoers`) |
+
+`deploy` n'accepte qu'un hachage complet de commit, présent dans `main`. Le compte n'est ni dans `sudo` ni dans `docker`, et ne peut modifier ni les scripts, ni le clone, ni `.env.prod` (`deploy/test.sh`, lancé par la CI). Procédure : [deploiement.md](deploiement.md).
+
+- Accepté : le commit déployé fournit `docker-compose.prod.yml`, que root exécute. Qui fusionne dans `main` commande donc le serveur : la protection de `main` est la barrière.
 
 ### Front
 
