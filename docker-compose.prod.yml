@@ -10,6 +10,9 @@ services:
       APP_ORIGIN: ${APP_ORIGIN:?}
       WWW_ORIGIN: ${WWW_ORIGIN:-http://www.localhost}
     ports: ["80:80", "443:443"]
+    labels:
+      # Posée par deploy.sh : elle change avec le Caddyfile, et Caddy est alors recréé pour le relire.
+      rayway.caddyfile: ${CADDYFILE_HASH:-}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data # certificats HTTPS

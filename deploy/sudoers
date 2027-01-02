@@ -1,0 +1,3 @@
+# Installé en /etc/sudoers.d/rayway (docs/deploiement.md).
+# L'utilisateur « deploy » lance le script de déploiement en root, et rien d'autre.
+deploy ALL=(root) NOPASSWD: /usr/local/sbin/deploy

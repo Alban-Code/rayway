@@ -84,15 +84,13 @@ npx prisma generate
 
 En production, seules les adresses invitées peuvent créer un compte ; en développement, l'inscription est ouverte. `SIGNUP_MODE` (facultatif) permet de choisir : `invite` ou `open`. Absente, elle vaut `invite` quand `NODE_ENV=production`, `open` sinon ; toute autre valeur arrête le démarrage. Dans la stack Compose, elle se lit dans `.env.prod` : pour ouvrir l'inscription à tout le monde, y écrire `SIGNUP_MODE=open`, puis relancer la stack (`up -d`).
 
-La liste vit en base : un changement prend effet aussitôt, sans redémarrage. La casse et les espaces autour d'une adresse ne comptent pas. Une liste vide ne laisse entrer personne, la [stack complète en local](#stack-complète-en-local) comprise. Sur le serveur, après les [migrations](#migrations-et-ingestion) :
+La liste vit en base : un changement prend effet aussitôt, sans redémarrage. La casse et les espaces autour d'une adresse ne comptent pas. Une liste vide ne laisse entrer personne, la [stack complète en local](#stack-complète-en-local) comprise. Sur le serveur : `sudo rayway invite add|remove <adresse>` ou `sudo rayway invite list` (voir [Déploiement](docs/deploiement.md)). Sur un essai en local de la stack, après les [migrations](#migrations-et-ingestion) :
 
 ```bash
-docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run invite:prod -- add <adresse>
-docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run invite:prod -- remove <adresse>
-docker compose --env-file .env.prod -f docker-compose.prod.yml run --rm api npm run invite:prod -- list
+docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml run --rm api npm run invite:prod -- add <adresse>
+docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml run --rm api npm run invite:prod -- remove <adresse>
+docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml run --rm api npm run invite:prod -- list
 ```
-
-Sur un essai en local de la stack, ajouter `-f docker-compose.local.yml`, comme pour les migrations.
 
 En développement, les mêmes commandes se lancent depuis `apps/api` avec `npm run invite -- …` ; la liste ne sert qu'avec `SIGNUP_MODE=invite` dans `apps/api/.env`.
 
@@ -130,7 +128,9 @@ Chaque commit de `main` dont les vérifications `api`, `web` et `e2e` réussisse
 - `ghcr.io/alban-code/rayway-api:<commit>`
 - `ghcr.io/alban-code/rayway-web:<commit>`
 
-Le serveur ne construit rien (ADR 0002) : `docker-compose.prod.yml` tire les images du commit nommé par `IMAGE_TAG`, à renseigner dans `.env.prod`.
+Le serveur ne construit rien (ADR 0002) : `docker-compose.prod.yml` tire les images du commit nommé par `IMAGE_TAG`, que `deploy` écrit dans `.env.prod`.
+
+Mise en ligne, mise à jour et retour en arrière : [docs/deploiement.md](docs/deploiement.md).
 
 À faire une fois, à la main, après la première publication : rendre les deux paquets publics. Sur GitHub, dans les réglages de [rayway-api](https://github.com/users/Alban-Code/packages/container/rayway-api/settings) puis de [rayway-web](https://github.com/users/Alban-Code/packages/container/rayway-web/settings) : « Change visibility », « Public ». Un `docker pull` sans connexion doit alors réussir.
 
@@ -171,7 +171,7 @@ docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose
 docker compose --env-file .env.prod -f docker-compose.prod.yml -f docker-compose.local.yml run --rm api npm run ingest:punk:prod
 ```
 
-Ces commandes sont celles d'un essai en local. Sur le serveur, retirer `-f docker-compose.local.yml` : l'image est celle du commit `IMAGE_TAG`.
+Ces commandes sont celles d'un essai en local. Sur le serveur, `deploy` applique les migrations, et l'ingestion est décrite dans [docs/deploiement.md](docs/deploiement.md#6-ingestion-des-cartes).
 
 Les relancer ensuite est sans risque : seules les migrations en attente et les cartes modifiées dans le dépôt source sont traitées.
 
