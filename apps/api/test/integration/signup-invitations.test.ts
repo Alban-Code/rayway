@@ -78,6 +78,35 @@ describe('inscription sur invitation', () => {
   });
 });
 
+// La page de confidentialité le promet : supprimer son compte efface aussi son invitation.
+describe('suppression du compte d’une personne invitée', () => {
+  const deleteAccount = (cookie: string, password: string) =>
+    request(app.getHttpServer())
+      .post('/api/auth/delete-user')
+      .set('Origin', WEB_ORIGIN)
+      .set('Cookie', cookie)
+      .send({ password });
+
+  it('retire son adresse de la liste, et pas celle des autres', async () => {
+    await invite('add', 'nami@example.test');
+    await invite('add', 'usopp@example.test');
+    const { cookie } = await signUp(app, 'Nami');
+
+    await deleteAccount(cookie, PASSWORD).expect(200);
+
+    expect(await invite('list')).toBe('usopp@example.test');
+  });
+
+  it('garde l’invitation quand la suppression est refusée', async () => {
+    await invite('add', 'nami@example.test');
+    const { cookie } = await signUp(app, 'Nami');
+
+    await deleteAccount(cookie, 'pas-le-bon-mot-de-passe').expect(400);
+
+    expect(await invite('list')).toBe('nami@example.test');
+  });
+});
+
 describe('commande invite', () => {
   it('liste les adresses invitées, une par ligne et dans l’ordre', async () => {
     await invite('add', 'usopp@example.test');

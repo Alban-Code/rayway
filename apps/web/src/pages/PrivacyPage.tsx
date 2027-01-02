@@ -19,6 +19,7 @@ export function PrivacyPage() {
                         <li>{t("privacy.account")}</li>
                         <li>{t("privacy.sessions")}</li>
                         <li>{t("privacy.decks")}</li>
+                        <li>{t("privacy.invitation")}</li>
                     </ul>
 
                     <h2>{t("privacy.useTitle")}</h2>

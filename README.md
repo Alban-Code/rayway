@@ -98,6 +98,8 @@ En développement, les mêmes commandes se lancent depuis `apps/api` avec `npm r
 
 Retirer une adresse empêche une nouvelle inscription. Un compte déjà créé reste, et peut toujours se connecter.
 
+Supprimer son compte retire aussi l'adresse de la liste : pour revenir, il faut être invité de nouveau. À l'ouverture de l'inscription (`SIGNUP_MODE=open`), vider la liste avec `remove` : la page de confidentialité le promet.
+
 ## Lancer le projet
 
 Tout d'un coup (Windows, Docker Desktop lancé) : Postgres, puis l'API et le front, chacun dans sa fenêtre.

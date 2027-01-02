@@ -287,7 +287,7 @@ Time-bounded tokens for email verification, password reset, etc. Managed entirel
 
 #### `Invitation`
 
-Addresses allowed to sign up while sign-ups are by invitation (`SIGNUP_MODE=invite`). Managed only by the `invite` command (`src/invitations/`). No link to `User`: removing an address leaves the account untouched.
+Addresses allowed to sign up while sign-ups are by invitation (`SIGNUP_MODE=invite`). Managed only by the `invite` command (`src/invitations/`). No foreign key to `User`: removing an address leaves the account untouched, and deleting an account removes its address (`beforeDelete` in `auth.ts`).
 
 | Field | Type | Required | Notes |
 |---|---|---|---|

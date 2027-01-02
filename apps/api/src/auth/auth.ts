@@ -1,7 +1,7 @@
 import { CLIENT_IP_HEADER } from '../common/client-ip.js';
 import { env } from '../common/env.js';
 import { MAX_EMAIL, MAX_USER_NAME } from '../common/limits.js';
-import { isInvited } from '../invitations/invitations.js';
+import { isInvited, removeInvitation } from '../invitations/invitations.js';
 import { sendMail } from '../mail/mailer.js';
 import { writeMail } from '../mail/messages.js';
 import { betterAuth } from 'better-auth';
@@ -99,7 +99,16 @@ export const auth = betterAuth({
     },
   },
   // Les sessions et les decks partent avec le compte : les clés étrangères les effacent en cascade.
-  user: { deleteUser: { enabled: true } },
+  user: {
+    deleteUser: {
+      enabled: true,
+      // L'invitation n'est liée au compte par aucune clé. Effacée avant lui, une fois le mot de passe
+      // vérifié : un échec garde le compte, et la personne recommence.
+      beforeDelete: async ({ email }) => {
+        await removeInvitation(prisma, email);
+      },
+    },
+  },
   disabledPaths: CLOSED_PATHS,
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
