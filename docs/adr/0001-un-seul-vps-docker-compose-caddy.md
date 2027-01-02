@@ -1,6 +1,6 @@
 # Un seul VPS, Docker Compose et Caddy
 
-Rayway est hébergé sur un unique VPS Linux (Ubuntu LTS, quelques euros par mois). Postgres, l'API, le front et Caddy tournent comme services d'un même `docker-compose`, Caddy gérant HTTPS automatiquement. Le but est de comprendre chaque brique : une seule machine, peu de pièces mobiles, et la même description (Compose) qu'en local.
+Rayway est hébergé sur un unique VPS Linux (Debian 13, quelques euros par mois). Postgres, l'API, le front et Caddy tournent comme services d'un même `docker-compose`, Caddy gérant HTTPS automatiquement. Le but est de comprendre chaque brique : une seule machine, peu de pièces mobiles, et la même description (Compose) qu'en local.
 
 ## Considered Options
 
